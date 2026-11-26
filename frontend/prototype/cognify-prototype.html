@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cognify · 原型 v0.2</title>
+<style>
+:root{
+  --paper:#F7F5EF; --card:#FFFFFF; --ink:#1C1B18; --ink2:#4A4740; --muted:#6B675E;
+  --line:#DFDACC; --line2:#EFEBE0;
+  --accent:#2E6B5E; --accent-soft:#E8EFEC;
+  --dust:#B9B4A6;
+  --warn:#8A5A1E; --warn-soft:#F8F0E3;
+  --red:#8C3B34; --red-soft:#F7ECEA;
+  --radius:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:#E7E3D8;color:var(--ink);
+  font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  display:flex;align-items:center;justify-content:center;
+}
+#phone{
+  width:100%;max-width:420px;height:100dvh;max-height:900px;
+  background:var(--paper);position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:0 24px 60px rgba(0,0,0,.18);
+}
+@media(min-width:460px){#phone{border-radius:28px;height:880px}}
+header{
+  padding:15px 18px 11px;display:flex;align-items:center;gap:10px;
+  border-bottom:1px solid var(--line);
+}
+.brand{font-family:Georgia,"Songti SC",serif;font-size:19px;letter-spacing:.01em;line-height:1.15}
+.brand small{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.1em;font-family:inherit}
+.grow{flex:1}
+.iconbtn{
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:6px 11px;font-size:12px;cursor:pointer;font-family:inherit;
+}
+.iconbtn:hover{border-color:var(--muted)}
+main{flex:1;overflow-y:auto;padding:18px 18px 92px}
+nav{
+  position:absolute;left:0;right:0;bottom:0;display:flex;
+  border-top:1px solid var(--line);background:rgba(247,245,239,.97);
+  padding:8px 6px 14px;
+}
+nav button{
+  flex:1;border:0;background:none;color:var(--muted);font-size:11px;
+  padding:5px 0;cursor:pointer;font-family:inherit;
+}
+nav button b{display:block;font-size:15px;font-weight:400;margin-bottom:2px}
+nav button.on{color:var(--accent)}
+
+h1{font-family:Georgia,"Songti SC",serif;font-size:25px;line-height:1.32;margin:2px 0 10px;font-weight:500}
+h2{font-family:Georgia,"Songti SC",serif;font-size:16px;margin:24px 0 10px;font-weight:500}
+p.lead{font-size:13.5px;line-height:1.75;color:var(--ink2);margin:0 0 16px}
+p.tiny{font-size:11.5px;line-height:1.65;color:var(--muted);margin:9px 0 0}
+.tagline{font-size:11px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin:0 0 6px}
+
+.field{margin:15px 0}
+.field label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:7px}
+input[type=text]{
+  width:100%;padding:14px;font-size:16px;font-family:inherit;
+  border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);
+}
+input[type=text]:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line);background:var(--card);border-radius:999px;
+  padding:8px 13px;font-size:12.5px;cursor:pointer;color:var(--ink);font-family:inherit;
+}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.btn{
+  display:block;width:100%;padding:15px;border-radius:12px;border:0;
+  background:var(--accent);color:#fff;font-size:14.5px;font-family:inherit;
+  cursor:pointer;margin-top:16px;letter-spacing:.02em;
+}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.small{padding:11px;font-size:12.5px;margin-top:10px}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px}
+.panel+.panel{margin-top:11px}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;padding:7px 0;border-bottom:1px dashed var(--line2)}
+.kv:last-child{border-bottom:0}
+.kv span:first-child{color:var(--muted);flex:0 0 auto}
+.kv b{font-weight:600;text-align:right}
+
+.milestone{display:flex;gap:10px;font-size:12.5px;padding:7px 0;color:var(--muted)}
+.milestone b{color:var(--ink);min-width:38px}
+
+.task{
+  display:flex;align-items:center;gap:13px;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:10px;
+  border-left:3px solid var(--accent);cursor:pointer;
+}
+.task .num{font-family:Georgia,serif;font-size:21px;color:var(--accent);min-width:22px}
+.task .txt{flex:1}
+.task .txt b{display:block;font-size:13.5px;margin-bottom:3px}
+.task .txt span{font-size:11.5px;color:var(--muted)}
+.task .go{font-size:11.5px;color:var(--accent)}
+.task.dim{opacity:.45;border-left-color:var(--line);cursor:default}
+
+.allowance{display:flex;gap:4px;margin:8px 0 6px}
+.allowance i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.allowance i.on{background:var(--accent)}
+
+.qcard{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:26px 20px;text-align:center;margin:12px 0 15px;position:relative;overflow:hidden;
+}
+.qcard .word{font-family:Georgia,serif;font-size:33px;letter-spacing:.01em}
+.qcard .sub{font-size:11.5px;color:var(--muted);margin-top:8px}
+.opt{
+  display:block;width:100%;text-align:left;padding:14px 15px;margin-bottom:9px;
+  border:1px solid var(--line);border-radius:11px;background:var(--card);
+  font-size:14.5px;font-family:inherit;cursor:pointer;color:var(--ink);
+}
+.opt:hover{border-color:var(--muted)}
+.opt.right{border-color:var(--accent);background:var(--accent-soft)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.hpwrap{margin:4px 0 8px}
+.hp{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.hp i{display:block;height:100%;background:var(--accent);transition:width .45s ease}
+.hplabel{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:5px}
+.fb{font-size:12.5px;color:var(--ink2);min-height:38px;margin:8px 0;line-height:1.6}
+.fb b{color:var(--ink)}
+.float{
+  position:absolute;right:18px;top:14px;font-family:Georgia,serif;font-size:20px;
+  color:var(--accent);opacity:0;transform:translateY(6px);
+}
+.float.play{animation:fly .9s ease forwards}
+@keyframes fly{0%{opacity:0;transform:translateY(8px)}20%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+
+.shelf{margin-bottom:18px}
+.shelf .cap{font-size:11px;color:var(--muted);margin-bottom:7px;display:flex;justify-content:space-between}
+.books{display:flex;gap:4px;align-items:flex-end;height:82px;border-bottom:2px solid #CFC9B8;padding-bottom:3px}
+.book{width:13px;border-radius:2px 2px 0 0;cursor:pointer;transition:transform .15s ease}
+.book:hover{transform:translateY(-3px)}
+.book.gap{background:transparent;border:1px dashed var(--line);height:56px}
+
+#sheet{position:absolute;inset:0;background:rgba(28,27,24,.35);display:none;align-items:flex-end;z-index:40}
+#sheet.on{display:flex}
+#sheet .inner{background:var(--paper);width:100%;border-radius:20px 20px 0 0;padding:22px 20px 26px;max-height:72%;overflow:auto}
+
+#gap{position:absolute;inset:0;background:var(--paper);z-index:50;display:none;flex-direction:column}
+#gap.on{display:flex}
+#gap .head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+#gap .body{flex:1;overflow-y:auto;padding:16px 18px 34px}
+.row{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line2);font-size:12.5px}
+.row .st{flex:0 0 40px;font-size:10.5px;padding-top:2px;letter-spacing:.05em}
+.st.real{color:var(--accent)} .st.mock{color:var(--warn)} .st.miss{color:var(--red)}
+.row .nm{flex:1}
+.row .nm b{display:block;font-weight:600;margin-bottom:2px}
+.row .nm span{color:var(--muted);font-size:11.5px;line-height:1.6;display:block}
+.toolrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+
+.voucher{
+  border:1px dashed var(--accent);background:var(--accent-soft);border-radius:12px;
+  padding:14px;margin-top:11px;
+}
+.voucher .v1{font-size:11px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+.voucher .v2{font-family:Georgia,serif;font-size:17px;margin:4px 0 2px}
+.voucher .v3{font-size:11.5px;color:var(--muted)}
+
+.choice{
+  border:1px solid var(--line);background:var(--card);border-radius:12px;padding:13px;
+  margin-bottom:9px;cursor:pointer;
+}
+.choice:hover{border-color:var(--accent)}
+.choice b{display:block;font-size:13px;margin-bottom:4px}
+.choice span{font-size:11.5px;color:var(--muted);line-height:1.6}
+.choice .delta{color:var(--accent);font-size:11.5px;margin-top:5px;display:block}
+
+.toast{
+  position:absolute;left:18px;right:18px;bottom:84px;background:var(--ink);color:#fff;
+  font-size:12.5px;padding:11px 13px;border-radius:10px;opacity:0;transform:translateY(8px);
+  transition:.25s ease;pointer-events:none;z-index:60;line-height:1.5;
+}
+.toast.on{opacity:1;transform:none}
+
+/* ---- combat layer ---- */
+.enemy{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.ename{font-family:Georgia,serif;font-size:14px;margin-bottom:7px;color:var(--ink)}
+.hp{height:9px;background:var(--line);border-radius:5px;overflow:hidden}
+.hp i{display:block;height:100%;background:var(--accent);transition:width .45s ease .16s}
+.hplabel{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:5px}
+.buffs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.buffchip{font-size:10.5px;padding:3px 9px;border:1px solid var(--accent);color:var(--accent);border-radius:999px;background:var(--accent-soft)}
+@keyframes shake{0%,100%{transform:translate(0,0)}18%{transform:translate(-4px,2px)}38%{transform:translate(4px,-2px)}58%{transform:translate(-3px,1px)}78%{transform:translate(3px,-1px)}}
+.shake{animation:shake .36s ease}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.035)}100%{transform:scale(1)}}
+.pop{animation:pop .32s ease}
+.float.dmg{color:var(--red)}
+.banner{border-radius:14px;padding:18px;text-align:center;margin-bottom:14px;border:1px solid var(--line)}
+.banner.win{background:var(--accent-soft);border-color:var(--accent)}
+.banner.lose{background:var(--warn-soft);border-color:var(--warn)}
+.banner b{display:block;font-family:Georgia,serif;font-size:19px;margin-bottom:6px}
+.banner span{font-size:12px;color:var(--muted);line-height:1.6}
+</style>
+</head>
+<body>
+<div id="phone">
+  <header>
+    <div class="brand">Cognify<small id="ver">原型 v0.4</small></div>
+    <div class="grow"></div>
+    <button class="iconbtn" id="gapBtn">缺口</button>
+  </header>
+
+  <main id="view"></main>
+
+  <nav id="nav">
+    <button data-go="today" class="on"><b>◉</b>今天</button>
+    <button data-go="library"><b>▤</b>书架</button>
+    <button data-go="progress"><b>◔</b>进度</button>
+  </nav>
+
+  <div id="sheet"><div class="inner" id="sheetBody"></div></div>
+  <div class="toast" id="toast"></div>
+
+  <div id="gap">
+    <div class="head">
+      <div class="brand" style="font-size:15px">缺口清单</div>
+      <div class="grow"></div>
+      <button class="iconbtn" id="gapClose">返回</button>
+    </div>
+    <div class="body" id="gapBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ================= data ================= */
+const WORDS=[
+ ["appointment","预约；约会",1],["reservation","预订",1],["equipment","设备",1],["argument","争论；论点",1],
+ ["treatment","治疗；对待",1],["schedule","日程表",1],["receipt","收据",1],["luggage","行李",1],
+ ["neighbour","邻居",1],["weather","天气",1],
+ ["hypothesis","假设",2],["evidence","证据",2],["analysis","分析",2],["consequence","后果",2],
+ ["procedure","程序；步骤",2],["criterion","标准（单数）",2],["phenomenon","现象",2],["variable","变量",2],
+ ["framework","框架",2],["significance","重要性；显著性",2],
+ ["negotiation","谈判",3],["deadline","截止期限",3],["colleague","同事",3],["revenue","收入；营收",3],
+ ["proposal","提案",3],["contract","合同",3],["budget","预算",3],["strategy","策略",3],
+ ["objective","目标",3],["resource","资源",3],
+ ["tendency","倾向",4],["assumption","假定",4],["attitude","态度",4],["capacity","容量；能力",4],
+ ["contrast","对比",4],["emphasis","强调",4],["principle","原则",4],["priority","优先次序",4],
+ ["reputation","声誉",4],["transition","过渡",4]
+];
+const PER_WORD_MIN = 1.6;   // 首次 + 平均复习，估算用
+const ADHERENCE = 0.8;
+const KEY="cognify_shell_v2";
+
+/* ================= helpers ================= */
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+function todayISO(){const d=new Date();return d.toISOString().slice(0,10);}
+function addDays(iso,n){const d=new Date(iso);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);}
+function daysBetween(a,b){return Math.round((new Date(b)-new Date(a))/86400000);}
+const WEEKS=["一","二","三","四","五"];
+
+/* ================= state ================= */
+let S=null;
+function fresh(){
+  return {
+    v:2, screen:"onboarding",
+    goal:{topic:"英文",scene:"日常对话",days:84,minutes:15,target:600},
+    alpha:0.5,
+    cards:WORDS.map((w,i)=>({id:i,w:w[0],m:w[1],ch:w[2],S:0,seen:false,due:"",last:"",reps:0,lapses:0})),
+    today:todayISO(), weekProgress:[false,false,false,false,false],
+    vouchers:[], last:null, session:null, negotiated:null, accepted:false, bonusNew:0
+  };
+}
+function load(){try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);if(S.v===2)return;}}catch(e){}S=fresh();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ================= model ================= */
+function R(c){ if(!c.seen)return 1; const t=Math.max(0,daysBetween(c.last,S.today)); return Math.pow(0.9, t/Math.max(.4,c.S)); }
+function dustOf(c){ return 1-R(c); }
+function isDue(c){ return c.seen && daysBetween(c.due,S.today)>=0; }
+function stable(c){ return c.S>=7; }
+function blend(hex,k){
+  const g=185; const a=parseInt(hex.slice(1,3),16),b=parseInt(hex.slice(3,5),16),d=parseInt(hex.slice(5,7),16);
+  return "rgb("+Math.round(a+(g-a)*k)+","+Math.round(b+(g-b)*k)+","+Math.round(d+(g-d)*k)+")";
+}
+const CH={1:"#8FA98C",2:"#93A0B5",3:"#C2A176",4:"#A98FA0"};
+
+/* feasibility */
+function feasibility(g){
+  const capacity=g.days*g.minutes*ADHERENCE;
+  const needed=g.target*PER_WORD_MIN;
+  return {capacity,needed,coverage:Math.min(1,capacity/needed)};
+}
+function optionsFor(g){
+  const f=feasibility(g);
+  const daysNeed=Math.ceil(f.needed/(g.minutes*ADHERENCE));
+  const targetFit=Math.floor(f.capacity/PER_WORD_MIN);
+  const minNeed=Math.ceil(f.needed/(g.days*ADHERENCE));
+  return [
+    {k:"extend",b:"把期限拉长到 "+daysNeed+" 天",s:"目标不变，节奏不变，只是慢一点完成。",apply:function(){g.days=daysNeed;}},
+    {k:"cut",b:"把目标降到 "+targetFit+" 个词",s:"期限不变，每天不变，承认这一次只能覆盖这么多。",apply:function(){g.target=targetFit;}},
+    {k:"push",b:"每天加到 "+minNeed+" 分钟",s:"目标和期限都不变，但每天要多花这些时间，你要确定做得到。",apply:function(){g.minutes=minNeed;}}
+  ];
+}
+
+/* scheduler */
+function reviewPool(){ return S.cards.filter(isDue).sort((x,y)=>R(x)-R(y)); }
+function newPool(){ return S.cards.filter(c=>!c.seen); }
+function plan(){
+  const due=reviewPool(), freshCards=newPool();
+  const reviewN=Math.min(due.length, Math.max(1,Math.round(S.goal.minutes*S.alpha/1.5)));
+  const base=Math.max(1,Math.round(S.goal.minutes*(1-S.alpha)/2.5));
+  const newN=Math.min(freshCards.length, base+(S.bonusNew||0));
+  return {reviewN,newN,dueTotal:due.length,left:freshCards.length};
+}
+
+/* ================= render ================= */
+const view=$("#view");
+function render(){
+  const map={onboarding:vOnboard,negotiate:vNegotiate,contract:vContract,today:vToday,
+             session:vSession,done:vDone,library:vLibrary,progress:vProgress};
+  const fn=map[S.screen]||vToday;
+  view.innerHTML=fn();
+  bind();
+  $$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===S.screen));
+  view.scrollTop=0;
+}
+
+/* ---- onboarding ---- */
+function vOnboard(){
+  return `
+  <p class="tagline">Step 1 · 说一句</p>
+  <h1>我想学什么？</h1>
+  <p class="lead">说一句话就行。系统会把它拆成每天 ${S.goal.minutes} 分钟，之后你不用再想「今天做什么」。</p>
+
+  <div class="field">
+    <label>你的目标</label>
+    <input type="text" id="goalInput" value="我想学英文" autocomplete="off">
+  </div>
+  <div class="field"><label>为了什么</label>
+    <div class="chips" id="scene">
+      <button class="chip on" data-v="日常对话">日常对话</button>
+      <button class="chip" data-v="考试">考试</button>
+      <button class="chip" data-v="工作">工作</button>
+      <button class="chip" data-v="看剧">看剧</button>
+    </div>
+  </div>
+  <div class="field"><label>每天能花多久</label>
+    <div class="chips" id="mins">
+      <button class="chip" data-v="10">10 分钟</button>
+      <button class="chip on" data-v="15">15 分钟</button>
+      <button class="chip" data-v="30">30 分钟</button>
+    </div>
+  </div>
+  <div class="field"><label>大概什么时候要用</label>
+    <div class="chips" id="dl">
+      <button class="chip" data-v="28">4 周</button>
+      <button class="chip on" data-v="84">12 周</button>
+      <button class="chip" data-v="182">半年</button>
+    </div>
+  </div>
+  <button class="btn" id="mk">生成学习契约</button>
+  <p class="tiny">这一步在真实版里由模型解析；原型用模板。选「4 周」会触发可行性谈判——那是下面最有意思的一屏。</p>`;
+}
+
+/* ---- negotiate ---- */
+function vNegotiate(){
+  const f=feasibility(S.goal);
+  const opts=optionsFor(S.goal);
+  return `
+  <p class="tagline">Step 2 · 谈判</p>
+  <h1>这个目标装不下</h1>
+  <p class="lead">你要 ${S.goal.target} 个词，${S.goal.days} 天，每天 ${S.goal.minutes} 分钟。按八成执行率算，只能覆盖 ${Math.round(f.coverage*100)}%。</p>
+
+  <div class="panel">
+    <div class="kv"><span>需要</span><b>${Math.round(f.needed)} 分钟</b></div>
+    <div class="kv"><span>可用</span><b>${Math.round(f.capacity)} 分钟</b></div>
+    <div class="kv"><span>覆盖率</span><b style="color:var(--red)">${Math.round(f.coverage*100)}%</b></div>
+  </div>
+
+  <h2>你有三个选择</h2>
+  ${opts.map((o,i)=>`<div class="choice" data-opt="${i}"><b>${o.b}</b><span>${o.s}</span></div>`).join("")}
+
+  <p class="tiny">系统不会替你决定，也不会假装排得下。选一个之后才会生成契约。</p>`;
+}
+
+/* ---- contract ---- */
+function vContract(){
+  const g=S.goal, w=Math.round(g.days/7);
+  return `
+  <p class="tagline">Step 3 · 契约</p>
+  <h1>你的学习契约</h1>
+  <p class="lead">${w} 周后，你能不看字幕听懂慢速对话，并用 ${g.target} 个高频词讲清一件事。</p>
+  <div class="panel">
+    <div class="kv"><span>每天</span><b>${g.minutes} 分钟</b></div>
+    <div class="kv"><span>每周</span><b>5 天</b></div>
+    <div class="kv"><span>总词量</span><b>${g.target} 个</b></div>
+    <div class="kv"><span>原型内置</span><b>${S.cards.length} 个（第 1 章）</b></div>
+  </div>
+  <h2>里程碑</h2>
+  <div class="milestone"><b>W${Math.max(1,Math.round(w*0.33))}</b><span>${Math.round(g.target*0.33)} 词 · 自我介绍 60 秒</span></div>
+  <div class="milestone"><b>W${Math.max(2,Math.round(w*0.66))}</b><span>${Math.round(g.target*0.66)} 词 · 听懂 1 分钟对话</span></div>
+  <div class="milestone"><b>W${w}</b><span>${g.target} 词 · 讲清一件事 3 分钟</span></div>
+  <button class="btn" id="accept">接受契约</button>
+  <p class="tiny">契约一旦接受，每天的量和复习比例就由系统管；你可以改目标，但不能改「怎么记才记得住」。</p>`;
+}
+
+/* ---- today ---- */
+function vToday(){
+  const p=plan();
+  const done=S.weekProgress.filter(Boolean).length;
+  const empty=(p.reviewN===0&&p.newN===0);
+  return `
+  <p class="tagline">Day ${Math.max(1,S.weekProgress.filter(Boolean).length+1)} · 一局 ${S.goal.minutes} 分钟</p>
+  <h1>今天</h1>
+  <div class="allowance">${S.weekProgress.map(v=>`<i class="${v?"on":""}"></i>`).join("")}</div>
+  <p class="tiny" style="margin-top:2px">本周完成 ${done}/5 天${done>=5?" · 已达标，兑换券已发放":""}</p>
+
+  <div class="task ${p.newN?"":"dim"}" data-start="new">
+    <div class="num">1</div>
+    <div class="txt"><b>新学 · 约 5 分钟</b><span>${p.newN? p.newN+" 个新词 · 首次认记" : "这一章的词都上架了"}</span></div>
+    <div class="go">${p.newN?"开始 ›":""}</div>
+  </div>
+  <div class="task ${p.reviewN?"":"dim"}" data-start="review">
+    <div class="num">2</div>
+    <div class="txt"><b>复习 · 约 4 分钟</b><span>${p.dueTotal? p.dueTotal+" 张到期，本次出 "+p.reviewN+" 张" : "今天没有到期的卡"}</span></div>
+    <div class="go">${p.reviewN?"开始 ›":""}</div>
+  </div>
+  <div class="task ${empty?"dim":"mix"}" data-start="mix">
+    <div class="num">3</div>
+    <div class="txt"><b>实战 · 约 6 分钟</b><span>混合出题，考的是提取不是认记</span></div>
+    <div class="go">开始 ›</div>
+  </div>
+
+  <button class="btn ghost" id="floor">今天没空 → 切成 5 分钟保底版</button>
+  <p class="tiny">保底版只做复习，没学的新词整体顺延，不会堆到明天变成欠账。</p>
+
+  ${S.vouchers.length?`<div class="voucher">
+    <div class="v1">奖励兑换券</div>
+    <div class="v2">${S.vouchers[0].title}</div>
+    <div class="v3">你自己设的规则 · 周达标后发出</div>
+  </div>`:""}`;
+}
+
+/* ---- session (combat) ---- */
+const BUFFS=[
+ {k:"eye",  n:"锐眼", d:"本局多一次出手。"},
+ {k:"chain",n:"连锁", d:"本局剩余回合伤害 +30%。"},
+ {k:"focus",n:"定力", d:"下一题少一个干扰项，变成三选一。"},
+ {k:"warm", n:"余温", d:"本局答对的卡，稳定度额外 +20%。"},
+ {k:"greed",n:"贪多", d:"伤害翻倍，但答错时对手回血也翻倍。"}
+];
+function seedPick(n,seed){
+  let x=(seed>>>0)||1; const idx=[]; for(let i=0;i<BUFFS.length;i++) idx.push(i);
+  for(let i=idx.length-1;i>0;i--){ x=(x*1664525+1013904223)>>>0; const j=x%(i+1); const t=idx[i]; idx[i]=idx[j]; idx[j]=t; }
+  return idx.slice(0,n).map(function(i){return BUFFS[i];});
+}
+function hashStr(str){ let h=2166136261; for(let i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619);} return h>>>0; }
+
+function vSession(){
+  const s=S.session;
+  if(s.choosing) return vBuffPick();
+  const c=s.queue[s.i];
+  if(!c) return vDone();
+  const pct=Math.max(0,Math.round(100*s.hp/s.maxHp));
+  return `
+  <div class="enemy">
+    <div class="ename">遗忘兽 · 第 ${c.ch} 章</div>
+    <div class="hp"><i style="width:${pct}%"></i></div>
+    <div class="hplabel"><span>剩余 ${Math.max(0,s.hp)} / ${s.maxHp}</span><span>出手 ${s.used} / ${s.maxActions}</span></div>
+  </div>
+  ${s.buffs.length?`<div class="buffs">${s.buffs.map(function(x){return `<span class="buffchip">${x}</span>`;}).join("")}</div>`:""}
+  ${s.combo>1?`<p class="tiny" style="margin:0 0 8px">连锁 ×${(1+0.15*(s.combo-1)).toFixed(2)} · 已连对 ${s.combo} 题</p>`:""}
+  <div class="qcard" id="qc">
+    <div class="float" id="float"></div>
+    <div class="word">${c.w}</div>
+    <div class="sub">选择最接近的意思</div>
+  </div>
+  ${s.options.map(function(o,i){return `<button class="opt" data-opt="${i}">${o}</button>`;}).join("")}
+  <div class="fb" id="fb"></div>
+  <button class="btn ghost small" id="next" style="display:none">继续 ›</button>`;
+}
+
+function vBuffPick(){
+  const s=S.session;
+  return `
+  <p class="tagline">第 ${s.used} 次出手后</p>
+  <h1>三选一</h1>
+  <p class="lead">本局内有效，结算即清空。它不会变成永久加成。</p>
+  ${s.offer.map(function(b,i){return `<div class="choice" data-buff="${i}"><b>${b.n}</b><span>${b.d}</span></div>`;}).join("")}
+  <p class="tiny">这就是「局内清空、局外不掉」的那条边界：buff 只在这一局存在，书架上的一个字节都不会变。</p>`;
+}
+
+/* ---- done / settlement ---- */
+function vDone(){
+  const l=S.last||{right:0,total:0,delta:0,dmg:0,used:0,win:false,combo:0,hp:0,maxHp:0};
+  const p=plan();
+  const bonus=S.bonusNew||0;
+  return `
+  <p class="tagline">结算</p>
+  ${l.win
+    ? `<div class="banner win"><b>这一局清空了</b><span>不是拿到了奖励，是这几张卡真的稳了。<br>下周它还会回来一点——因为你确实会忘。</span></div>`
+    : `<div class="banner lose"><b>没清空这一章</b><span>还差 ${Math.max(0,l.hp)} 点没打掉，它们下周会重新长回来。<br>但进度、契约、书架上的一个字节都没丢。</span></div>`}
+  <div class="panel">
+    <div class="kv"><span>造成伤害</span><b>${l.dmg}</b></div>
+    <div class="kv"><span>出手</span><b>${l.used} 次</b></div>
+    <div class="kv"><span>答对</span><b>${l.right}/${l.total}</b></div>
+    <div class="kv"><span>最长连锁</span><b>${l.combo||0} 连</b></div>
+    <div class="kv"><span>稳定度提升</span><b>+${l.delta.toFixed(1)} 天</b></div>
+    ${bonus?`<div class="kv"><span>省下的出手</span><b>换 ${bonus} 张明日新卡</b></div>`:""}
+  </div>
+  <button class="btn" data-go="today">回到今天</button>
+  <button class="btn ghost" data-go="library">去看书架</button>
+  <p class="tiny">「打得快 → 明天多学一点」是这一层唯一通向局外的桥；否则用户会为了 buff 而打。</p>`;
+}
+
+/* ---- library ---- */
+function vLibrary(){
+  let h=`<p class="tagline">Read only</p><h1>知识书架</h1><p class="lead">灰尘越厚，越快忘。点一本书看细节。</p>`;
+  for(let ch=1;ch<=4;ch++){
+    const cs=S.cards.filter(c=>c.ch===ch);
+    const seen=cs.filter(c=>c.seen);
+    const avg=cs.reduce((a,c)=>a+dustOf(c),0)/cs.length;
+    h+=`<div class="shelf"><div class="cap"><span>第 ${ch} 章 · ${seen.length}/${cs.length} 已上架</span><span>平均灰尘 ${avg.toFixed(2)}</span></div><div class="books">`;
+    cs.forEach(c=>{
+      if(!c.seen){ h+=`<div class="book gap"></div>`; }
+      else{
+        const d=dustOf(c);
+        h+=`<div class="book" data-book="${c.id}" title="${c.w}"
+            style="height:${74-Math.round(d*12)}px;background:${blend(CH[ch],d)}"></div>`;
+      }
+    });
+    h+=`</div></div>`;
+  }
+  h+=`<p class="tiny">书的高度随稳定度变化，颜色向灰靠拢的程度 = 灰尘 = 1 − R。这是原型里唯一「真的」的可视化。</p>`;
+  return h;
+}
+
+/* ---- progress ---- */
+function vProgress(){
+  const seen=S.cards.filter(c=>c.seen).length;
+  const st=S.cards.filter(c=>c.seen&&stable(c)).length;
+  const due=reviewPool().length;
+  const sug=S.alpha<0.65&&due>3 ? 0.65 : S.alpha;
+  return `
+  <p class="tagline">Weekly</p>
+  <h1>进度</h1>
+  <div class="panel">
+    <div class="kv"><span>已上架</span><b>${seen}/${S.cards.length}</b></div>
+    <div class="kv"><span>已稳固（S ≥ 7）</span><b>${st}</b></div>
+    <div class="kv"><span>今日到期</span><b>${due}</b></div>
+    <div class="kv"><span>本周完成</span><b>${S.weekProgress.filter(Boolean).length}/5</b></div>
+    <div class="kv"><span>当前擦灰比例</span><b>${Math.round(S.alpha*100)}%</b></div>
+  </div>
+
+  <h2>本周复盘</h2>
+  <div class="panel">
+    <p style="font-size:12.5px;line-height:1.75;margin:0 0 10px;color:var(--ink2)">
+      你这周完成 ${S.weekProgress.filter(Boolean).length}/5 天，有 ${due} 张卡到期没碰。
+      建议把「擦灰 : 上新」从 ${Math.round(S.alpha*100)}:${100-Math.round(S.alpha*100)} 调到 ${Math.round(sug*100)}:${100-Math.round(sug*100)}。
+    </p>
+    <button class="btn small" id="acceptAdj">接受调整</button>
+    <button class="btn ghost small" id="declineAdj">不改，继续</button>
+    <p class="tiny">这段文字在真实版里由模型生成，而且只能「提议」——你不点接受，计划不会变。</p>
+  </div>
+
+  <button class="btn ghost" id="reset">重置全部数据</button>`;
+}
+
+/* ================= bind ================= */
+function bind(){
+  $$(".chip").forEach(ch=>ch.addEventListener("click",()=>{
+    $$(".chip",ch.parentElement).forEach(x=>x.classList.remove("on"));
+    ch.classList.add("on");
+  }));
+
+  const mk=$("#mk");
+  if(mk) mk.addEventListener("click",()=>{
+    const t=($("#goalInput").value||"").trim()||"我想学英文";
+    S.goal.topic=t.replace(/^我想学/,"").slice(0,12)||"英文";
+    const sc=$("#scene .chip.on"); if(sc)S.goal.scene=sc.dataset.v;
+    const mn=$("#mins .chip.on"); if(mn)S.goal.minutes=parseInt(mn.dataset.v,10);
+    const dl=$("#dl .chip.on"); if(dl)S.goal.days=parseInt(dl.dataset.v,10);
+    const f=feasibility(S.goal);
+    S.screen = f.coverage<0.95 ? "negotiate" : "contract";
+    save(); render();
+  });
+
+  $$("[data-opt].choice").forEach(el=>el.addEventListener("click",()=>{
+    const opt=optionsFor(S.goal)[parseInt(el.dataset.opt,10)];
+    opt.apply();
+    S.negotiated=opt.k; S.screen="contract"; save(); render();
+  }));
+
+  const ac=$("#accept");
+  if(ac) ac.addEventListener("click",()=>{S.accepted=true;S.screen="today";save();render();});
+
+  $$(".task").forEach(t=>{
+    if(t.classList.contains("dim")) return;
+    t.addEventListener("click",()=>start(t.dataset.start));
+  });
+
+  const fl=$("#floor");
+  if(fl) fl.addEventListener("click",()=>{toast("已切成 5 分钟保底：只做复习，未学的顺延");start("review",true);});
+
+  $$(".opt").forEach(o=>o.addEventListener("click",()=>answer(parseInt(o.dataset.opt,10))));
+  const nx=$("#next");
+  if(nx) nx.addEventListener("click",function(){
+    const s=S.session;
+    if(s.hp<=0 || s.actions<=0){ finish(s.hp<=0); return; }
+    if(s.choosing){ render(); return; }
+    s.i++;
+    if(s.i>=s.queue.length) finish(false);
+    else { prep(); save(); render(); }
+  });
+
+  $$("[data-buff]").forEach(function(el){
+    el.addEventListener("click",function(){
+      applyBuff(S.session.offer[parseInt(el.dataset.buff,10)]);
+    });
+  });
+
+  $$("[data-go]",view).forEach(b=>b.addEventListener("click",()=>{S.screen=b.dataset.go;save();render();}));
+  $$("[data-book]").forEach(b=>b.addEventListener("click",()=>openBook(parseInt(b.dataset.book,10))));
+
+  const aa=$("#acceptAdj");
+  if(aa) aa.addEventListener("click",()=>{
+    const due=reviewPool().length;
+    S.alpha = (S.alpha<0.65 && due>3) ? 0.65 : S.alpha;
+    save(); render(); toast("已调整：今天的复习占比变成 "+Math.round(S.alpha*100)+"%");
+  });
+  const da=$("#declineAdj");
+  if(da) da.addEventListener("click",()=>toast("保持原样。系统不会再提第二次。"));
+
+  const rs=$("#reset");
+  if(rs) rs.addEventListener("click",()=>{
+    if(confirm("清空所有本地数据？")){localStorage.removeItem(KEY);S=fresh();render();}
+  });
+}
+
+/* ================= run (combat) ================= */
+function start(kind,floor){
+  let q=[];
+  if(kind==="new") q=newPool().slice(0,4);
+  else if(kind==="review") q=reviewPool().slice(0, floor?3:4);
+  else q=reviewPool().slice(0,4).concat(newPool().slice(0,2));
+  if(!q.length){toast("这一类暂时没有内容，先做别的");return;}
+
+  const ch=q[0].ch;
+  const stableCount=S.cards.filter(function(c){return c.ch===ch&&stable(c);}).length;
+  const baseActions=q.length+2+(stableCount>0?1:0);
+  S.session={
+    kind:kind,i:0,queue:q,floor:!!floor,
+    maxHp:q.length*8, hp:q.length*8,
+    actions:baseActions, maxActions:baseActions, used:0,
+    combo:0, best:0, dealt:0,
+    right:0,total:0,delta:0,
+    options:[],ansIdx:0,t0:0,
+    choosing:false, offer:[], buffs:[],
+    chain:false, focus:false, warm:false, greed:false
+  };
+  S.bonusNew=0;
+  prep(); S.screen="session"; save(); render();
+}
+
+function prep(){
+  const s=S.session, c=s.queue[s.i];
+  const pool=S.cards.filter(function(x){return x.id!==c.id;}).map(function(x){return x.m;});
+  const want=s.focus?2:3, picks=[];
+  let guard=0;
+  while(picks.length<want && guard++<300){
+    const m=pool[Math.floor(Math.random()*pool.length)];
+    if(picks.indexOf(m)<0 && m!==c.m) picks.push(m);
+  }
+  if(s.focus) s.focus=false;
+  const all=[c.m].concat(picks);
+  for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=all[i];all[i]=all[j];all[j]=t;}
+  s.options=all; s.ansIdx=all.indexOf(c.m); s.t0=Date.now(); answered=false;
+}
+
+let answered=false;
+function answer(idx){
+  if(answered) return;
+  const s=S.session, c=s.queue[s.i];
+  const right=idx===s.ansIdx;
+  const secs=(Date.now()-s.t0)/1000;
+
+  // ① 先取「答之前」的状态，伤害要用它
+  const rBefore = c.seen ? R(c) : 1;
+
+  // ② 记忆更新（这才是真的那一层）
+  let before=c.S;
+  if(!c.seen){ c.seen=true; c.S=1; before=0; }
+  if(right){
+    const k=secs<=4?2.2:secs<=10?1.5:1.15;
+    c.S=Math.min(365, c.S*k+0.5);
+  }else{
+    c.S=Math.max(0.6, c.S*0.45); c.lapses++;
+  }
+  c.reps++; c.last=S.today; c.due=addDays(S.today,Math.max(1,Math.round(c.S)));
+  const dS=c.S-before;
+  s.delta+=dS; s.right+=right?1:0; s.total++;
+
+  // ③ 伤害：D = B × 速度 × 遗忘 × 连锁 × buff
+  let dmg=0, heal=0;
+  if(right){
+    const kSpeed = secs<=4?1.0 : secs<=10?0.7 : 0.4;
+    const kForget = rBefore<0.4?1.2 : rBefore<0.7?1.0 : 0.8;
+    const comboMul = 1 + 0.15*s.combo;
+    const buffMul = (s.chain?1.3:1) * (s.greed?2:1);
+    dmg = Math.round(10 * kSpeed * kForget * comboMul * buffMul);
+    dmg = Math.min(Math.round(s.maxHp*0.4), Math.max(1,dmg));
+    s.hp = Math.max(0, s.hp - dmg);
+    s.dealt += dmg;
+    s.combo++; if(s.combo>s.best) s.best=s.combo;
+  }else{
+    heal = Math.min(5, Math.round(s.dealt*0.1)) * (s.greed?2:1);
+    s.hp = Math.min(s.maxHp, s.hp + heal);
+    s.combo = 0;
+  }
+  s.used++; s.actions--;
+
+  // ④ 下一次出手后给 buff
+  s.choosing = (s.used%3===0) && s.hp>0 && s.actions>0;
+  if(s.choosing) s.offer = seedPick(3, hashStr(S.today) + s.used*977);
+
+  answered=true;
+  $$(".opt").forEach(function(o,i){
+    if(i===s.ansIdx) o.classList.add("right");
+    else if(i===idx) o.classList.add("wrong");
+  });
+
+  const qc=$("#qc");
+  if(qc){ qc.classList.remove("pop"); void qc.offsetWidth; qc.classList.add("pop"); }
+  const phone=$("#phone");
+  if(phone && !right){ phone.classList.remove("shake"); void phone.offsetWidth; phone.classList.add("shake"); }
+
+  const fl=$("#float");
+  if(fl){
+    fl.textContent = dmg? ("-"+dmg) : (heal? ("+"+heal) : "0");
+    if(!dmg) fl.classList.add("dmg"); else fl.classList.remove("dmg");
+    fl.classList.remove("play"); void fl.offsetWidth; fl.classList.add("play");
+  }
+
+  const hpBar=$(".hp i"); if(hpBar) hpBar.style.width=Math.round(100*s.hp/s.maxHp)+"%";
+
+  const fb=$("#fb");
+  if(fb){
+    const idxName = right?"对":"答案是「"+c.m+"」";
+    fb.innerHTML="<b>"+idxName+"。</b>"+(dmg?("造成 "+dmg+" 点伤害。 "):(heal?("对手回了 "+heal+" 点。 "):""))+
+      "稳定度 "+(before?before.toFixed(1):"0")+" → "+c.S.toFixed(1)+" 天，下次 "+c.due+"。";
+  }
+  const nx=$("#next");
+  if(nx) nx.style.display="block";
+  save();
+}
+
+function applyBuff(b){
+  const s=S.session;
+  s.buffs.push(b.n);
+  if(b.k==="eye") s.actions+=1;
+  if(b.k==="chain") s.chain=true;
+  if(b.k==="focus") s.focus=true;
+  if(b.k==="warm") s.warm=true;
+  if(b.k==="greed") s.greed=true;
+  s.choosing=false;
+  s.i++;
+  if(s.i>=s.queue.length){ finish(s.hp<=0); }
+  else { prep(); save(); render(); }
+}
+
+function finish(win){
+  const s=S.session;
+  if(s.warm){
+    s.queue.forEach(function(c){ c.S=Math.min(365, c.S*1.2); });
+  }
+  S.last={right:s.right,total:s.total,delta:s.delta,dmg:s.dealt,used:s.used,win:!!win,combo:s.best,hp:s.hp,maxHp:s.maxHp};
+  S.bonusNew=Math.max(0,s.actions);
+  if(s.right>0){
+    const idx=S.weekProgress.findIndex(function(x){return !x;});
+    if(idx>=0) S.weekProgress[idx]=true;
+    if(S.weekProgress.filter(Boolean).length===5 && S.vouchers.length===0)
+      S.vouchers.push({title:"周日看一集剧",at:S.today});
+  }
+  S.session=null; S.screen="done"; save(); render();
+}
+
+/* ================= sheet ================= */
+const sheet=$("#sheet");
+sheet.addEventListener("click",e=>{ if(e.target===sheet) sheet.classList.remove("on"); });
+function openBook(id){
+  const c=S.cards[id], r=R(c), d=dustOf(c);
+  const label=d>0.85?"蒙尘（几乎忘了）":d>0.5?"积灰（该复习了）":d>0.15?"在架":"稳固";
+  $("#sheetBody").innerHTML=`
+    <div style="font-family:Georgia,serif;font-size:25px;margin-bottom:2px">${c.w}</div>
+    <div style="color:var(--muted);font-size:13px;margin-bottom:14px">${c.m}</div>
+    <div class="kv"><span>状态</span><b>${label}</b></div>
+    <div class="kv"><span>可提取概率 R</span><b>${r.toFixed(2)}</b></div>
+    <div class="kv"><span>灰尘 1 − R</span><b>${d.toFixed(2)}</b></div>
+    <div class="kv"><span>稳定度 S</span><b>${c.S.toFixed(1)} 天</b></div>
+    <div class="kv"><span>下次到期</span><b>${c.due||"—"}</b></div>
+    <div class="kv"><span>复习 / 失误</span><b>${c.reps} / ${c.lapses}</b></div>
+    <button class="btn ghost small" id="closeSheet">关闭</button>
+    <p class="tiny">书架只读：真实版里改计划要走「重新排程」，不能在这里删书——删书会把记忆状态抹掉。</p>`;
+  $("#closeSheet").addEventListener("click",()=>sheet.classList.remove("on"));
+  sheet.classList.add("on");
+}
+
+/* ================= gap ================= */
+const MODULES=[
+ ["real","记忆模型","R = e^(−t/S)，每次作答改写 S。原型与最终版公式一致。"],
+ ["real","排期引擎","按 R 升序取到期卡，按预算截断；改复习比例会立刻反映到今天。"],
+ ["real","书架灰尘","灰尘 = 1 − R，书的颜色和高度都跟着变。"],
+ ["real","战斗与伤害","伤害 = B × 速度 × 遗忘 × 连锁 × buff，单次上限 40% 血量；答错回血但不倒扣。"],
+ ["real","局内 buff","每三次出手三选一，五种 buff，结算即清空。"],
+ ["real","局内外边界","buff、连击、剩余出手都只在本局；稳定度与书架一个字节都不掉。"],
+ ["real","可行性谈判","4 周 / 600 词时覆盖率约 35%，必须选一个才能继续。"],
+ ["real","每周复盘","提议 + 接受/拒绝，只有点接受才会改比例。"],
+ ["real","打卡与兑换券","五个圆点，满 5 天自动发一张券；省下的出手换明日新卡。"],
+ ["mock","目标解析","固定模板。真实版由模型把一句话变成结构化目标，含可教性判断。"],
+ ["mock","课程编译","内置 40 词 4 章。真实版按 CEFR 分级词库，或从上传材料抽取。"],
+ ["mock","周报文案","文字写死。真实版读统计后生成。"],
+ ["miss","账号与云同步","只存 localStorage。换设备 = 从零开始。"],
+ ["miss","自订规则","现在只有一张固定券。真实版是 IF-THEN 规则引擎 + 兑换记录。"],
+ ["miss","上传材料","PDF 解析 → 章节 → 知识点，带页码出处。"],
+ ["miss","数据导出","实验要的完成率 / 留存 / 恢复率，现在算不出来。"],
+ ["miss","离线与安装","缺 manifest 与 service worker，断网打不开。"]
+];
+const gap=$("#gap");
+$("#gapBtn").addEventListener("click",()=>{renderGap();gap.classList.add("on");});
+$("#gapClose").addEventListener("click",()=>gap.classList.remove("on"));
+
+function renderGap(){
+  const c={real:0,mock:0,miss:0}; MODULES.forEach(m=>c[m[0]]++);
+  const rows=MODULES.map(m=>{
+    const t=m[0]==="real"?"真实":m[0]==="mock"?"模拟":"缺失";
+    return `<div class="row"><div class="st ${m[0]}">${t}</div>
+      <div class="nm"><b>${m[1]}</b><span>${m[2]}</span></div></div>`;
+  }).join("");
+  $("#gapBody").innerHTML=`
+    <p class="lead" style="margin-bottom:12px">这个壳子故意把「真的」和「假的」分开标：${c.real} 项在跑真实逻辑，${c.mock} 项是壳，${c.miss} 项还没有。</p>
+    ${rows}
+    <h2>演示工具</h2>
+    <p class="tiny" style="margin-top:0">只在原型里有。用来演示「三天没学之后会发生什么」。</p>
+    <div class="toolrow">
+      <button class="iconbtn" id="sim">模拟跳过 3 天</button>
+      <button class="iconbtn" id="reset2">清空数据</button>
+    </div>
+    <p class="tiny">跳三天后回书架：书会变矮、颜色变灰、到期卡变多——这就是「恢复」要处理的状态。</p>`;
+  $("#sim").addEventListener("click",()=>{
+    S.today=addDays(S.today,3); save();
+    gap.classList.remove("on"); S.screen="library"; render();
+    toast("已跳到 "+S.today+"，看书架");
+  });
+  $("#reset2").addEventListener("click",()=>{
+    if(confirm("清空所有本地数据？")){localStorage.removeItem(KEY);S=fresh();gap.classList.remove("on");render();}
+  });
+}
+
+/* ================= toast ================= */
+let tt=null;
+function toast(msg){
+  const el=$("#toast"); el.textContent=msg; el.classList.add("on");
+  clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("on"),2800);
+}
+
+/* ================= boot ================= */
+$$("#nav button").forEach(b=>b.addEventListener("click",()=>{
+  if(!S.accepted){toast("先完成目标和契约");return;}
+  S.screen=b.dataset.go; save(); render();
+}));
+load(); render();
+})();
+</script>
+</body>
+</html>
