@@ -17,6 +17,7 @@ export type Segment = {
 
 export type Today = {
   date: string;
+  has_goal: boolean;
   budget_min: number;
   segments: Segment[];
   due_total: number;
@@ -126,6 +127,7 @@ export async function getLibrary(): Promise<Library> {
 
 export const SAMPLE_TODAY: Today = {
   date: localDate(),
+  has_goal: true,
   budget_min: 15,
   segments: [
     {

@@ -79,13 +79,19 @@ export function GapPanel({ onClose }: { onClose: () => void }) {
 
 // ---------------------------------------------------------------- 1. goal
 
-export function GoalScreen({ onSubmit }: { onSubmit: (text: string, minutes: number) => void }) {
+export function GoalScreen({
+  onSubmit,
+  hasGoal,
+}: {
+  onSubmit: (text: string, minutes: number) => void;
+  hasGoal?: boolean;
+}) {
   const [text, setText] = useState("我想学英文");
   const [minutes, setMinutes] = useState(15);
 
   return (
     <>
-      <p className="tag">Step 1 · 说一句</p>
+      <p className="tag">Step 1 · 说一句{hasGoal ? " · 已有进行中的目标" : ""}</p>
       <h1>我想学什么？</h1>
       <p className="lead">
         说一句话就行。系统会把它拆成每天 {minutes} 分钟，之后你不用再想「今天做什么」。
@@ -365,11 +371,21 @@ export function EncounterScreen({
         <div className="sub">选择最接近的意思</div>
       </div>
 
-      <button className="opt" disabled={busy || !!fb} onClick={() => answer(true)}>
+      <button
+        className="opt"
+        disabled={busy || !!fb}
+        onClick={() => answer(true)}
+        style={{ minHeight: 52 }}
+      >
         {card.back}
       </button>
-      <button className="opt" disabled={busy || !!fb} onClick={() => answer(false)}>
-        不确定
+      <button
+        className="opt"
+        disabled={busy || !!fb}
+        onClick={() => answer(false)}
+        style={{ minHeight: 52, color: "var(--muted)" }}
+      >
+        不认识 / 不确定
       </button>
 
       <div className="fb">{fb?.text}</div>
@@ -395,7 +411,7 @@ export function LibraryScreen({
   onOpen,
 }: {
   library: Library;
-  onOpen: (cardId: string) => void;
+  onOpen?: (cardId: string) => void;
 }) {
   function tone(dust: number): string {
     const g = 185;
@@ -429,7 +445,7 @@ export function LibraryScreen({
                     key={c.card_id}
                     className="book"
                     title={c.front}
-                    onClick={() => onOpen(c.card_id)}
+                    onClick={() => onOpen?.(c.card_id)}
                     style={{
                       height: 74 - Math.round(c.dust * 12),
                       background: tone(c.dust),

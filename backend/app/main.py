@@ -186,6 +186,7 @@ def today(x_local_date: str = Header(default="", alias="X-Local-Date")):
 
     return {
         "date": local.isoformat(),
+        "has_goal": bool(store.goals),
         "budget_min": budget,
         "segments": [
             {
