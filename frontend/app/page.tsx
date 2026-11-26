@@ -197,7 +197,10 @@ export default function Page() {
         </button>
         <button
           className={view === "library" ? "on" : ""}
-          onClick={() => setView("library")}
+          onClick={() => {
+            setView("library");
+            void getLibrary().then(setLibrary).catch(() => undefined);
+          }}
         >
           <b>▤</b>书架
         </button>

@@ -53,7 +53,7 @@ export function GapPanel({ onClose }: { onClose: () => void }) {
             <h2>{g.label}（{GAPS.filter((x) => x.status === g.key).length}）</h2>
             {GAPS.filter((x) => x.status === g.key).map((item) => (
               <div className="row" key={item.id}>
-                <div className={`st ${item.status}`}>{OWNERS[item.owner].slice(0, 2)}</div>
+                <div className={`st ${item.status}`} title={OWNERS[item.owner]}>{item.owner}</div>
                 <div className="nm">
                   <b>{item.title}</b>
                   <span>{item.note}</span>
