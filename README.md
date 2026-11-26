@@ -77,7 +77,7 @@ registry, so the interface and the checklist cannot drift apart.
 
 - 5 features are wired end to end
 - 3 have a real interface over mocked data
-- 9 have not been started
+- 10 have not been started
 
 ## Front end
 
