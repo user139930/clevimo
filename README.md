@@ -1,3 +1,5 @@
+<img src="frontend/public/icons/logo.png" alt="Cognify" width="120" align="right" />
+
 # Cognify — v1 skeleton
 
 Cognify compiles a study goal into a daily plan and keeps that plan alive when
@@ -21,7 +23,8 @@ must never vary are built and tested first.
 | 30-day dry run | **Runs, produces a deterministic table** |
 | REST API (4 endpoints) | Implemented, in-memory store |
 | PostgreSQL schema (10 tables) | Written, not yet connected |
-| PWA front end | Reference only — see `frontend/README.md` |
+| Next.js app (5 screens + gap registry) | Implemented, not yet compiled against `node_modules` |
+| PWA manifest and service worker | Written; the worker is not registered yet |
 
 Run the tests:
 
@@ -55,8 +58,37 @@ backend/
   tests/test_core.py      18 assertions over the two core modules
   tools/simulate.py       30-day deterministic dry run
 db/schema.sql             10 tables, indexes, constraints, idempotency key
-frontend/                 PWA (to be built — the HTML prototype is the spec)
+frontend/
+  app/                    Next.js App Router: layout, page, styles
+  components/screens.tsx  the five screens and the encounter loop
+  lib/api.ts              typed client; no arithmetic in the browser
+  lib/gaps.ts             the gap registry behind the 待完善 chips
+  public/                 icons, manifest.json, sw.js
+  prototype/              single-file clickable reference
+docs/TODO.md              who does what, with acceptance criteria
 ```
+
+## Where the work stands
+
+The interface marks its own unfinished parts. Every screen carries a small
+**待完善** chip where something is faked, and the header button opens the full
+list, grouped by status and owner. `docs/TODO.md` is generated from the same
+registry, so the interface and the checklist cannot drift apart.
+
+- 5 features are wired end to end
+- 3 have a real interface over mocked data
+- 9 have not been started
+
+## Front end
+
+```bash
+cd frontend
+npm install
+npm run dev            # http://localhost:3000
+```
+
+Without a running backend the app still opens and clearly says it is showing
+sample data — it never recomputes a number in the browser.
 
 ---
 

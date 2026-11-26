@@ -1,0 +1,14 @@
+{
+  "name": "Cognify",
+  "short_name": "Cognify",
+  "description": "Compile a study goal into a daily plan, and keep that plan alive.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F5EF",
+  "theme_color": "#1F3B52",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
