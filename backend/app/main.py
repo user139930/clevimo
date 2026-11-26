@@ -192,7 +192,9 @@ def today(x_local_date: str = Header(default="", alias="X-Local-Date")):
                 "kind": "new",
                 "minutes": round(sum(i.seconds for i in plan.new_items) / 60, 1),
                 "items": [
-                    {"card_id": i.card_id, "node_id": i.node_id,
+                    # In v1 a node and its card share one id, so a new item is
+                    # addressable by /review straight away.
+                    {"card_id": i.node_id, "node_id": i.node_id,
                      "front": store.cards[i.node_id]["front"],
                      "back": store.cards[i.node_id]["back"]}
                     for i in plan.new_items
