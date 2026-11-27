@@ -2991,6 +2991,7 @@ render();
       announce("答对了，加十分。目前得分 " + state.score + " 分。");
     } else {
       gate.result = "wrong";
+      gate.fade = 0;
       state.wrong.push(gate.word);
       state.answered.push({w: gate.word, ok: false});
       state.gates = (state.gates||0) + 1;
@@ -2998,8 +2999,7 @@ render();
       burst(laneX, hitY, ["#ff6b6b", "#ffd166", "#ffffff", "#ff9f43"], 28, gateW);
       els.question.classList.remove("correct");
       els.question.classList.add("wrong");
-      if ((state.gates||0) >= 10) { finishRun(); }
-      else { state.gateDelay = 0.9; state.questionHold = 0.8; }
+      state.questionHold = 0.8;
       announce("答错了。" + gate.word + " 的正确意思是「" + gate.meaning + "」。游戏结束。");
     }
   }
@@ -3055,7 +3055,15 @@ render();
           gate.z += dt * 0.15;
           if (gate.fade >= 1) {
             state.gate = null;
-            state.gateDelay = 0.72;
+            if ((state.gates || 0) >= 10) { finishRun(); }
+            else { state.gateDelay = 0.72; }
+          }
+        } else if (gate.result === "wrong") {
+          gate.fade = (gate.fade || 0) + dt * 3.6;
+          if (gate.fade >= 1) {
+            state.gate = null;
+            if ((state.gates || 0) >= 10) { finishRun(); }
+            else { state.gateDelay = 0.95; }
           }
         }
       } else {
