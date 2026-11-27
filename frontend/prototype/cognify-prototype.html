@@ -498,6 +498,94 @@ code{background:rgba(23,32,44,.06);padding:1px 5px;border-radius:4px;font-size:1
 }
 
 
+
+/* ============ streak flame ============ */
+.streak{display:inline-flex;align-items:center;gap:6px;padding:6px 11px 6px 8px;border-radius:999px;
+  background:linear-gradient(150deg,rgba(255,196,92,.22),rgba(255,120,60,.14));
+  border:1px solid rgba(232,140,60,.28);font-size:11.5px;color:#a8641f;font-weight:600}
+.streak svg{width:15px;height:15px;color:#e8862e}
+.streak.hot{animation:pulseF 2.2s ease-in-out infinite}
+@keyframes pulseF{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+
+/* ============ combat juice ============ */
+@keyframes shakeX{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.shake{animation:shakeX .38s cubic-bezier(.36,.07,.19,.97)}
+@keyframes hitFlash{0%{box-shadow:0 0 0 0 rgba(46,139,106,.55)}100%{box-shadow:0 0 0 22px rgba(46,139,106,0)}}
+.qwrap.hit{animation:hitFlash .55s ease-out}
+.qwrap.miss{animation:shakeX .38s ease-in-out}
+
+.hp{position:relative}
+.hp i{position:relative;overflow:hidden}
+.hp i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:translateX(-100%);animation:hpSheen 1.6s ease-in-out infinite}
+@keyframes hpSheen{0%{transform:translateX(-100%)}55%,100%{transform:translateX(220%)}}
+
+.dmg{position:fixed;pointer-events:none;z-index:80;font-family:Georgia,serif;font-weight:700;
+  font-size:34px;color:#1f8a63;text-shadow:0 2px 10px rgba(31,138,99,.35);animation:dmgUp 1s cubic-bezier(.2,.8,.2,1) both}
+.dmg.bad{color:#a8453c;font-size:26px;text-shadow:0 2px 10px rgba(168,69,60,.3)}
+@keyframes dmgUp{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}
+  22%{opacity:1;transform:translate(-50%,-6px) scale(1.18)}
+  55%{transform:translate(-50%,-26px) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-58px) scale(.96)}}
+
+.combo{position:absolute;right:20px;top:64px;font-family:Georgia,serif;text-align:right;pointer-events:none}
+.combo b{display:block;font-size:30px;line-height:.9;color:var(--accent)}
+.combo span{font-size:9.5px;letter-spacing:.16em;color:var(--muted)}
+.combo.pop b{animation:comboPop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes comboPop{0%{transform:scale(1)}45%{transform:scale(1.45)}100%{transform:scale(1)}}
+
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:79;
+  animation:sparkFly .8s cubic-bezier(.2,.7,.3,1) both}
+@keyframes sparkFly{0%{opacity:1;transform:translate(0,0) scale(1)}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
+
+.ribbon{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:82;pointer-events:none;
+  font-family:Georgia,serif;font-size:26px;color:#fff;padding:9px 22px;border-radius:14px;
+  background:linear-gradient(150deg,#3b7cbf,#245a94);box-shadow:0 14px 40px rgba(47,111,179,.45);
+  animation:ribbonIn 1.1s cubic-bezier(.2,1.4,.3,1) both}
+@keyframes ribbonIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}
+  25%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}
+  70%{opacity:1;transform:translate(-50%,-56%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-70%) scale(.98)}}
+
+/* ============ dark theme ============ */
+html[data-theme="dark"]{
+  --ink:#e9eef5; --ink2:#b6c2d1; --muted:#8394a6; --line:rgba(255,255,255,.10);
+  --glass:rgba(28,35,45,.55); --glass-strong:rgba(30,38,49,.78);
+  --accent:#6ea8e8; --accent-2:#8fc0f2; --accent-soft:rgba(110,168,232,.14);
+  --shadow:0 12px 34px rgba(0,0,0,.34); --shadow-sm:0 4px 14px rgba(0,0,0,.28);
+}
+html[data-theme="dark"] body{
+  background:radial-gradient(120% 90% at 12% 0%,#1b2430 0%,rgba(27,36,48,0) 55%),
+    radial-gradient(110% 80% at 100% 8%,#1a2a3d 0%,rgba(26,42,61,0) 60%),
+    radial-gradient(120% 100% at 50% 120%,#182620 0%,rgba(24,38,32,0) 60%),#121820;
+}
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .task,
+html[data-theme="dark"] .marathon,
+html[data-theme="dark"] nav,
+html[data-theme="dark"] .opt,
+html[data-theme="dark"] #sheet .inner{background:var(--glass);border-color:rgba(255,255,255,.09)}
+html[data-theme="dark"] .task{background:var(--glass-strong)}
+html[data-theme="dark"] .task .ico{background:linear-gradient(145deg,#25344a,#1d2a3c)}
+html[data-theme="dark"] .task .ico.g2{background:linear-gradient(145deg,#1e3a2e,#1a2f26)}
+html[data-theme="dark"] .task .ico.g3{background:linear-gradient(145deg,#3a2f1e,#2e2618)}
+html[data-theme="dark"] nav{background:rgba(28,35,45,.72);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+html[data-theme="dark"] .track{background:rgba(255,255,255,.12)}
+html[data-theme="dark"] .ring circle:first-child{stroke:rgba(255,255,255,.12)}
+html[data-theme="dark"] .dots i{background:rgba(255,255,255,.14)}
+html[data-theme="dark"] .opt .k{background:rgba(255,255,255,.08)}
+html[data-theme="dark"] .medals .m{border-color:rgba(255,255,255,.14)}
+html[data-theme="dark"] .books{border-bottom-color:rgba(255,255,255,.10)}
+html[data-theme="dark"] .book.empty{border-color:rgba(255,255,255,.12)}
+html[data-theme="dark"] .banner.win{background:rgba(46,139,106,.14);color:#7fd6b4}
+html[data-theme="dark"] .banner.lose{background:rgba(168,69,60,.14);color:#f0a79f}
+html[data-theme="dark"] .voucher{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14)}
+html[data-theme="dark"] code{background:rgba(255,255,255,.09)}
+html[data-theme="dark"] .btn.ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:var(--ink)}
+html[data-theme="dark"] .streak{color:#ffc27a;border-color:rgba(255,180,90,.28)}
+html[data-theme="dark"] .toast{background:rgba(240,245,252,.95);color:#16202c}
+
 </style>
 </head>
 <body>
@@ -653,7 +741,7 @@ function fresh(){
     cards:WORDS.map((w,i)=>({id:i,w:w[0],m:w[1],ch:w[2],S:0,D:5,seen:false,due:"",last:"",reps:0,lapses:0})),
     weekProgress:[false,false,false,false,false],
     history:[], vouchers:[], redeemed:[], rules:[{id:"r1",type:"streak",n:5,reward:"周日看一集剧",active:true}],
-    arm:"elastic", telemetry:[], last:null, session:null, wordBest:0
+    arm:"elastic", telemetry:[], last:null, session:null, wordBest:0, theme:"light", sound:true
   };
 }
 let S = fresh();
@@ -719,6 +807,12 @@ const MEDALS = [{km:10,label:"10 km 铜牌"},{km:21,label:"21 km 银牌"},{km:42
 const stableCount = () => S.cards.filter(stable).length;
 const marathonKm  = () => stableCount() * KM_PER_CARD;
 const medalOf     = km => MEDALS.filter(m=>km>=m.km).pop() || null;
+function streakDays(){
+  const days = new Set(S.history.map(h=>h.at));
+  let n = 0, d = S.today;
+  while(days.has(d)){ n++; d = addDays(d,-1); }
+  return n;
+}
 
 /* ---------- ui helpers ---------- */
 const $  = q => document.querySelector(q);
@@ -729,7 +823,51 @@ const tone = d => {
   return `rgb(${mix[0]},${mix[1]},${mix[2]})`;
 };
 
-let toastT;
+let toastT, AC=null;
+
+function beep(freq, dur, type, gain){
+  if(S && S.sound === false) return;
+  try{
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = type || "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(gain || .05, AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + (dur || .1));
+    o.connect(g); g.connect(AC.destination);
+    o.start(); o.stop(AC.currentTime + (dur || .1));
+  }catch(e){}
+}
+function buzz(ms){ if(navigator.vibrate) try{ navigator.vibrate(ms); }catch(e){} }
+
+function floatDmg(text, x, y, bad){
+  const el = document.createElement("div");
+  el.className = "dmg" + (bad ? " bad" : "");
+  el.textContent = text;
+  el.style.left = x + "px"; el.style.top = y + "px";
+  el.style.transform = "translate(-50%,0)";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(), 1000);
+}
+function sparks(x, y, n){
+  const colors = ["#2e8b6a","#6ea8e8","#e8b84b","#ffffff"];
+  for(let i=0;i<n;i++){
+    const p = document.createElement("i");
+    p.className = "spark";
+    const a = Math.random()*Math.PI*2, r = 26+Math.random()*46;
+    p.style.left = x+"px"; p.style.top = y+"px";
+    p.style.background = colors[i%colors.length];
+    p.style.setProperty("--dx", Math.cos(a)*r+"px");
+    p.style.setProperty("--dy", Math.sin(a)*r+"px");
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(), 820);
+  }
+}
+function ribbon(text){
+  const r = document.createElement("div");
+  r.className = "ribbon"; r.textContent = text;
+  document.body.appendChild(r);
+  setTimeout(()=>r.remove(), 1150);
+}
 
 /* ============================================================
    screens
@@ -741,7 +879,13 @@ function vToday(){
   const pct = Math.round((done/5)*100);
   const C = 2*Math.PI*44;
   return `
-  <p class="tagline">${S.today} · 第 ${done+1} 天</p>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px">
+    <p class="tagline" style="margin:0">${S.today}</p>
+    <span class="streak ${streakDays()>=3?"hot":""}">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.5 3.2-2.4 4.4-3.6 6.5C7.2 10.6 7 12 7 13a5 5 0 0 0 10 0c0-1.6-.6-3-1.6-4.2-.6 1-1.4 1.7-2.4 1.9.9-2.8.4-6-1-8.7z"/></svg>
+      ${streakDays()} 天
+    </span>
+  </div>
   <h1>今天</h1>
 
   <div class="card hero">
@@ -910,26 +1054,35 @@ function vSettings(){
   const calls = S.telemetry.length;
   const tokens = S.telemetry.reduce((a,t)=>a+t.tokens,0);
   const ruleText = r => r.type==="streak" ? `连续 ${r.n} 天` : r.type==="sessions" ? `累计 ${r.n} 局` : "单局全对";
+  const sec = (icon, title, body) => `
+    <div class="card" style="padding:14px 16px 16px">
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px">
+        <span style="width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)">${icon}</span>
+        <b style="font-size:13px;font-weight:600">${title}</b>
+      </div>
+      ${body}
+    </div>`;
+
   return `
   <p class="tagline">Settings</p>
   <h1>设定</h1>
 
-  <h2>实验分组</h2>
-  <div class="card">
-    <div class="kv"><span>当前</span><b>${S.arm==="elastic"?"弹性 · 断了不清零":"严格 · 断签归零"}</b></div>
-    <button class="btn ghost small" id="toggleArm">切换分组（仅演示）</button>
-    <p class="tiny">两臂只差一件事：缺漏一天后系统怎么反应。</p>
-  </div>
+  ${sec(`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M6 20v-6M18 20V6"/></svg>`, "学习", `
+    <div class="kv"><span>每天预算</span><b>${S.goal.minutes} 分钟</b></div>
+    <div class="kv"><span>擦灰 : 上新</span><b>${Math.round(S.alpha*100)} : ${100-Math.round(S.alpha*100)}</b></div>
+    <div class="kv"><span>目标</span><b>${S.goal.target} 个词 · ${S.goal.days} 天</b></div>`)}
 
-  <h2>承诺规则</h2>
-  <div class="card">
+  ${sec(`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 12h7M11 19V9M18 19v-5"/></svg>`, "对照实验", `
+    <div class="kv"><span>当前分组</span><b>${S.arm==="elastic"?"弹性 · 断了不清零":"严格 · 断签归零"}</b></div>
+    <button class="btn ghost small" id="toggleArm">切换分组（仅演示）</button>
+    <p class="tiny">两臂只差一件事：缺漏一天后系统怎么反应。</p>`)}
+
+  ${sec(`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c.5 3.2-2.4 4.4-3.6 6.5"/><circle cx="12" cy="15" r="5"/></svg>`, "承诺规则", `
     ${S.rules.map(r=>`<div class="kv"><span>${ruleText(r)}</span><b>${esc(r.reward)}</b></div>`).join("")}
     <button class="btn ghost small" id="addRule">＋ 加一条</button>
-    <p class="tiny">规则由代码判定，不由模型判定。</p>
-  </div>
+    <p class="tiny">规则由代码判定，不由模型判定。</p>`)}
 
-  <h2>兑换券</h2>
-  <div class="card">
+  ${sec(`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2"/></svg>`, "兑换券", `
     ${S.vouchers.length ? S.vouchers.map((v,i)=>{
       const done = S.redeemed.indexOf(i)>=0;
       return `<div class="voucher">
@@ -938,25 +1091,27 @@ function vSettings(){
         <div class="v3">${v.at} 发出</div>
         ${done?"":`<button class="btn small" data-redeem="${i}">标记已兑换</button>`}
       </div>`;
-    }).join("") : '<p class="tiny" style="margin:0">达成条件后自动发出。</p>'}
-  </div>
+    }).join("") : '<p class="tiny" style="margin:0">达成条件后自动发出。</p>'}`)}
 
-  <h2>词表</h2>
-  <div class="card">
+  ${sec(`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg>`, "词表与数据", `
     <div class="kv"><span>当前词数</span><b>${S.cards.length}</b></div>
-    <input type="file" id="importFile" accept=".csv,.txt" style="margin-top:10px;width:100%">
-    <p class="tiny">每行 <code>单词,中文</code>。导入后成为 B 级内容，进新章节。</p>
-  </div>
-
-  <h2>数据</h2>
-  <div class="card">
     <div class="kv"><span>答题记录</span><b>${S.history.length} 条</b></div>
     <div class="kv"><span>模型调用</span><b>${calls} 次 · ${tokens} tok</b></div>
-    <button class="btn ghost small" id="exportCsv">导出 CSV</button>
-    <button class="btn ghost small" id="resetAll">重置</button>
-  </div>
+    <input type="file" id="importFile" accept=".csv,.txt" style="margin-top:12px;width:100%">
+    <p class="tiny">每行 <code>单词,中文</code>，导入后成为 B 级内容。</p>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn ghost small" id="exportCsv" style="flex:1;margin:0">导出 CSV</button>
+      <button class="btn ghost small" id="resetAll" style="flex:1;margin:0">重置</button>
+    </div>`)}
 
-  <button class="btn ghost" id="openGap">查看功能缺口</button>`;
+  ${sec(`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg>`, "外观与反馈", `
+    <div class="kv"><span>深色模式</span>
+      <b><button class="btn ghost small" id="toggleTheme" style="margin:0">${S.theme==="dark"?"已开启":"已关闭"}</button></b></div>
+    <div class="kv"><span>音效与震动</span>
+      <b><button class="btn ghost small" id="toggleSound" style="margin:0">${S.sound?"开启":"关闭"}</button></b></div>`)}
+
+  <button class="btn ghost" id="openGap">查看功能缺口</button>
+  <p class="tiny" style="text-align:center;margin-top:14px">Cognify v1.0 · 单文件原型 · 数据只存在这台设备</p>`;
 }
 
 function vGap(){
@@ -1029,7 +1184,10 @@ function vSession(){
   if(!q) return vDone();
   const pct = Math.max(0, Math.round(100*s.hp/s.maxHp));
   return `
-  <p class="tagline">第 ${s.i+1} / ${s.queue.length} 题 · ${s.combo>1?"连锁 ×"+(1+.15*(s.combo-1)).toFixed(2):"无连锁"}</p>
+  <p class="tagline">第 ${s.i+1} / ${s.queue.length} 题</p>
+  <div class="combo ${s.combo>1?"":""}">
+    ${s.combo>1?`<b>×${s.combo}</b><span>COMBO</span>`:""}
+  </div>
   <div class="hp"><i style="width:${pct}%"></i></div>
   <div class="hplabel"><span>剩余 ${s.hp} / ${s.maxHp}</span><span>答对继续，答错回血 2</span></div>
 
@@ -1055,10 +1213,9 @@ function answer(idx){
   const rBefore = R(q.card);
 
   reviewUpdate(q.card, right, secs);
-  const dS = q.card.S - (q.card.S - (right ? 0 : 0));
-  s.chosen = idx; s.total++; if(right){ s.right++; s.combo++; s.best=Math.max(s.best,s.combo); } else { s.combo=0; }
+  s.chosen = idx; s.total++;
+  if(right){ s.right++; s.combo++; s.best=Math.max(s.best,s.combo); } else { s.combo=0; }
 
-  const base = {recognition:10}[q.card.item_type] || 10;
   const speed = secs<=4?1:secs<=10?.7:.4;
   const forget = rBefore<.4?1.2:rBefore<.7?1:.8;
   const comboM = 1 + .15*Math.max(0,s.combo-1);
@@ -1067,9 +1224,40 @@ function answer(idx){
 
   S.history.push({at:S.today, word:q.card.w, ok:right, mode:"session"});
   s.feedback = right
-    ? `答对，造成 ${dmg} 点伤害 · 稳定度 ${rBefore>0?q.card.S.toFixed(1):"1.0"} → ${q.card.S.toFixed(1)} 天 · 下次 ${q.card.due}`
-    : `答案是「${esc(q.card.m)}」· 稳定度回落到 ${q.card.S.toFixed(1)} 天，已排进复习`;
-  save(); render();
+    ? `稳定度 ${q.card.S.toFixed(1)} 天 · 下次 ${q.card.due}`
+    : `答案是「${esc(q.card.m)}」· 稳定度回落到 ${q.card.S.toFixed(1)} 天`;
+
+  /* ---- 打擊感 ---- */
+  const opts = document.querySelectorAll(".opt");
+  const wrap = document.querySelector(".qwrap");
+  const el = opts[idx];
+  const r = el ? el.getBoundingClientRect() : {left:innerWidth/2, top:innerHeight/2, width:0};
+  const cx = r.left + r.width/2, cy = r.top;
+
+  if(el){ el.classList.add(right ? "right" : "wrong"); }
+  if(!right && opts[q.ansIdx]) opts[q.ansIdx].classList.add("right");
+
+  if(right){
+    if(wrap) wrap.classList.add("hit");
+    floatDmg("+"+dmg, cx, cy-6);
+    sparks(cx, cy+14, 8 + Math.min(14, s.combo*3));
+    beep(880,.07,"sine",.055);
+    setTimeout(()=>beep(1320,.09,"sine",.045), 65);
+    buzz(16);
+    if(s.combo===3 || s.combo===5 || s.combo===8) ribbon(s.combo + " 连击");
+    const cb = document.querySelector(".combo");
+    if(cb){ cb.classList.remove("pop"); void cb.offsetWidth; cb.classList.add("pop"); }
+  }else{
+    if(wrap) wrap.classList.add("miss");
+    const app = document.querySelector("#app");
+    app.classList.add("shake"); setTimeout(()=>app.classList.remove("shake"), 400);
+    floatDmg("−2", cx, cy-4, true);
+    beep(140,.18,"sawtooth",.05);
+    buzz(45);
+  }
+
+  save();
+  setTimeout(render, 760);
 }
 
 function nextQ(){
@@ -1184,6 +1372,15 @@ function bind(){
   const rs = $("#resetAll"); if(rs) rs.addEventListener("click",()=>{
     if(confirm("清空本地数据？")){ localStorage.removeItem(KEY); S=fresh(); save(); render(); }
   });
+  const tt = $("#toggleTheme");
+  if(tt) tt.addEventListener("click",()=>{
+    S.theme = S.theme==="dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = S.theme;
+    save(); render();
+  });
+  const ts = $("#toggleSound");
+  if(ts) ts.addEventListener("click",()=>{ S.sound = !S.sound; save(); render(); });
+
   const og = $("#openGap"); if(og) og.addEventListener("click",()=>{ S.screen="gaps"; save(); render(); });
 
   const fi = $("#importFile");
@@ -1273,6 +1470,7 @@ $("#gapBtn").addEventListener("click",()=>{ S.screen="gaps"; save(); render(); }
 $("#sheet").addEventListener("click",e=>{ if(e.target.id==="sheet") $("#sheet").classList.remove("on"); });
 
 load();
+document.documentElement.dataset.theme = S.theme || "light";
 if(S.screen==="session" && !S.session) S.screen="today";
 render();
 </script>
