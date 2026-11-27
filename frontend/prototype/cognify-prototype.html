@@ -1,224 +1,162 @@
 <!DOCTYPE html>
 <html lang="zh-Hans">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cognify · 原型 v0.7</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cognify</title>
 <style>
 :root{
-  --paper:#F7F5EF; --card:#FFFFFF; --ink:#1C1B18; --ink2:#4A4740; --muted:#6B675E;
-  --line:#DFDACC; --line2:#EFEBE0;
-  --accent:#2E6B5E; --accent-soft:#E8EFEC;
-  --dust:#B9B4A6;
-  --warn:#8A5A1E; --warn-soft:#F8F0E3;
-  --red:#8C3B34; --red-soft:#F7ECEA;
-  --radius:14px;
+  --ink:#16202c; --ink2:#3d4a5a; --muted:#7b8798;
+  --line:rgba(23,32,44,.10);
+  --glass:rgba(255,255,255,.58); --glass-strong:rgba(255,255,255,.82);
+  --accent:#2f6fb3; --accent-2:#6ea8e8; --accent-soft:rgba(47,111,179,.10);
+  --good:#2e8b6a; --warn:#a8722a; --bad:#a8453c;
+  --r-md:16px; --r-sm:11px;
+  --shadow:0 12px 34px rgba(23,32,44,.10),0 2px 6px rgba(23,32,44,.05);
+  --shadow-sm:0 4px 14px rgba(23,32,44,.07);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;height:100%}
-body{
-  background:#E7E3D8;color:var(--ink);
-  font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-  display:flex;align-items:center;justify-content:center;
+html,body{height:100%;margin:0}
+body{font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);
+  background:radial-gradient(120% 90% at 12% 0%,#fdfaf3 0%,rgba(253,250,243,0) 55%),
+    radial-gradient(110% 80% at 100% 8%,#e7eefb 0%,rgba(231,238,251,0) 60%),
+    radial-gradient(120% 100% at 50% 120%,#eef3ec 0%,rgba(238,243,236,0) 60%),#f4f2ec;
+  display:flex;align-items:center;justify-content:center}
+#app{position:relative;width:100%;max-width:430px;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:460px){
+  #app{height:min(900px,100dvh);border-radius:34px;box-shadow:0 40px 90px rgba(23,32,44,.22);
+    background:rgba(255,255,255,.22);backdrop-filter:blur(6px)}
 }
-#phone{
-  width:100%;max-width:420px;height:100dvh;max-height:900px;
-  background:var(--paper);position:relative;overflow:hidden;
-  display:flex;flex-direction:column;
-  box-shadow:0 24px 60px rgba(0,0,0,.18);
-}
-@media(min-width:460px){#phone{border-radius:28px;height:min(880px,100dvh);max-height:880px}}
-header{
-  padding:15px 18px 11px;display:flex;align-items:center;gap:10px;
-  border-bottom:1px solid var(--line);
-}
-.brand{font-family:Georgia,"Songti SC",serif;font-size:19px;letter-spacing:.01em;line-height:1.15;display:flex;align-items:center;gap:8px}
-.brand .applogo{width:26px;height:26px;border-radius:7px;flex:0 0 auto}
-.brand small{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.1em;font-family:inherit}
+header{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:18px 20px 8px}
+header img{width:30px;height:30px;border-radius:9px;box-shadow:0 3px 10px rgba(47,111,179,.28)}
+.brand{font-family:Georgia,"Songti SC",serif;font-size:19px;line-height:1.1}
+.brand small{display:block;font-size:9.5px;color:var(--muted);letter-spacing:.14em;margin-top:2px}
 .grow{flex:1}
-.iconbtn{
-  border:1px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:999px;padding:6px 11px;font-size:12px;cursor:pointer;font-family:inherit;
-}
-.iconbtn:hover{border-color:var(--muted)}
-main{flex:1;overflow-y:auto;padding:18px 18px 92px}
-nav{
-  position:absolute;left:0;right:0;bottom:0;display:flex;
-  border-top:1px solid var(--line);background:rgba(247,245,239,.97);
-  padding:8px 6px 14px;
-}
-nav button{
-  flex:1;border:0;background:none;color:var(--muted);font-size:11px;
-  padding:5px 0;cursor:pointer;font-family:inherit;
-}
-nav button b{display:block;font-size:15px;font-weight:400;margin-bottom:2px}
-nav button.on{color:var(--accent)}
-
-h1{font-family:Georgia,"Songti SC",serif;font-size:25px;line-height:1.32;margin:2px 0 10px;font-weight:500}
-h2{font-family:Georgia,"Songti SC",serif;font-size:16px;margin:24px 0 10px;font-weight:500}
-p.lead{font-size:13.5px;line-height:1.75;color:var(--ink2);margin:0 0 16px}
-p.tiny{font-size:11.5px;line-height:1.65;color:var(--muted);margin:9px 0 0}
-.tagline{font-size:11px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin:0 0 6px}
-
-.field{margin:15px 0}
-.field label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:7px}
-input[type=text]{
-  width:100%;padding:14px;font-size:16px;font-family:inherit;
-  border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);
-}
-input[type=text]:focus{outline:2px solid var(--accent);outline-offset:-1px}
-.chips{display:flex;gap:7px;flex-wrap:wrap}
-.chip{
-  border:1px solid var(--line);background:var(--card);border-radius:999px;
-  padding:8px 13px;font-size:12.5px;cursor:pointer;color:var(--ink);font-family:inherit;
-}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-
-.btn{
-  display:block;width:100%;padding:15px;border-radius:12px;border:0;
-  background:var(--accent);color:#fff;font-size:14.5px;font-family:inherit;
-  cursor:pointer;margin-top:16px;letter-spacing:.02em;
-}
-.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.btn.small{padding:11px;font-size:12.5px;margin-top:10px}
-
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px}
-.panel+.panel{margin-top:11px}
-.kv{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;padding:7px 0;border-bottom:1px dashed var(--line2)}
+.iconbtn{width:38px;height:38px;border-radius:13px;border:1px solid var(--line);background:var(--glass);
+  backdrop-filter:blur(14px) saturate(1.4);display:grid;place-items:center;cursor:pointer;color:var(--ink2);box-shadow:var(--shadow-sm)}
+.iconbtn:active{transform:scale(.94)}
+main{flex:1 1 auto;min-height:0;overflow-y:auto;padding:6px 20px 108px;scroll-behavior:smooth}
+main::-webkit-scrollbar{width:0}
+.view>*{animation:in .32s cubic-bezier(.2,.7,.2,1) both}
+.view>*:nth-child(2){animation-delay:.04s}
+.view>*:nth-child(3){animation-delay:.08s}
+.view>*:nth-child(4){animation-delay:.12s}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view>*{animation:none}}
+.tagline{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:8px 0 4px}
+h1{font-family:Georgia,"Songti SC",serif;font-size:30px;line-height:1.2;font-weight:400;margin:0 0 4px}
+h2{font-family:Georgia,"Songti SC",serif;font-size:15px;font-weight:400;margin:26px 0 10px}
+.lead{font-size:13px;line-height:1.75;color:var(--ink2);margin:6px 0 16px}
+.card{background:var(--glass);border:1px solid rgba(255,255,255,.72);border-radius:var(--r-md);padding:16px;
+  backdrop-filter:blur(18px) saturate(1.5);box-shadow:var(--shadow);margin-bottom:12px}
+.kv{display:flex;justify-content:space-between;gap:14px;font-size:12.5px;padding:8px 0;border-bottom:1px dashed var(--line)}
 .kv:last-child{border-bottom:0}
-.kv span:first-child{color:var(--muted);flex:0 0 auto}
-.kv b{font-weight:600;text-align:right}
-
-.milestone{display:flex;gap:10px;font-size:12.5px;padding:7px 0;color:var(--muted)}
-.milestone b{color:var(--ink);min-width:38px}
-
-.task{
-  display:flex;align-items:center;gap:13px;background:var(--card);
-  border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:10px;
-  border-left:3px solid var(--accent);cursor:pointer;
-}
-.task .num{font-family:Georgia,serif;font-size:21px;color:var(--accent);min-width:22px}
-.task .txt{flex:1}
-.task .txt b{display:block;font-size:13.5px;margin-bottom:3px}
-.task .txt span{font-size:11.5px;color:var(--muted)}
-.task .go{font-size:11.5px;color:var(--accent)}
-.task.dim{opacity:.45;border-left-color:var(--line);cursor:default}
-
-.allowance{display:flex;gap:4px;margin:8px 0 6px}
-.allowance i{flex:1;height:5px;border-radius:3px;background:var(--line)}
-.allowance i.on{background:var(--accent)}
-
-.qcard{
-  background:var(--card);border:1px solid var(--line);border-radius:18px;
-  padding:26px 20px;text-align:center;margin:12px 0 15px;position:relative;overflow:hidden;
-}
-.qcard .word{font-family:Georgia,serif;font-size:33px;letter-spacing:.01em}
-.qcard .sub{font-size:11.5px;color:var(--muted);margin-top:8px}
-.opt{
-  display:block;width:100%;text-align:left;padding:14px 15px;margin-bottom:9px;
-  border:1px solid var(--line);border-radius:11px;background:var(--card);
-  font-size:14.5px;font-family:inherit;cursor:pointer;color:var(--ink);
-}
-.opt:hover{border-color:var(--muted)}
-.opt.right{border-color:var(--accent);background:var(--accent-soft)}
-.opt.wrong{border-color:var(--red);background:var(--red-soft)}
-.hpwrap{margin:4px 0 8px}
-.hp{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
-.hp i{display:block;height:100%;background:var(--accent);transition:width .45s ease}
-.hplabel{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:5px}
-.fb{font-size:12.5px;color:var(--ink2);min-height:38px;margin:8px 0;line-height:1.6}
-.fb b{color:var(--ink)}
-.float{
-  position:absolute;right:18px;top:14px;font-family:Georgia,serif;font-size:20px;
-  color:var(--accent);opacity:0;transform:translateY(6px);
-}
-.float.play{animation:fly .9s ease forwards}
-@keyframes fly{0%{opacity:0;transform:translateY(8px)}20%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
-
-.shelf{margin-bottom:18px}
-.shelf .cap{font-size:11px;color:var(--muted);margin-bottom:7px;display:flex;justify-content:space-between}
-.books{display:flex;gap:4px;align-items:flex-end;height:82px;border-bottom:2px solid #CFC9B8;padding-bottom:3px}
-.book{width:13px;border-radius:2px 2px 0 0;cursor:pointer;transition:transform .15s ease}
-.book:hover{transform:translateY(-3px)}
-.book.gap{background:transparent;border:1px dashed var(--line);height:56px}
-
-#sheet{position:absolute;inset:0;background:rgba(28,27,24,.35);display:none;align-items:flex-end;z-index:40}
-#sheet.on{display:flex}
-#sheet .inner{background:var(--paper);width:100%;border-radius:20px 20px 0 0;padding:22px 20px 26px;max-height:72%;overflow:auto}
-
-#gap{position:absolute;inset:0;background:var(--paper);z-index:50;display:none;flex-direction:column}
-#gap.on{display:flex}
-#gap .head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
-#gap .body{flex:1;overflow-y:auto;padding:16px 18px 34px}
-.row{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line2);font-size:12.5px}
-.row .st{flex:0 0 40px;font-size:10.5px;padding-top:2px;letter-spacing:.05em}
-.st.real{color:var(--accent)} .st.mock{color:var(--warn)} .st.miss{color:var(--red)}
-.row .nm{flex:1}
-.row .nm b{display:block;font-weight:600;margin-bottom:2px}
-.row .nm span{color:var(--muted);font-size:11.5px;line-height:1.6;display:block}
-.toolrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-
-.voucher{
-  border:1px dashed var(--accent);background:var(--accent-soft);border-radius:12px;
-  padding:14px;margin-top:11px;
-}
-.voucher .v1{font-size:11px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
-.voucher .v2{font-family:Georgia,serif;font-size:17px;margin:4px 0 2px}
-.voucher .v3{font-size:11.5px;color:var(--muted)}
-
-.choice{
-  border:1px solid var(--line);background:var(--card);border-radius:12px;padding:13px;
-  margin-bottom:9px;cursor:pointer;
-}
-.choice:hover{border-color:var(--accent)}
-.choice b{display:block;font-size:13px;margin-bottom:4px}
-.choice span{font-size:11.5px;color:var(--muted);line-height:1.6}
-.choice .delta{color:var(--accent);font-size:11.5px;margin-top:5px;display:block}
-
-.toast{
-  position:absolute;left:18px;right:18px;bottom:84px;background:var(--ink);color:#fff;
-  font-size:12.5px;padding:11px 13px;border-radius:10px;opacity:0;transform:translateY(8px);
-  transition:.25s ease;pointer-events:none;z-index:60;line-height:1.5;
-}
-.toast.on{opacity:1;transform:none}
-
-/* ---- combat layer ---- */
-.enemy{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
-.ename{font-family:Georgia,serif;font-size:14px;margin-bottom:7px;color:var(--ink)}
-.hp{height:9px;background:var(--line);border-radius:5px;overflow:hidden}
-.hp i{display:block;height:100%;background:var(--accent);transition:width .45s ease .16s}
-.hplabel{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:5px}
-.buffs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
-.buffchip{font-size:10.5px;padding:3px 9px;border:1px solid var(--accent);color:var(--accent);border-radius:999px;background:var(--accent-soft)}
-@keyframes shake{0%,100%{transform:translate(0,0)}18%{transform:translate(-4px,2px)}38%{transform:translate(4px,-2px)}58%{transform:translate(-3px,1px)}78%{transform:translate(3px,-1px)}}
-.shake{animation:shake .36s ease}
-@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.035)}100%{transform:scale(1)}}
-.pop{animation:pop .32s ease}
-.float.dmg{color:var(--red)}
-.banner{border-radius:14px;padding:18px;text-align:center;margin-bottom:14px;border:1px solid var(--line)}
-.banner.win{background:var(--accent-soft);border-color:var(--accent)}
-
-/* 马拉松里程 */
-.marathon{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;margin-bottom:12px}
-.marathon .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px}
-.marathon .km{font-family:Georgia,serif;font-size:22px}
-.marathon .km small{font-size:11px;color:var(--muted);font-family:inherit;margin-left:3px}
-.marathon .track{position:relative;height:9px;background:#ece8dc;border-radius:5px;overflow:visible}
-.marathon .fill{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,#3b6ea5,#1f3b52);transition:width .9s cubic-bezier(.2,.7,.2,1)}
-.marathon .mark{position:absolute;top:-4px;width:2px;height:17px;background:#c9c2b0}
-.marathon .mark b{position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:9.5px;color:var(--muted);white-space:nowrap}
-.marathon .medals{display:flex;gap:6px;margin-top:11px}
-.marathon .m{flex:1;text-align:center;font-size:10px;padding:5px 0;border-radius:7px;border:1px dashed var(--line);color:var(--muted)}
-.marathon .m.on{border-style:solid;border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
-
-/* 页面切换 */
-@keyframes pageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-#view>*{animation:pageIn .26s ease-out both}
-@media (prefers-reduced-motion: reduce){#view>*{animation:none}}
-.banner.lose{background:var(--warn-soft);border-color:var(--warn)}
-.banner b{display:block;font-family:Georgia,serif;font-size:19px;margin-bottom:6px}
-.banner span{font-size:12px;color:var(--muted);line-height:1.6}
-/* ================= Word Parkour feature ================= */
+.kv span{color:var(--muted)}
+.kv b{font-weight:600}
+.tiny{font-size:11px;line-height:1.7;color:var(--muted);margin:8px 0 0}
+.hero{display:flex;align-items:center;gap:18px;padding:20px}
+.ring{position:relative;width:104px;height:104px;flex:0 0 auto}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .val b{display:block;font-family:Georgia,serif;font-size:26px;line-height:1}
+.ring .val small{font-size:10px;color:var(--muted);letter-spacing:.08em}
+.hero h3{margin:0 0 6px;font-family:Georgia,serif;font-size:17px;font-weight:400}
+.hero p{margin:0;font-size:12px;color:var(--muted);line-height:1.6}
+.dots{display:flex;gap:5px;margin-top:10px}
+.dots i{width:18px;height:5px;border-radius:3px;background:rgba(23,32,44,.12)}
+.dots i.on{background:var(--accent)}
+.marathon{padding:15px 16px}
+.marathon .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
+.marathon .km{font-family:Georgia,serif;font-size:26px}
+.marathon .km small{font-size:11px;color:var(--muted);margin-left:3px}
+.track{position:relative;height:8px;border-radius:5px;background:rgba(23,32,44,.09)}
+.track .fill{position:absolute;left:0;top:0;bottom:0;border-radius:5px;
+  background:linear-gradient(90deg,var(--accent-2),var(--accent));box-shadow:0 2px 8px rgba(47,111,179,.35);
+  transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.track .mk{position:absolute;top:-4px;width:2px;height:16px;background:rgba(23,32,44,.18)}
+.track .mk b{position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:9.5px;color:var(--muted)}
+.medals{display:flex;gap:7px;margin-top:13px}
+.medals .m{flex:1;text-align:center;font-size:10px;padding:7px 0;border-radius:9px;
+  border:1px dashed rgba(23,32,44,.16);color:var(--muted);transition:.3s}
+.medals .m.on{border:1px solid var(--accent);color:var(--accent);background:var(--accent-soft);font-weight:600}
+.task{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--glass-strong);
+  border:1px solid rgba(255,255,255,.8);border-radius:var(--r-md);padding:15px;margin-bottom:10px;cursor:pointer;
+  box-shadow:var(--shadow-sm);font-family:inherit;color:var(--ink);transition:transform .18s}
+.task:active{transform:scale(.985)}
+.task .ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(145deg,#eaf1fb,#dbe7f7);color:var(--accent)}
+.task .ico.g2{background:linear-gradient(145deg,#eaf6ef,#d7ecdf);color:var(--good)}
+.task .ico.g3{background:linear-gradient(145deg,#fdf0e2,#f7e2c8);color:var(--warn)}
+.task .txt{flex:1;min-width:0}
+.task .txt b{display:block;font-size:14px;margin-bottom:3px}
+.task .txt span{font-size:11.5px;color:var(--muted);line-height:1.5}
+.task .chev{color:rgba(23,32,44,.22);flex:0 0 auto}
+.task.dim{opacity:.45;box-shadow:none;cursor:default}
+.task.dim .chev{display:none}
+.linkrow{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.link{background:none;border:0;color:var(--accent);font-size:12px;font-family:inherit;padding:8px 12px;
+  border-radius:10px;cursor:pointer}
+.link:active{background:var(--accent-soft)}
+nav{position:absolute;left:14px;right:14px;bottom:14px;display:flex;gap:4px;padding:7px;border-radius:22px;
+  background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);
+  backdrop-filter:blur(22px) saturate(1.7);box-shadow:0 10px 30px rgba(23,32,44,.14)}
+nav button{flex:1;border:0;background:none;font-family:inherit;color:var(--muted);display:flex;flex-direction:column;
+  align-items:center;gap:3px;padding:7px 0;border-radius:15px;cursor:pointer;transition:.22s;font-size:10px}
+nav button svg{width:21px;height:21px}
+nav button.on{color:var(--accent);background:rgba(47,111,179,.10)}
+.shelf{margin-bottom:6px}
+.shelf .cap{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:0 2px 8px}
+.books{display:flex;gap:5px;align-items:flex-end;height:104px;padding:0 4px 6px;border-bottom:2px solid rgba(23,32,44,.10)}
+.book{width:15px;border:0;padding:0;border-radius:3px 3px 0 0;cursor:pointer;
+  box-shadow:inset -3px 0 6px rgba(0,0,0,.13);transition:transform .18s}
+.book:active{transform:translateY(-4px)}
+.book.empty{background:transparent;border:1px dashed rgba(23,32,44,.14);box-shadow:none}
+.bars{display:flex;align-items:flex-end;gap:9px;height:110px;padding-top:6px}
+.bars .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.bars .b i{width:100%;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,var(--accent-2),var(--accent));
+  transition:height .8s cubic-bezier(.2,.7,.2,1)}
+.bars .b span{font-size:9.5px;color:var(--muted)}
+.qwrap{padding:22px 18px;text-align:center}
+.qwrap .word{font-family:Georgia,serif;font-size:36px}
+.qwrap .pos{font-size:11px;color:var(--muted);margin-top:6px;letter-spacing:.1em;text-transform:uppercase}
+.hp{height:7px;border-radius:4px;background:rgba(23,32,44,.10);overflow:hidden;margin:14px 0 6px}
+.hp i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#6ea8e8,#2f6fb3);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.hplabel{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted)}
+.opt{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:15px 16px;margin-bottom:9px;
+  border:1px solid rgba(255,255,255,.8);border-radius:var(--r-sm);background:var(--glass-strong);font-size:14.5px;
+  font-family:inherit;color:var(--ink);cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .15s}
+.opt:active{transform:scale(.985)}
+.opt .k{width:22px;height:22px;border-radius:7px;background:rgba(23,32,44,.06);display:grid;place-items:center;
+  font-size:11px;color:var(--muted);flex:0 0 auto}
+.opt.right{border-color:rgba(46,139,106,.5);background:rgba(46,139,106,.10)}
+.opt.wrong{border-color:rgba(168,69,60,.45);background:rgba(168,69,60,.08)}
+.fb{min-height:40px;font-size:12.5px;line-height:1.65;color:var(--ink2);margin:6px 0}
+.btn{width:100%;border:0;border-radius:15px;padding:16px;font-size:15px;font-family:inherit;
+  background:linear-gradient(160deg,#3b7cbf,#245a94);color:#fff;cursor:pointer;box-shadow:0 10px 24px rgba(47,111,179,.32);
+  transition:transform .16s}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:var(--glass);color:var(--ink);border:1px solid rgba(255,255,255,.8);box-shadow:var(--shadow-sm)}
+.btn.small{padding:11px 14px;font-size:12.5px;border-radius:12px;margin-top:10px;width:auto;display:inline-block}
+#sheet{position:absolute;inset:0;background:rgba(23,32,44,.28);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40;display:flex;align-items:flex-end}
+#sheet.on{opacity:1;pointer-events:auto}
+#sheet .inner{width:100%;background:var(--glass-strong);backdrop-filter:blur(26px) saturate(1.6);border-radius:26px 26px 0 0;
+  padding:22px 20px 34px;transform:translateY(20px);transition:transform .3s cubic-bezier(.2,.7,.2,1);
+  border-top:1px solid rgba(255,255,255,.9);max-height:82%;overflow-y:auto}
+#sheet.on .inner{transform:none}
+.toast{position:absolute;left:50%;bottom:96px;transform:translate(-50%,14px);opacity:0;background:rgba(23,32,44,.92);
+  color:#fff;font-size:12px;padding:10px 16px;border-radius:12px;transition:.3s;pointer-events:none;z-index:60;max-width:86%;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.banner{border-radius:var(--r-sm);padding:12px 14px;font-size:12px;line-height:1.65;margin-bottom:12px}
+.banner.win{background:rgba(46,139,106,.10);border:1px solid rgba(46,139,106,.25);color:#1f6b4f}
+.banner.lose{background:rgba(168,69,60,.08);border:1px solid rgba(168,69,60,.22);color:#8c3b34}
+.banner b{display:block;font-size:13.5px;margin-bottom:3px}
+.voucher{border:1px dashed rgba(23,32,44,.18);border-radius:12px;padding:12px;margin-bottom:9px;background:rgba(255,255,255,.5)}
+.voucher .v1{font-size:9.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.voucher .v2{font-size:14px;margin:3px 0 2px;font-weight:600}
+.voucher .v3{font-size:11px;color:var(--muted)}
+input[type=file]{font-size:12px}
+code{background:rgba(23,32,44,.06);padding:1px 5px;border-radius:4px;font-size:11px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #wordGame{
   --mg-ink:#163a5f;
   --mg-blue:#2f80ed;
@@ -559,39 +497,47 @@ input[type=text]:focus{outline:2px solid var(--accent);outline-offset:-1px}
   #wordGame .mg-bank-status{font-size:9px;margin-top:3px}
 }
 
+
 </style>
 </head>
 <body>
-<div id="phone">
+<div id="app">
   <header>
-    <div class="brand"><img class="applogo" alt="" src="data:image/png;base64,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"><span>Cognify<small id="ver">原型 v0.7</small></span></div>
+    <img id="logo" alt="" src="data:image/png;base64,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">
+    <div class="brand">Cognify<small>ADAPTIVE LEARNING</small></div>
     <div class="grow"></div>
-    <button class="iconbtn" id="gapBtn">缺口</button>
+    <button class="iconbtn" id="gapBtn" aria-label="功能缺口">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3 3 7.5l9 4.5 9-4.5z"/><path d="M3 12.5 12 17l9-4.5"/><path d="M3 17.5 12 22l9-4.5"/>
+      </svg>
+    </button>
   </header>
 
-  <main id="view"></main>
+  <main><div class="view" id="view"></div></main>
 
-  <nav id="nav">
-    <button data-go="today" class="on"><b>◉</b>今天</button>
-    <button data-go="library"><b>▤</b>书架</button>
-    <button data-go="progress"><b>◔</b>进度</button>
-    <button data-go="settings"><b>⚙</b>设定</button>
+  <nav>
+    <button data-go="today" class="on">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>
+      今天
+    </button>
+    <button data-go="library">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h7M8 11h7"/></svg>
+      书架
+    </button>
+    <button data-go="progress">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      进度
+    </button>
+    <button data-go="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      设定
+    </button>
   </nav>
 
   <div id="sheet"><div class="inner" id="sheetBody"></div></div>
   <div class="toast" id="toast"></div>
 
-  <div id="gap">
-    <div class="head">
-      <div class="brand" style="font-size:15px">缺口清单</div>
-      <div class="grow"></div>
-      <button class="iconbtn" id="gapClose">返回</button>
-    </div>
-    <div class="body" id="gapBody"></div>
-  </div>
-
-  <!-- ================= Word Parkour feature ================= -->
-  <div id="wordGame" class="closed" role="dialog" aria-modal="true" aria-label="单词跑酷">
+<div id="wordGame" class="closed" role="dialog" aria-modal="true" aria-label="单词跑酷">
     <div class="mg-topbar">
       <button class="mg-back" id="mgBackBtn" type="button" aria-label="返回学习页">←</button>
       <div class="mg-title"><b>单词跑酷</b><span>实战 · 今日到期卡</span></div>
@@ -675,1073 +621,664 @@ input[type=text]:focus{outline:2px solid var(--accent);outline-offset:-1px}
 </div>
 
 <script>
-(function(){
-"use strict";
-
-/* ================= data ================= */
-const WORDS=[
- ["appointment","预约；约会",1],["reservation","预订",1],["equipment","设备",1],["argument","争论；论点",1],
- ["treatment","治疗；对待",1],["schedule","日程表",1],["receipt","收据",1],["luggage","行李",1],
- ["neighbour","邻居",1],["weather","天气",1],
- ["hypothesis","假设",2],["evidence","证据",2],["analysis","分析",2],["consequence","后果",2],
- ["procedure","程序；步骤",2],["criterion","标准（单数）",2],["phenomenon","现象",2],["variable","变量",2],
- ["framework","框架",2],["significance","重要性；显著性",2],
- ["negotiation","谈判",3],["deadline","截止期限",3],["colleague","同事",3],["revenue","收入；营收",3],
- ["proposal","提案",3],["contract","合同",3],["budget","预算",3],["strategy","策略",3],
- ["objective","目标",3],["resource","资源",3],
- ["tendency","倾向",4],["assumption","假定",4],["attitude","态度",4],["capacity","容量；能力",4],
- ["contrast","对比",4],["emphasis","强调",4],["principle","原则",4],["priority","优先次序",4],
- ["reputation","声誉",4],["transition","过渡",4]
+/* ============================================================
+   Cognify — app shell
+   Single memory core, three practice renderers.
+   ============================================================ */
+const KEY = "cognify.v3";
+const WORDS = [
+  ["appointment","预约；约会",1],["reservation","预订",1],["equipment","设备",1],["argument","争论；论点",1],
+  ["treatment","治疗；对待",1],["schedule","日程表",1],["receipt","收据",1],["luggage","行李",1],
+  ["neighbour","邻居",1],["weather","天气",1],
+  ["hypothesis","假设",2],["evidence","证据",2],["analysis","分析",2],["consequence","后果",2],
+  ["procedure","程序；步骤",2],["criterion","标准",2],["phenomenon","现象",2],["variable","变量",2],
+  ["framework","框架",2],["significance","重要性",2],
+  ["negotiation","谈判",3],["deadline","截止期限",3],["colleague","同事",3],["revenue","收入",3],
+  ["proposal","提案",3],["contract","合同",3],["budget","预算",3],["strategy","策略",3],
+  ["objective","目标",3],["resource","资源",3],
+  ["tendency","倾向",4],["assumption","假定",4],["attitude","态度",4],["capacity","容量；能力",4],
+  ["contrast","对比",4],["emphasis","强调",4],["principle","原则",4],["priority","优先次序",4],
+  ["reputation","声誉",4],["transition","过渡",4]
 ];
-const PER_WORD_MIN = 1.6;   // 首次 + 平均复习，估算用
-const ADHERENCE = 0.8;
-const KEY="cognify_shell_v2";
 
-/* ================= helpers ================= */
-const $=(s,r)=>(r||document).querySelector(s);
-const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
-function todayISO(){const d=new Date();return d.toISOString().slice(0,10);}
-function addDays(iso,n){const d=new Date(iso);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);}
-function daysBetween(a,b){return Math.round((new Date(b)-new Date(a))/86400000);}
-const WEEKS=["一","二","三","四","五"];
+const todayISO = () => { const d=new Date(),p=n=>String(n).padStart(2,"0"); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`; };
+const addDays = (iso,n) => { const d=new Date(iso+"T00:00:00"); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); };
+const daysBetween = (a,b) => Math.max(0, Math.round((new Date(b+"T00:00:00")-new Date(a+"T00:00:00"))/86400000));
 
-/* ================= state ================= */
-let S=null;
 function fresh(){
   return {
-    v:2, screen:"onboarding",
-    goal:{topic:"英文",scene:"日常对话",days:84,minutes:15,target:600},
-    alpha:0.5,
+    v:3, screen:"today", today:todayISO(),
+    goal:{topic:"英文",days:84,minutes:15,target:600},
+    alpha:.5,
     cards:WORDS.map((w,i)=>({id:i,w:w[0],m:w[1],ch:w[2],S:0,D:5,seen:false,due:"",last:"",reps:0,lapses:0})),
-    today:todayISO(), weekProgress:[false,false,false,false,false],
-    vouchers:[], last:null, session:null, negotiated:null, accepted:false, bonusNew:0,
-    wordBest:0, customBank:[], wordBankSource:"cognify",
-    rules:[{id:"r1",type:"streak",n:5,reward:"周日看一集剧",active:true}],
-    history:[],
-    arm:"elastic", telemetry:[], weeklySeen:null, redeemed:[]
+    weekProgress:[false,false,false,false,false],
+    history:[], vouchers:[], redeemed:[], rules:[{id:"r1",type:"streak",n:5,reward:"周日看一集剧",active:true}],
+    arm:"elastic", telemetry:[], last:null, session:null, wordBest:0
   };
 }
+let S = fresh();
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 function load(){
   try{
-    const r=localStorage.getItem(KEY);
-    if(r){
-      S=JSON.parse(r);
-      if(S.v===2){
-        if(typeof S.wordBest!=="number") S.wordBest=0;
-        if("mathBest" in S) delete S.mathBest;
-        if(!Array.isArray(S.customBank)) S.customBank=[];
-        if(S.wordBankSource!=="custom"&&S.wordBankSource!=="cognify") S.wordBankSource="cognify";
-        // 舊存檔補齊新欄位，避免讀到 undefined
-        if(!Array.isArray(S.history)) S.history=[];
-        if(!Array.isArray(S.rules)) S.rules=[{id:"r1",type:"streak",n:5,reward:"周日看一集剧",active:true}];
-        if(!Array.isArray(S.telemetry)) S.telemetry=[];
-        if(!Array.isArray(S.redeemed)) S.redeemed=[];
-        if(!Array.isArray(S.vouchers)) S.vouchers=[];
-        if(S.arm!=="elastic"&&S.arm!=="strict") S.arm="elastic";
-        S.cards=S.cards.map(function(c){
-          if(typeof c.D!=="number") c.D=5;
-          return c;
-        });
+    const r = localStorage.getItem(KEY);
+    if(r){ const o=JSON.parse(r);
+      if(o && o.v===3){
+        S = Object.assign(fresh(), o);
+        S.cards = S.cards.map(c=>({ D:5, ...c }));
+        ["history","vouchers","redeemed","rules","telemetry","weekProgress"].forEach(k=>{ if(!Array.isArray(S[k])) S[k]=fresh()[k]; });
         return;
       }
     }
   }catch(e){}
-  S=fresh();
-}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
-function wordBest(){return Math.max(0,Number(S.wordBest)||0);}
-function cleanBankEntries(entries){
-  const out=[],seen=new Set();
-  (Array.isArray(entries)?entries:[]).forEach(function(item){
-    if(!item) return;
-    const word=String(item.word!=null?item.word:item.en!=null?item.en:item.prompt!=null?item.prompt:"").trim().slice(0,96);
-    const meaning=String(item.meaning!=null?item.meaning:item.zh!=null?item.zh:item.answer!=null?item.answer:"").trim().slice(0,96);
-    if(!word||!meaning) return;
-    const key=word.toLocaleLowerCase();
-    if(seen.has(key)) return;
-    seen.add(key);
-    out.push({word:word,meaning:meaning});
-  });
-  return out.slice(0,500);
-}
-function openWordGame(){if(window.CognifyWordGame){window.CognifyWordGame.open();}else{toast("单词跑酷正在加载，请稍后再试");}}
-
-/* ================= model ================= */
-function R(c){ if(!c.seen)return 1; const t=Math.max(0,daysBetween(c.last,S.today)); return Math.pow(0.9, t/Math.max(.4,c.S)); }
-function dustOf(c){ return 1-R(c); }
-function isDue(c){ return c.seen && daysBetween(c.due,S.today)>=0; }
-function stable(c){ return c.S>=7; }
-function blend(hex,k){
-  const g=185; const a=parseInt(hex.slice(1,3),16),b=parseInt(hex.slice(3,5),16),d=parseInt(hex.slice(5,7),16);
-  return "rgb("+Math.round(a+(g-a)*k)+","+Math.round(b+(g-b)*k)+","+Math.round(d+(g-d)*k)+")";
-}
-const CH={1:"#8FA98C",2:"#93A0B5",3:"#C2A176",4:"#A98FA0"};
-
-/* feasibility */
-function feasibility(g){
-  const capacity=g.days*g.minutes*ADHERENCE;
-  const needed=g.target*PER_WORD_MIN;
-  return {capacity,needed,coverage:Math.min(1,capacity/needed)};
-}
-function optionsFor(g){
-  const f=feasibility(g);
-  const daysNeed=Math.ceil(f.needed/(g.minutes*ADHERENCE));
-  const targetFit=Math.floor(f.capacity/PER_WORD_MIN);
-  const minNeed=Math.ceil(f.needed/(g.days*ADHERENCE));
-  return [
-    {k:"extend",b:"把期限拉长到 "+daysNeed+" 天",s:"目标不变，节奏不变，只是慢一点完成。",apply:function(){g.days=daysNeed;}},
-    {k:"cut",b:"把目标降到 "+targetFit+" 个词",s:"期限不变，每天不变，承认这一次只能覆盖这么多。",apply:function(){g.target=targetFit;}},
-    {k:"push",b:"每天加到 "+minNeed+" 分钟",s:"目标和期限都不变，但每天要多花这些时间，你要确定做得到。",apply:function(){g.minutes=minNeed;}}
-  ];
+  S = fresh(); save();
 }
 
-/* scheduler */
-function reviewPool(){ return S.cards.filter(isDue).sort((x,y)=>R(x)-R(y)); }
+/* ---------- memory model (same maths as the back end) ---------- */
+const R      = c => c.seen ? Math.pow(0.9, daysBetween(c.last, S.today) / Math.max(0.4, c.S)) : 1;
+const dustOf = c => c.seen ? 1 - R(c) : 1;
+const stable = c => c.seen && c.S >= 7;
+const isDue  = c => c.seen && c.due && c.due <= S.today;
+
+function reviewUpdate(c, right, secs){
+  if(!c.seen){ c.seen=true; c.S=1; }
+  if(right){
+    const k = secs<=4 ? 2.2 : secs<=10 ? 1.5 : 1.15;
+    c.S = Math.min(365, c.S*k + 0.5);
+    c.D = Math.max(1, (c.D||5) - 0.25);
+  }else{
+    c.S = Math.max(0.6, c.S*0.45);
+    c.D = Math.min(10, (c.D||5) + 0.9);
+    c.lapses = (c.lapses||0) + 1;
+  }
+  c.reps = (c.reps||0) + 1;
+  c.last = S.today;
+  c.due  = addDays(S.today, Math.max(1, Math.round(c.S)));
+}
+
+/* ---------- plans ---------- */
 function newPool(){ return S.cards.filter(c=>!c.seen); }
+function reviewPool(){ return S.cards.filter(isDue).sort((a,b)=>R(a)-R(b)); }
+
 function plan(){
-  const due=reviewPool(), freshCards=newPool();
-  const reviewN=Math.min(due.length, Math.max(1,Math.round(S.goal.minutes*S.alpha/1.5)));
-  const base=Math.max(1,Math.round(S.goal.minutes*(1-S.alpha)/2.5));
-  const newN=Math.min(freshCards.length, base+(S.bonusNew||0));
-  return {reviewN,newN,dueTotal:due.length,left:freshCards.length};
-}
-
-/* ================= render ================= */
-const view=$("#view");
-function render(){
-  const map={onboarding:vOnboard,negotiate:vNegotiate,contract:vContract,today:vToday,
-             session:vSession,done:vDone,library:vLibrary,progress:vProgress,
-             weekly:vWeekly,settings:vSettings};
-  const fn=map[S.screen]||vToday;
-  view.innerHTML=fn();
-  bind();
-  $$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===S.screen));
-  view.scrollTop=0;
-}
-
-/* ---- onboarding ---- */
-function vOnboard(){
-  return `
-  <p class="tagline">Step 1 · 说一句</p>
-  <h1>我想学什么？</h1>
-  <p class="lead">说一句话就行。系统会把它拆成每天 ${S.goal.minutes} 分钟，之后你不用再想「今天做什么」。</p>
-
-  <div class="field">
-    <label>你的目标</label>
-    <input type="text" id="goalInput" value="我想学英文" autocomplete="off">
-  </div>
-  <div class="field"><label>为了什么</label>
-    <div class="chips" id="scene">
-      <button class="chip on" data-v="日常对话">日常对话</button>
-      <button class="chip" data-v="考试">考试</button>
-      <button class="chip" data-v="工作">工作</button>
-      <button class="chip" data-v="看剧">看剧</button>
-    </div>
-  </div>
-  <div class="field"><label>每天能花多久</label>
-    <div class="chips" id="mins">
-      <button class="chip" data-v="10">10 分钟</button>
-      <button class="chip on" data-v="15">15 分钟</button>
-      <button class="chip" data-v="30">30 分钟</button>
-    </div>
-  </div>
-  <div class="field"><label>大概什么时候要用</label>
-    <div class="chips" id="dl">
-      <button class="chip" data-v="28">4 周</button>
-      <button class="chip on" data-v="84">12 周</button>
-      <button class="chip" data-v="182">半年</button>
-    </div>
-  </div>
-  <button class="btn" id="mk">生成学习契约</button>
-  <p class="tiny">这一步在真实版里由模型解析；原型用模板。选「4 周」会触发可行性谈判——那是下面最有意思的一屏。</p>`;
-}
-
-/* ---- negotiate ---- */
-function vNegotiate(){
-  const f=feasibility(S.goal);
-  const opts=optionsFor(S.goal);
-  return `
-  <p class="tagline">Step 2 · 谈判</p>
-  <h1>这个目标装不下</h1>
-  <p class="lead">你要 ${S.goal.target} 个词，${S.goal.days} 天，每天 ${S.goal.minutes} 分钟。按八成执行率算，只能覆盖 ${Math.round(f.coverage*100)}%。</p>
-
-  <div class="panel">
-    <div class="kv"><span>需要</span><b>${Math.round(f.needed)} 分钟</b></div>
-    <div class="kv"><span>可用</span><b>${Math.round(f.capacity)} 分钟</b></div>
-    <div class="kv"><span>覆盖率</span><b style="color:var(--red)">${Math.round(f.coverage*100)}%</b></div>
-  </div>
-
-  <h2>你有三个选择</h2>
-  ${opts.map((o,i)=>`<div class="choice" data-opt="${i}"><b>${o.b}</b><span>${o.s}</span></div>`).join("")}
-
-  <p class="tiny">系统不会替你决定，也不会假装排得下。选一个之后才会生成契约。</p>`;
-}
-
-/* ---- contract ---- */
-function vContract(){
-  const g=S.goal, w=Math.round(g.days/7);
-  return `
-  <p class="tagline">Step 3 · 契约</p>
-  <h1>你的学习契约</h1>
-  <p class="lead">${w} 周后，你能不看字幕听懂慢速对话，并用 ${g.target} 个高频词讲清一件事。</p>
-  <div class="panel">
-    <div class="kv"><span>每天</span><b>${g.minutes} 分钟</b></div>
-    <div class="kv"><span>每周</span><b>5 天</b></div>
-    <div class="kv"><span>总词量</span><b>${g.target} 个</b></div>
-    <div class="kv"><span>原型内置</span><b>${S.cards.length} 个（第 1 章）</b></div>
-  </div>
-  <h2>里程碑</h2>
-  <div class="milestone"><b>W${Math.max(1,Math.round(w*0.33))}</b><span>${Math.round(g.target*0.33)} 词 · 自我介绍 60 秒</span></div>
-  <div class="milestone"><b>W${Math.max(2,Math.round(w*0.66))}</b><span>${Math.round(g.target*0.66)} 词 · 听懂 1 分钟对话</span></div>
-  <div class="milestone"><b>W${w}</b><span>${g.target} 词 · 讲清一件事 3 分钟</span></div>
-  <button class="btn" id="accept">接受契约</button>
-  <p class="tiny">契约一旦接受，每天的量和复习比例就由系统管；你可以改目标，但不能改「怎么记才记得住」。</p>`;
-}
-
-/* ---- today ---- */
-function vToday(){
-  const p=plan();
-  const done=S.weekProgress.filter(Boolean).length;
-  const empty=(p.reviewN===0&&p.newN===0);
-  return `
-  <p class="tagline">Day ${Math.max(1,S.weekProgress.filter(Boolean).length+1)} · 一局 ${S.goal.minutes} 分钟</p>
-  <h1>今天</h1>
-  <div class="allowance">${S.weekProgress.map(v=>`<i class="${v?"on":""}"></i>`).join("")}</div>
-  <p class="tiny" style="margin-top:2px">本周完成 ${done}/5 天${done>=5?" · 已达标，兑换券已发放":""}</p>
-
-  ${marathonCard()}
-
-  <div class="task ${p.newN?"":"dim"}" data-start="new">
-    <div class="num">1</div>
-    <div class="txt"><b>新学 · 约 5 分钟</b><span>${p.newN? p.newN+" 个新词 · 首次认记" : "这一章的词都上架了"}</span></div>
-    <div class="go">${p.newN?"开始 ›":""}</div>
-  </div>
-  <div class="task ${p.reviewN?"":"dim"}" data-start="review">
-    <div class="num">2</div>
-    <div class="txt"><b>复习 · 约 4 分钟</b><span>${p.dueTotal? p.dueTotal+" 张到期，本次出 "+p.reviewN+" 张" : "今天没有到期的卡"}</span></div>
-    <div class="go">${p.reviewN?"开始 ›":""}</div>
-  </div>
-  <div class="task ${empty?"dim":"mix"}" data-start="mix">
-    <div class="num">3</div>
-    <div class="txt"><b>实战 · 约 3 分钟</b><span>三条跑道，出的是今天到期的卡；跑满 10 道结算</span></div>
-    <div class="go">开跑 ›</div>
-  </div>
-
-  <button class="btn ghost" id="floor">今天没空 → 切成 5 分钟保底版</button>
-  <p class="tiny">保底版只做复习，没学的新词整体顺延，不会堆到明天变成欠账。</p>
-
-  ${S.vouchers.length?`<div class="voucher">
-    <div class="v1">奖励兑换券</div>
-    <div class="v2">${S.vouchers[0].title}</div>
-    <div class="v3">你自己设的规则 · 周达标后发出</div>
-  </div>`:""}`;
-}
-
-/* ---- session (combat) ---- */
-const BUFFS=[
- {k:"eye",  n:"锐眼", d:"本局多一次出手。"},
- {k:"chain",n:"连锁", d:"本局剩余回合伤害 +30%。"},
- {k:"focus",n:"定力", d:"下一题少一个干扰项，变成三选一。"},
- {k:"warm", n:"余温", d:"本局答对的卡，稳定度额外 +20%。"},
- {k:"greed",n:"贪多", d:"伤害翻倍，但答错时对手回血也翻倍。"}
-];
-function seedPick(n,seed){
-  let x=(seed>>>0)||1; const idx=[]; for(let i=0;i<BUFFS.length;i++) idx.push(i);
-  for(let i=idx.length-1;i>0;i--){ x=(x*1664525+1013904223)>>>0; const j=x%(i+1); const t=idx[i]; idx[i]=idx[j]; idx[j]=t; }
-  return idx.slice(0,n).map(function(i){return BUFFS[i];});
-}
-function hashStr(str){ let h=2166136261; for(let i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619);} return h>>>0; }
-
-function vSession(){
-  const s=S.session;
-  if(s.choosing) return vBuffPick();
-  const c=s.queue[s.i];
-  if(!c) return vDone();
-  const pct=Math.max(0,Math.round(100*s.hp/s.maxHp));
-  return `
-  <div class="enemy">
-    <div class="ename">遗忘兽 · 第 ${c.ch} 章</div>
-    <div class="hp"><i style="width:${pct}%"></i></div>
-    <div class="hplabel"><span>剩余 ${Math.max(0,s.hp)} / ${s.maxHp}</span><span>出手 ${s.used} / ${s.maxActions}</span></div>
-  </div>
-  ${s.buffs.length?`<div class="buffs">${s.buffs.map(function(x){return `<span class="buffchip">${x}</span>`;}).join("")}</div>`:""}
-  ${s.combo>1?`<p class="tiny" style="margin:0 0 8px">连锁 ×${(1+0.15*(s.combo-1)).toFixed(2)} · 已连对 ${s.combo} 题</p>`:""}
-  <div class="qcard" id="qc">
-    <div class="float" id="float"></div>
-    <div class="word">${c.w}</div>
-    <div class="sub">选择最接近的意思</div>
-  </div>
-  ${s.options.map(function(o,i){return `<button class="opt" data-opt="${i}">${o}</button>`;}).join("")}
-  <div class="fb" id="fb"></div>
-  <button class="btn ghost small" id="next" style="display:none">继续 ›</button>`;
-}
-
-function vBuffPick(){
-  const s=S.session;
-  return `
-  <p class="tagline">第 ${s.used} 次出手后</p>
-  <h1>三选一</h1>
-  <p class="lead">本局内有效，结算即清空。它不会变成永久加成。</p>
-  ${s.offer.map(function(b,i){return `<div class="choice" data-buff="${i}"><b>${b.n}</b><span>${b.d}</span></div>`;}).join("")}
-  <p class="tiny">这就是「局内清空、局外不掉」的那条边界：buff 只在这一局存在，书架上的一个字节都不会变。</p>`;
-}
-
-/* ---- done / settlement ---- */
-function vDone(){
-  const l=S.last||{right:0,total:0,delta:0,dmg:0,used:0,win:false,combo:0,hp:0,maxHp:0};
-  const p=plan();
-  const bonus=S.bonusNew||0;
-  return `
-  <p class="tagline">结算</p>
-  ${l.win
-    ? `<div class="banner win"><b>这一局清空了</b><span>不是拿到了奖励，是这几张卡真的稳了。<br>下周它还会回来一点——因为你确实会忘。</span></div>`
-    : `<div class="banner lose"><b>没清空这一章</b><span>还差 ${Math.max(0,l.hp)} 点没打掉，它们下周会重新长回来。<br>但进度、契约、书架上的一个字节都没丢。</span></div>`}
-  <div class="panel">
-    <div class="kv"><span>造成伤害</span><b>${l.dmg}</b></div>
-    <div class="kv"><span>出手</span><b>${l.used} 次</b></div>
-    <div class="kv"><span>答对</span><b>${l.right}/${l.total}</b></div>
-    <div class="kv"><span>最长连锁</span><b>${l.combo||0} 连</b></div>
-    <div class="kv"><span>稳定度提升</span><b>+${l.delta.toFixed(1)} 天</b></div>
-    <div class="kv"><span>里程</span><b>${marathonKm().toFixed(1)} km${medalOf(marathonKm())?" · "+medalOf(marathonKm()).label:""}</b></div>
-    ${bonus?`<div class="kv"><span>省下的出手</span><b>换 ${bonus} 张明日新卡</b></div>`:""}
-  </div>
-  ${(()=>{
-    const wrong=(S.history||[]).filter(function(h){return h.at===S.today && !h.ok;}).slice(-5);
-    if(!wrong.length) return "";
-    return `<h2>这一局答错的词</h2>
-      <div class="panel">${wrong.map(function(w){
-        return `<div class="kv"><span>${w.word}</span><b>已排进复习</b></div>`;
-      }).join("")}</div>`;
-  })()}
-
-  <button class="btn" data-go="today">回到今天</button>
-  <button class="btn ghost" data-go="library">去看书架</button>
-  <p class="tiny">「打得快 → 明天多学一点」是这一层唯一通向局外的桥；否则用户会为了 buff 而打。</p>`;
-}
-
-/* ---- library ---- */
-function vLibrary(){
-  let h=`<p class="tagline">Read only</p><h1>知识书架</h1><p class="lead">灰尘越厚，越快忘。点一本书看细节。</p>`;
-  const chapters=[...new Set(S.cards.map(function(c){return c.ch;}))].sort(function(a,b){return a-b;});
-  for(const ch of chapters){
-    const cs=S.cards.filter(c=>c.ch===ch);
-    const seen=cs.filter(c=>c.seen);
-    const avg=cs.reduce((a,c)=>a+dustOf(c),0)/cs.length;
-    h+=`<div class="shelf"><div class="cap"><span>第 ${ch} 章 · ${seen.length}/${cs.length} 已上架</span><span>平均灰尘 ${avg.toFixed(2)}</span></div><div class="books">`;
-    cs.forEach(c=>{
-      if(!c.seen){ h+=`<div class="book gap"></div>`; }
-      else{
-        const d=dustOf(c);
-        h+=`<div class="book" data-book="${c.id}" title="${c.w}"
-            style="height:${74-Math.round(d*12)}px;background:${blend(CH[ch],d)}"></div>`;
-      }
-    });
-    h+=`</div></div>`;
-  }
-  h+=`<p class="tiny">书的高度随稳定度变化，颜色向灰靠拢的程度 = 灰尘 = 1 − R。这是原型里唯一「真的」的可视化。</p>`;
-  return h;
-}
-
-/* ---- progress ---- */
-function vProgress(){
-  const seen=S.cards.filter(c=>c.seen).length;
-  const st=S.cards.filter(c=>c.seen&&stable(c)).length;
-  const due=reviewPool().length;
-  const sug=S.alpha<0.65&&due>3 ? 0.65 : S.alpha;
-  return `
-  <p class="tagline">Weekly</p>
-  <h1>进度</h1>
-  <div class="panel">
-    <div class="kv"><span>已上架</span><b>${seen}/${S.cards.length}</b></div>
-    <div class="kv"><span>已稳固（S ≥ 7）</span><b>${st}</b></div>
-    <div class="kv"><span>今日到期</span><b>${due}</b></div>
-    <div class="kv"><span>本周完成</span><b>${S.weekProgress.filter(Boolean).length}/5</b></div>
-    <div class="kv"><span>当前擦灰比例</span><b>${Math.round(S.alpha*100)}%</b></div>
-  </div>
-
-  <h2>本周复盘</h2>
-  <div class="panel">
-    <p style="font-size:12.5px;line-height:1.75;margin:0 0 10px;color:var(--ink2)">
-      你这周完成 ${S.weekProgress.filter(Boolean).length}/5 天，有 ${due} 张卡到期没碰。
-    </p>
-    <button class="btn small" data-go="weekly">打开本周复盘 ›</button>
-    <p class="tiny">复盘只会「提议」，你不点接受，计划不会变。</p>
-  </div>
-
-  <h2>更多</h2>
-  <div class="panel">
-    <button class="btn ghost small" data-go="settings">设定 · 规则 · 导入导出</button>
-    <button class="btn ghost small" id="reset">重置全部数据</button>
-  </div>`;
-}
-
-/* ================= bind ================= */
-
-/* ================= weekly review ================= */
-function vWeekly(){
-  const done=S.weekProgress.filter(Boolean).length;
-  const due=reviewPool().length;
-  const freshN=newPool().length;
-  const sug=(S.alpha<0.65 && due>3) ? 0.65 : S.alpha;
-  const changed=S.weeklySeen && Math.abs(S.weeklySeen.alpha-S.alpha)<0.001;
-  return `
-  <p class="tagline">Weekly</p>
-  <h1>本周复盘</h1>
-  <p class="lead">系统读了一周的记录，给出一条建议。它只能提议，你不点接受，计划不会变。</p>
-
-  <div class="panel">
-    <div class="kv"><span>本周完成</span><b>${done} / 5 天</b></div>
-    <div class="kv"><span>到期未复习</span><b>${due} 张</b></div>
-    <div class="kv"><span>还没上架</span><b>${freshN} 个词</b></div>
-    <div class="kv"><span>当前擦灰 : 上新</span><b>${Math.round(S.alpha*100)} : ${100-Math.round(S.alpha*100)}</b></div>
-  </div>
-
-  <div class="panel">
-    <p style="font-size:12.5px;line-height:1.8;margin:0 0 10px;color:var(--ink2)">
-      ${done>=4 && due<=3
-        ? "这周节奏很稳，到期卡都清掉了。建议保持不变，把省下的时间用来上新。"
-        : done===0
-          ? "这一周还没有开始。先完成一局，系统才拿得到数据来判断你适合什么节奏。"
-          : due>3
-            ? "这周完成 "+done+"/5 天，有 "+due+" 张卡到期没碰。书架的灰正在变厚，建议先把擦灰比例调高，再考虑上新。"
-            : "这周完成 "+done+"/5 天，节奏还可以。到期卡不多，可以适当多上一点新词。"}
-    </p>
-    <button class="btn small" id="acceptAdj" ${sug===S.alpha?"disabled":""}>
-      ${sug===S.alpha?"已经是最优比例":"接受：调到 "+Math.round(sug*100)+" : "+(100-Math.round(sug*100))}
-    </button>
-    <button class="btn ghost small" id="declineAdj">不改，继续</button>
-  </div>
-
-  ${changed?`<div class="voucher">
-    <div class="v1">已生效</div>
-    <div class="v2">擦灰比例 ${Math.round(S.alpha*100)}%</div>
-    <div class="v3">下一局开始，复习段会占 ${Math.round(S.alpha*100)}% 的时间</div>
-  </div>`:""}
-
-  <p class="tiny">这一段在真实版本里由模型生成，读的是 reviews 表的统计。现在是根据本地数据算出来的模板文案。</p>`;
-}
-
-/* ================= settings ================= */
-const RULE_PRESETS=[
-  {type:"streak",  n:5,  reward:"周日看一集剧"},
-  {type:"sessions",n:10, reward:"买一杯咖啡"},
-  {type:"perfect", n:1,  reward:"今晚早睡"}
-];
-function ruleText(r){
-  if(r.type==="streak")   return "连续完成 "+r.n+" 天";
-  if(r.type==="sessions") return "累计完成 "+r.n+" 局";
-  return "单局全对";
-}
-function vSettings(){
-  const calls=S.telemetry.length;
-  const tokens=S.telemetry.reduce(function(a,t){return a+t.tokens;},0);
-  return `
-  <p class="tagline">Settings</p>
-  <h1>设定</h1>
-
-  <h2>实验分组</h2>
-  <div class="panel">
-    <div class="kv"><span>当前分组</span><b>${S.arm==="elastic"?"弹性：断了不清零":"严格：断签归零"}</b></div>
-    <div class="kv"><span>记录字段</span><b>users.experiment_arm</b></div>
-    <button class="btn ghost small" id="toggleArm">切换分组（仅演示用）</button>
-    <p class="tiny">两臂只差一件事：缺漏一天之后系统怎么反应。其余内容与界面完全相同。</p>
-  </div>
-
-  <h2>承诺规则</h2>
-  <div class="panel">
-    ${S.rules.length? S.rules.map(function(r){
-      return `<div class="kv"><span>${ruleText(r)}</span><b>${r.reward}</b></div>`;
-    }).join("") : '<p class="tiny" style="margin:0">还没有规则。规则是你自己定的条件与后果。</p>'}
-    <button class="btn ghost small" id="addRule">＋ 加一条规则</button>
-    <p class="tiny">规则由代码判定，不由模型判定。同一份记录一定得到同一个结果。</p>
-  </div>
-
-  <h2>兑换券</h2>
-  <div class="panel">
-    ${S.vouchers.length? S.vouchers.map(function(v,i){
-      const done=S.redeemed.indexOf(i)>=0;
-      return `<div class="voucher">
-        <div class="v1">${done?"已兑换":"待兑换"}</div>
-        <div class="v2">${v.title}</div>
-        <div class="v3">${v.at} 发出 · ${v.ruleId?ruleText(S.rules.find(function(r){return r.id===v.ruleId;})||{type:"streak",n:5}):"周末达标"}</div>
-        ${done?"":`<button class="btn small" data-redeem="${i}">标记为已兑换</button>`}
-      </div>`;
-    }).join("") : '<p class="tiny" style="margin:0">还没有券。达成条件后会自动发出。</p>'}
-  </div>
-
-  <h2>词表</h2>
-  <div class="panel">
-    <div class="kv"><span>当前词数</span><b>${S.cards.length} 个</b></div>
-    <div class="kv"><span>来源</span><b>A 内建 · B 上传</b></div>
-    <input type="file" id="importFile" accept=".csv,.txt" style="margin-top:10px;font-size:12px;width:100%">
-    <p class="tiny">CSV 或 TXT，每行 <code>单词,中文</code>。导入后成为 B 级内容，进入书架的下一章。</p>
-  </div>
-
-  <h2>数据</h2>
-  <div class="panel">
-    <div class="kv"><span>复习记录</span><b>${S.history.length} 条</b></div>
-    <div class="kv"><span>模型调用</span><b>${calls} 次 · ${tokens} tokens</b></div>
-    <button class="btn ghost small" id="exportCsv">导出 CSV（评估用）</button>
-    <button class="btn ghost small" id="resetAll">重置全部数据</button>
-    <p class="tiny">导出包含每张卡的状态与每次复习的结果，直接喂给 Fisher / Mann-Whitney。</p>
-  </div>
-
-  <h2>模型调用日志</h2>
-  <div class="panel">
-    ${calls? S.telemetry.slice(-6).reverse().map(function(t){
-      return `<div class="kv"><span>${t.label}</span><b>${t.tokens} tok · ${t.ms} ms</b></div>`;
-    }).join("") : '<p class="tiny" style="margin:0">本次会话还没有调用记录。</p>'}
-    <p class="tiny">真实版本写进 llm_telemetry_logs；报告里的能耗数字就是从这里算的。</p>
-  </div>`;
-}
-
-function bind(){
-  $$(".chip").forEach(ch=>ch.addEventListener("click",()=>{
-    $$(".chip",ch.parentElement).forEach(x=>x.classList.remove("on"));
-    ch.classList.add("on");
-  }));
-
-  const mk=$("#mk");
-  if(mk) mk.addEventListener("click",()=>{
-    const t=($("#goalInput").value||"").trim()||"我想学英文";
-    S.goal.topic=t.replace(/^我想学/,"").slice(0,12)||"英文";
-    const sc=$("#scene .chip.on"); if(sc)S.goal.scene=sc.dataset.v;
-    const mn=$("#mins .chip.on"); if(mn)S.goal.minutes=parseInt(mn.dataset.v,10);
-    const dl=$("#dl .chip.on"); if(dl)S.goal.days=parseInt(dl.dataset.v,10);
-    const f=feasibility(S.goal);
-    logCall("目标解析"); logCall("课程编译");
-    S.screen = f.coverage<0.95 ? "negotiate" : "contract";
-    save(); render();
-  });
-
-  $$("[data-opt].choice").forEach(el=>el.addEventListener("click",()=>{
-    const opt=optionsFor(S.goal)[parseInt(el.dataset.opt,10)];
-    opt.apply();
-    S.negotiated=opt.k; S.screen="contract"; save(); render();
-  }));
-
-  const ac=$("#accept");
-  if(ac) ac.addEventListener("click",()=>{S.accepted=true;S.screen="today";save();render();});
-
-  $$(".task").forEach(t=>{
-    if(t.dataset.word){t.addEventListener("click",openWordGame);return;}
-    if(t.classList.contains("dim")||!t.dataset.start) return;
-    t.addEventListener("click",function(){
-      // 第 3 段「实战」就是跑酷：同一批到期卡，换一种呈现方式
-      if(t.dataset.start==="mix"){ openWordGame(); return; }
-      start(t.dataset.start);
-    });
-  });
-
-  const fl=$("#floor");
-  if(fl) fl.addEventListener("click",()=>{toast("已切成 5 分钟保底：只做复习，未学的顺延");start("review",true);});
-
-  $$(".opt").forEach(o=>o.addEventListener("click",()=>answer(parseInt(o.dataset.opt,10))));
-  const nx=$("#next");
-  if(nx) nx.addEventListener("click",function(){
-    const s=S.session;
-    if(s.hp<=0 || s.actions<=0){ finish(s.hp<=0); return; }
-    if(s.choosing){ render(); return; }
-    s.i++;
-    if(s.i>=s.queue.length) finish(false);
-    else { prep(); save(); render(); }
-  });
-
-  $$("[data-buff]").forEach(function(el){
-    el.addEventListener("click",function(){
-      applyBuff(S.session.offer[parseInt(el.dataset.buff,10)]);
-    });
-  });
-
-  $$("[data-go]",view).forEach(b=>b.addEventListener("click",()=>{S.screen=b.dataset.go;save();render();}));
-  $$("#acceptAdj").forEach(function(btn){
-    btn.addEventListener("click",function(){
-      const due=reviewPool().length;
-      S.alpha=(S.alpha<0.65 && due>3) ? 0.65 : S.alpha;
-      S.weeklySeen={alpha:S.alpha, at:S.today};
-      save(); render();
-      toast("已调整：复习占比 "+Math.round(S.alpha*100)+"%");
-    });
-  });
-  $$("#declineAdj").forEach(function(btn){
-    btn.addEventListener("click",function(){ toast("保持原样。系统不会再提第二次。"); });
-  });
-
-  const ta=$("#toggleArm");
-  if(ta) ta.addEventListener("click",function(){
-    S.arm = S.arm==="elastic" ? "strict" : "elastic";
-    save(); render();
-    toast(S.arm==="elastic" ? "已切到弹性组" : "已切到严格组（断签归零）");
-  });
-
-  const ar=$("#addRule");
-  if(ar) ar.addEventListener("click",function(){
-    const preset=RULE_PRESETS[S.rules.length % RULE_PRESETS.length];
-    S.rules.push({id:"r"+(S.rules.length+1), type:preset.type, n:preset.n, reward:preset.reward, active:true});
-    save(); render();
-    toast("已加规则："+ruleText(preset));
-  });
-
-  $$("[data-redeem]").forEach(function(btn){
-    btn.addEventListener("click",function(){
-      const i=parseInt(btn.dataset.redeem,10);
-      if(S.redeemed.indexOf(i)<0) S.redeemed.push(i);
-      save(); render();
-      toast("已兑换："+S.vouchers[i].title);
-    });
-  });
-
-  const expBtn=$("#exportCsv");
-  if(expBtn) expBtn.addEventListener("click",exportCsv);
-
-  const resetBtn=$("#resetAll");
-  if(resetBtn) resetBtn.addEventListener("click",function(){
-    if(confirm("清空所有本地数据？")){ localStorage.removeItem(KEY); S=fresh(); render(); }
-  });
-
-  const fileInput=$("#importFile");
-  if(fileInput) fileInput.addEventListener("change",function(){
-    const f=fileInput.files && fileInput.files[0];
-    if(!f) return;
-    const reader=new FileReader();
-    reader.onload=function(){
-      const added=importCards(String(reader.result||""));
-      render();
-      toast(added ? ("已导入 "+added+" 个新词") : "没有识别到可导入的行（每行：单词,中文）");
-    };
-    reader.readAsText(f,"utf-8");
-  });
-
-  $$("[data-book]").forEach(b=>b.addEventListener("click",()=>openBook(parseInt(b.dataset.book,10))));
-
-  const rs=$("#reset");
-  if(rs) rs.addEventListener("click",()=>{
-    if(confirm("清空所有本地数据？")){localStorage.removeItem(KEY);S=fresh();render();}
-  });
-}
-
-/* ================= run (combat) ================= */
-function start(kind,floor){
-  let q=[];
-  if(kind==="new") q=newPool().slice(0,4);
-  else if(kind==="review") q=reviewPool().slice(0, floor?3:4);
-  else q=reviewPool().slice(0,4).concat(newPool().slice(0,2));
-  if(!q.length){toast("这一类暂时没有内容，先做别的");return;}
-
-  const ch=q[0].ch;
-  const stableCount=S.cards.filter(function(c){return c.ch===ch&&stable(c);}).length;
-  const baseActions=q.length+2+(stableCount>0?1:0);
-  S.session={
-    kind:kind,i:0,queue:q,floor:!!floor,
-    maxHp:q.length*8, hp:q.length*8,
-    actions:baseActions, maxActions:baseActions, used:0,
-    combo:0, best:0, dealt:0,
-    right:0,total:0,delta:0,
-    options:[],ansIdx:0,t0:0,
-    choosing:false, offer:[], buffs:[],
-    chain:false, focus:false, warm:false, greed:false
+  const budget = S.goal.minutes;
+  const reviewShare = Math.round(budget * (0.4 + S.alpha*0.2));
+  const newCap = Math.min(10, Math.max(2, Math.round(budget/1.5)));
+  const rp = reviewPool(), np_ = newPool();
+  return {
+    dueTotal: rp.length,
+    reviewN: Math.min(rp.length, Math.max(2, Math.round(reviewShare/0.7))),
+    newN: Math.min(np_.length, newCap),
+    budget
   };
-  S.bonusNew=0;
-  prep(); S.screen="session"; save(); render();
 }
 
-function prep(){
-  const s=S.session, c=s.queue[s.i];
-  const pool=S.cards.filter(function(x){return x.id!==c.id;}).map(function(x){return x.m;});
-  const want=s.focus?2:3, picks=[];
-  let guard=0;
-  while(picks.length<want && guard++<300){
-    const m=pool[Math.floor(Math.random()*pool.length)];
-    if(picks.indexOf(m)<0 && m!==c.m) picks.push(m);
-  }
-  if(s.focus) s.focus=false;
-  const all=[c.m].concat(picks);
-  for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=all[i];all[i]=all[j];all[j]=t;}
-  s.options=all; s.ansIdx=all.indexOf(c.m); s.t0=Date.now(); answered=false;
-}
+/* ---------- marathon ---------- */
+const KM_PER_CARD = 0.1;
+const MEDALS = [{km:10,label:"10 km 铜牌"},{km:21,label:"21 km 银牌"},{km:42,label:"42 km 金牌"}];
+const stableCount = () => S.cards.filter(stable).length;
+const marathonKm  = () => stableCount() * KM_PER_CARD;
+const medalOf     = km => MEDALS.filter(m=>km>=m.km).pop() || null;
 
-let answered=false;
-function answer(idx){
-  if(answered) return;
-  const s=S.session, c=s.queue[s.i];
-  const right=idx===s.ansIdx;
-  const secs=(Date.now()-s.t0)/1000;
+/* ---------- ui helpers ---------- */
+const $  = q => document.querySelector(q);
+const $$ = q => Array.from(document.querySelectorAll(q));
+const esc = s => String(s).replace(/[&<>"]/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const tone = d => {
+  const base=[59,110,163], g=190, mix=base.map(c=>Math.round(c+(g-c)*d));
+  return `rgb(${mix[0]},${mix[1]},${mix[2]})`;
+};
 
-  // ① 先取「答之前」的状态，伤害要用它
-  const rBefore = c.seen ? R(c) : 1;
+let toastT;
 
-  // ② 记忆更新（这才是真的那一层）
-  let before=c.S;
-  if(!c.seen){ c.seen=true; c.S=1; before=0; }
-  if(right){
-    const k=secs<=4?2.2:secs<=10?1.5:1.15;
-    c.S=Math.min(365, c.S*k+0.5);
-  }else{
-    c.S=Math.max(0.6, c.S*0.45); c.lapses++;
-  }
-  c.D=Math.min(10, Math.max(1, (c.D||5) + (right?-0.25:0.9)));
-  c.reps++; c.last=S.today; c.due=addDays(S.today,Math.max(1,Math.round(c.S)));
-  const dS=c.S-before;
-  s.delta+=dS; s.right+=right?1:0; s.total++;
-  if(!Array.isArray(S.history)) S.history=[];
-  S.history.push({at:S.today, word:c.w, ok:!!right, mode:"session"});
-
-  // ③ 伤害：D = B × 速度 × 遗忘 × 连锁 × buff
-  let dmg=0, heal=0;
-  if(right){
-    const kSpeed = secs<=4?1.0 : secs<=10?0.7 : 0.4;
-    const kForget = rBefore<0.4?1.2 : rBefore<0.7?1.0 : 0.8;
-    const comboMul = 1 + 0.15*s.combo;
-    const buffMul = (s.chain?1.3:1) * (s.greed?2:1);
-    dmg = Math.round(10 * kSpeed * kForget * comboMul * buffMul);
-    dmg = Math.min(Math.round(s.maxHp*0.4), Math.max(1,dmg));
-    s.hp = Math.max(0, s.hp - dmg);
-    s.dealt += dmg;
-    s.combo++; if(s.combo>s.best) s.best=s.combo;
-  }else{
-    heal = Math.min(5, Math.round(s.dealt*0.1)) * (s.greed?2:1);
-    s.hp = Math.min(s.maxHp, s.hp + heal);
-    s.combo = 0;
-  }
-  s.used++; s.actions--;
-
-  // ④ 下一次出手后给 buff
-  s.choosing = (s.used%3===0) && s.hp>0 && s.actions>0;
-  if(s.choosing) s.offer = seedPick(3, hashStr(S.today) + s.used*977);
-
-  answered=true;
-  $$(".opt").forEach(function(o,i){
-    if(i===s.ansIdx) o.classList.add("right");
-    else if(i===idx) o.classList.add("wrong");
-  });
-
-  const qc=$("#qc");
-  if(qc){ qc.classList.remove("pop"); void qc.offsetWidth; qc.classList.add("pop"); }
-  const phone=$("#phone");
-  if(phone && !right){ phone.classList.remove("shake"); void phone.offsetWidth; phone.classList.add("shake"); }
-
-  const fl=$("#float");
-  if(fl){
-    fl.textContent = dmg? ("-"+dmg) : (heal? ("+"+heal) : "0");
-    if(!dmg) fl.classList.add("dmg"); else fl.classList.remove("dmg");
-    fl.classList.remove("play"); void fl.offsetWidth; fl.classList.add("play");
-  }
-
-  const hpBar=$(".hp i"); if(hpBar) hpBar.style.width=Math.round(100*s.hp/s.maxHp)+"%";
-
-  const fb=$("#fb");
-  if(fb){
-    const idxName = right?"对":"答案是「"+c.m+"」";
-    fb.innerHTML="<b>"+idxName+"。</b>"+(dmg?("造成 "+dmg+" 点伤害。 "):(heal?("对手回了 "+heal+" 点。 "):""))+
-      "稳定度 "+(before?before.toFixed(1):"0")+" → "+c.S.toFixed(1)+" 天，下次 "+c.due+"。";
-  }
-  const nx=$("#next");
-  if(nx) nx.style.display="block";
-  save();
-}
-
-function applyBuff(b){
-  const s=S.session;
-  s.buffs.push(b.n);
-  if(b.k==="eye") s.actions+=1;
-  if(b.k==="chain") s.chain=true;
-  if(b.k==="focus") s.focus=true;
-  if(b.k==="warm") s.warm=true;
-  if(b.k==="greed") s.greed=true;
-  s.choosing=false;
-  s.i++;
-  if(s.i>=s.queue.length){ finish(s.hp<=0); }
-  else { prep(); save(); render(); }
-}
-
-function finish(win){
-  const s=S.session;
-  if(s.warm){
-    s.queue.forEach(function(c){ c.S=Math.min(365, c.S*1.2); });
-  }
-  S.last={right:s.right,total:s.total,delta:s.delta,dmg:s.dealt,used:s.used,win:!!win,combo:s.best,hp:s.hp,maxHp:s.maxHp};
-  S.bonusNew=Math.max(0,s.actions);
-  if(s.right>0){
-    const idx=S.weekProgress.findIndex(function(x){return !x;});
-    if(idx>=0) S.weekProgress[idx]=true;
-    evalRules();
-  }
-  S.session=null; S.screen="done"; save(); render();
-}
-
-
-/* ================= marathon ================= */
-function marathonCard(){
-  const km=marathonKm();
-  const pct=Math.min(100, km/42*100);
-  const medal=medalOf(km);
+/* ============================================================
+   screens
+   ============================================================ */
+function vToday(){
+  const p = plan();
+  const done = S.weekProgress.filter(Boolean).length;
+  const km = marathonKm(), medal = medalOf(km);
+  const pct = Math.round((done/5)*100);
+  const C = 2*Math.PI*44;
   return `
-  <div class="marathon">
+  <p class="tagline">${S.today} · 第 ${done+1} 天</p>
+  <h1>今天</h1>
+
+  <div class="card hero">
+    <div class="ring">
+      <svg width="104" height="104" viewBox="0 0 104 104">
+        <circle cx="52" cy="52" r="44" fill="none" stroke="rgba(23,32,44,.09)" stroke-width="8"/>
+        <circle cx="52" cy="52" r="44" fill="none" stroke="url(#g1)" stroke-width="8" stroke-linecap="round"
+          stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}" style="transition:stroke-dashoffset 1s cubic-bezier(.2,.7,.2,1)"/>
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#6ea8e8"/><stop offset="1" stop-color="#2f6fb3"/>
+        </linearGradient></defs>
+      </svg>
+      <div class="val"><b>${done}</b><small>/ 5 天</small></div>
+    </div>
+    <div class="txt">
+      <h3>${p.newN + p.reviewN} 项 · 约 ${p.budget} 分钟</h3>
+      <p>${p.dueTotal ? `${p.dueTotal} 张到期，先擦灰再上新` : "今天没有到期，适合多上几个新词"}</p>
+      <div class="dots">${S.weekProgress.map(v=>`<i class="${v?"on":""}"></i>`).join("")}</div>
+    </div>
+  </div>
+
+  <div class="card marathon">
     <div class="top">
       <div><span class="km">${km.toFixed(1)}<small>km</small></span></div>
       <div style="font-size:10.5px;color:var(--muted)">${medal?medal.label:"目标 42 km"}</div>
     </div>
     <div class="track">
-      <i class="fill" style="width:${pct}%"></i>
-      ${MEDALS.map(function(m){
-        return `<span class="mark" style="left:${m.km/42*100}%"><b>${m.km}</b></span>`;
-      }).join("")}
+      <i class="fill" style="width:${Math.min(100,km/42*100)}%"></i>
+      ${MEDALS.map(m=>`<span class="mk" style="left:${m.km/42*100}%"><b>${m.km}</b></span>`).join("")}
     </div>
     <div class="medals">
-      ${MEDALS.map(function(m){
-        return `<div class="m ${km>=m.km?"on":""}">${km>=m.km?"✓ ":""}${m.label}</div>`;
+      ${MEDALS.map(m=>`<div class="m ${km>=m.km?"on":""}">${km>=m.km?"✓ ":""}${m.label}</div>`).join("")}
+    </div>
+    <p class="tiny">${stableCount()} 张已稳固 · 每 10 张前进 1 km</p>
+  </div>
+
+  <div class="task ${p.newN?"":"dim"}" data-start="new">
+    <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+    <div class="txt"><b>新学</b><span>${p.newN? p.newN+" 个新词 · 首次认记 · 约 5 分钟" : "这一章都上架了"}</span></div>
+    ${p.newN?'<div class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></div>':""}
+  </div>
+
+  <div class="task ${p.reviewN?"":"dim"}" data-start="review">
+    <div class="ico g2"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></div>
+    <div class="txt"><b>复习</b><span>${p.dueTotal? p.dueTotal+" 张到期 · 先擦最厚的灰" : "今天没有到期的卡"}</span></div>
+    ${p.reviewN?'<div class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></div>':""}
+  </div>
+
+  <div class="task" data-start="mix">
+    <div class="ico g3"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M13 3 4 14h6l-1 7 9-11h-6z"/></svg></div>
+    <div class="txt"><b>实战 · 跑酷</b><span>三条跑道 · 出的是到期卡 · 跑满 10 道结算</span></div>
+    <div class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></div>
+  </div>
+
+  <div class="linkrow">
+    <button class="link" id="floor">今天没空 → 5 分钟保底版</button>
+  </div>
+  <p class="tiny" style="text-align:center">保底版只做复习，没学的新词整体顺延，不变成欠账。</p>`;
+}
+
+function vLibrary(){
+  const chapters = [...new Set(S.cards.map(c=>c.ch))].sort((a,b)=>a-b);
+  return `
+  <p class="tagline">Library</p>
+  <h1>知识书架</h1>
+  <p class="lead">灰越厚，越快忘。点一本书看它现在有多稳。</p>
+  ${chapters.map(ch=>{
+    const cards = S.cards.filter(c=>c.ch===ch);
+    const seen = cards.filter(c=>c.seen);
+    const avg = cards.reduce((a,c)=>a+dustOf(c),0)/cards.length;
+    return `<div class="shelf">
+      <div class="cap"><span>第 ${ch} 章</span><span>${seen.length}/${cards.length} · 平均灰 ${avg.toFixed(2)}</span></div>
+      <div class="books">
+        ${cards.map(c=>c.seen
+          ? `<button class="book" data-book="${c.id}" title="${esc(c.w)}" style="height:${Math.round(96-dustOf(c)*26)}px;background:${tone(dustOf(c))}"></button>`
+          : `<div class="book empty" style="height:64px"></div>`).join("")}
+      </div>
+    </div>`;
+  }).join("")}
+  <p class="tiny">书脊颜色与高度只由 1 − R 决定，R 来自 <code>0.9^(t/S)</code>。</p>`;
+}
+
+function vProgress(){
+  const st = stableCount(), km = marathonKm();
+  const hist = S.history.slice(-7);
+  const days = Array.from({length:7},(_,i)=>addDays(S.today, i-6));
+  const counts = days.map(d => S.history.filter(h=>h.at===d).length);
+  const max = Math.max(1, ...counts);
+  const bands = ["稳固","在架","积灰","蒙尘"];
+  const bandCount = [
+    S.cards.filter(c=>c.seen && R(c)>=.9).length,
+    S.cards.filter(c=>c.seen && R(c)>=.7 && R(c)<.9).length,
+    S.cards.filter(c=>c.seen && R(c)>=.4 && R(c)<.7).length,
+    S.cards.filter(c=>c.seen && R(c)<.4).length
+  ];
+  return `
+  <p class="tagline">Progress</p>
+  <h1>进度</h1>
+
+  <div class="card">
+    <div class="kv"><span>里程</span><b>${km.toFixed(1)} km</b></div>
+    <div class="kv"><span>已稳固（S ≥ 7）</span><b>${st} 张</b></div>
+    <div class="kv"><span>已上架</span><b>${S.cards.filter(c=>c.seen).length}/${S.cards.length}</b></div>
+    <div class="kv"><span>本周完成</span><b>${S.weekProgress.filter(Boolean).length}/5</b></div>
+  </div>
+
+  <h2>最近七天</h2>
+  ${S.history.length===0 ? `<div class="card"><p class="tiny" style="margin:0;text-align:center;line-height:1.9">
+    还没有答题记录。<br>完成一局之后，这里会出现柱状图和记忆分布。</p></div>` : `<div class="card">
+    <div class="bars">
+      ${days.map((d,i)=>`<div class="b"><i style="height:${Math.max(4,(counts[i]/max)*76)}px"></i><span>${d.slice(5)}</span></div>`).join("")}
+    </div>
+    <p class="tiny">柱高 = 当天答题次数，最多 ${max} 次。</p>
+  </div>`}
+
+  <h2>记忆分布</h2>
+  <div class="card">
+    <div style="display:flex;height:12px;border-radius:6px;overflow:hidden;margin:4px 0 10px">
+      ${bandCount.map((n,i)=>{
+        const pct = n/Math.max(1,S.cards.filter(c=>c.seen).length)*100;
+        const col = ["#2e8b6a","#6ea8e8","#d9a441","#a8453c"][i];
+        return `<i style="width:${pct}%;background:${col};transition:width .8s"></i>`;
       }).join("")}
     </div>
-    <p class="tiny" style="margin:9px 0 0">${stableCount()} 张已稳固 · 每涨 10 张前进 1 km</p>
+    ${bands.map((b,i)=>`<div class="kv"><span>${b}</span><b>${bandCount[i]} 张</b></div>`).join("")}
+  </div>
+
+  <h2>本周复盘</h2>
+  <div class="card">
+    <p style="font-size:12.5px;line-height:1.75;margin:0 0 10px;color:var(--ink2)">
+      ${S.weekProgress.filter(Boolean).length>=4
+        ? "这周很稳，到期卡都清掉了。可以适当多上一点新词。"
+        : "这周完成 "+S.weekProgress.filter(Boolean).length+"/5 天。灰在变厚，先擦灰再上新。"}
+    </p>
+    <button class="btn small" data-go="weekly">打开本周复盘 ›</button>
   </div>`;
 }
 
-const KM_PER_CARD=0.1;              // 10 张稳固 = 1 km
-const MEDALS=[{km:10,label:"10 km 铜牌"},{km:21,label:"21 km 银牌"},{km:42,label:"42 km 金牌"}];
-function stableCount(){ return S.cards.filter(function(c){return c.seen&&stable(c);}).length; }
-function marathonKm(){ return stableCount()*KM_PER_CARD; }
-function medalOf(km){ return MEDALS.filter(function(m){return km>=m.km;}).pop()||null; }
+function vWeekly(){
+  const done = S.weekProgress.filter(Boolean).length;
+  const due = reviewPool().length;
+  const sug = (S.alpha < .65 && due > 3) ? .65 : S.alpha;
+  return `
+  <p class="tagline">Weekly</p>
+  <h1>本周复盘</h1>
+  <p class="lead">系统读了一周的记录给一条建议。它只能提议，你不接受就不会改。</p>
+  <div class="card">
+    <div class="kv"><span>本周完成</span><b>${done}/5 天</b></div>
+    <div class="kv"><span>到期未复习</span><b>${due} 张</b></div>
+    <div class="kv"><span>擦灰 : 上新</span><b>${Math.round(S.alpha*100)} : ${100-Math.round(S.alpha*100)}</b></div>
+  </div>
+  <div class="card">
+    <p style="font-size:12.5px;line-height:1.75;margin:0 0 12px;color:var(--ink2)">
+      ${done>=4&&due<=3 ? "节奏很稳。建议保持不变，把省下的时间用来上新。"
+        : "这周完成 "+done+"/5 天，有 "+due+" 张到期没碰。建议先把擦灰比例调高。"}
+    </p>
+    <button class="btn small" id="acceptAdj" ${sug===S.alpha?"disabled":""}>
+      ${sug===S.alpha?"已是最优比例":"接受：调到 "+Math.round(sug*100)+" : "+(100-Math.round(sug*100))}
+    </button>
+    <button class="btn ghost small" id="declineAdj">不改</button>
+  </div>
+  <button class="btn ghost" data-go="progress">返回进度</button>`;
+}
 
-/* ================= rules ================= */
+function vSettings(){
+  const calls = S.telemetry.length;
+  const tokens = S.telemetry.reduce((a,t)=>a+t.tokens,0);
+  const ruleText = r => r.type==="streak" ? `连续 ${r.n} 天` : r.type==="sessions" ? `累计 ${r.n} 局` : "单局全对";
+  return `
+  <p class="tagline">Settings</p>
+  <h1>设定</h1>
+
+  <h2>实验分组</h2>
+  <div class="card">
+    <div class="kv"><span>当前</span><b>${S.arm==="elastic"?"弹性 · 断了不清零":"严格 · 断签归零"}</b></div>
+    <button class="btn ghost small" id="toggleArm">切换分组（仅演示）</button>
+    <p class="tiny">两臂只差一件事：缺漏一天后系统怎么反应。</p>
+  </div>
+
+  <h2>承诺规则</h2>
+  <div class="card">
+    ${S.rules.map(r=>`<div class="kv"><span>${ruleText(r)}</span><b>${esc(r.reward)}</b></div>`).join("")}
+    <button class="btn ghost small" id="addRule">＋ 加一条</button>
+    <p class="tiny">规则由代码判定，不由模型判定。</p>
+  </div>
+
+  <h2>兑换券</h2>
+  <div class="card">
+    ${S.vouchers.length ? S.vouchers.map((v,i)=>{
+      const done = S.redeemed.indexOf(i)>=0;
+      return `<div class="voucher">
+        <div class="v1">${done?"已兑换":"待兑换"}</div>
+        <div class="v2">${esc(v.title)}</div>
+        <div class="v3">${v.at} 发出</div>
+        ${done?"":`<button class="btn small" data-redeem="${i}">标记已兑换</button>`}
+      </div>`;
+    }).join("") : '<p class="tiny" style="margin:0">达成条件后自动发出。</p>'}
+  </div>
+
+  <h2>词表</h2>
+  <div class="card">
+    <div class="kv"><span>当前词数</span><b>${S.cards.length}</b></div>
+    <input type="file" id="importFile" accept=".csv,.txt" style="margin-top:10px;width:100%">
+    <p class="tiny">每行 <code>单词,中文</code>。导入后成为 B 级内容，进新章节。</p>
+  </div>
+
+  <h2>数据</h2>
+  <div class="card">
+    <div class="kv"><span>答题记录</span><b>${S.history.length} 条</b></div>
+    <div class="kv"><span>模型调用</span><b>${calls} 次 · ${tokens} tok</b></div>
+    <button class="btn ghost small" id="exportCsv">导出 CSV</button>
+    <button class="btn ghost small" id="resetAll">重置</button>
+  </div>
+
+  <button class="btn ghost" id="openGap">查看功能缺口</button>`;
+}
+
+function vGap(){
+  const items = [
+    ["真","真实接通 · 5 项","记忆模型、排程器、幂等写入、书架渲染、遭遇显示"],
+    ["模","界面真数据假 · 3 项","目标解析、课程编译、契约生成"],
+    ["缺","还没做 · 10 项","账号、PostgreSQL、离线队列、每周文案、可行性谈判、规则引擎、PDF 摄取、遥测、导出、双语"]
+  ];
+  return `
+  <p class="tagline">Gaps</p>
+  <h1>功能缺口</h1>
+  <p class="lead">这份清单是给队友看的，不是给用户看的。</p>
+  ${items.map(([k,t,d])=>`<div class="card">
+    <div class="kv"><span>${t}</span><b>${k}</b></div>
+    <p class="tiny" style="margin:8px 0 0">${d}</p>
+  </div>`).join("")}
+  <button class="btn ghost" data-go="settings">返回设定</button>`;
+}
+
+/* ---------- book sheet ---------- */
+function openBook(id){
+  const c = S.cards.find(x=>String(x.id)===String(id));
+  if(!c) return;
+  const r = R(c), d = dustOf(c);
+  const label = d>.85?"蒙尘 · 几乎忘了":d>.5?"积灰 · 该复习了":d>.15?"在架":"稳固";
+  $("#sheetBody").innerHTML = `
+    <div style="font-family:Georgia,serif;font-size:26px">${esc(c.w)}</div>
+    <div style="color:var(--muted);font-size:13px;margin:4px 0 16px">${esc(c.m)}</div>
+    <div class="kv"><span>状态</span><b>${label}</b></div>
+    <div class="kv"><span>可提取率 R</span><b>${(r*100).toFixed(0)}%</b></div>
+    <div class="kv"><span>灰尘</span><b>${d.toFixed(2)}</b></div>
+    <div class="kv"><span>稳定度 S</span><b>${c.S.toFixed(1)} 天</b></div>
+    <div class="kv"><span>难度 D</span><b>${c.D.toFixed(1)}</b></div>
+    <div class="kv"><span>下次到期</span><b>${c.due||"—"}</b></div>
+    <div class="kv"><span>复习次数</span><b>${c.reps}（失手 ${c.lapses}）</b></div>
+    <p class="tiny">这本书不在今天，就说明它现在足够稳。</p>`;
+  $("#sheet").classList.add("on");
+}
+
+/* ---------- session ---------- */
+function start(kind){
+  const q = kind==="new" ? newPool().slice(0,4)
+          : kind==="review" ? reviewPool().slice(0,4)
+          : reviewPool().slice(0,3).concat(newPool().slice(0,2));
+  if(!q.length){ toast("今天没有可用的内容"); return; }
+  S.session = { queue:q.map(c=>c.id), i:0, hp:q.length*10, maxHp:q.length*10,
+                right:0, total:0, delta:0, combo:0, best:0, t0:Date.now(), opts:null, chosen:null };
+  S.screen = "session"; save(); render();
+}
+
+function currentQuestion(){
+  const s = S.session;
+  const c = S.cards.find(x=>x.id===s.queue[s.i]);
+  if(!c) return null;
+  const others = S.cards.filter(x=>x.id!==c.id && x.m!==c.m);
+  const pool = [];
+  while(pool.length<3 && others.length){
+    const pick = others.splice(Math.floor(Math.random()*others.length),1)[0];
+    if(!pool.includes(pick.m)) pool.push(pick.m);
+  }
+  const opts = [c.m, ...pool].sort(()=>Math.random()-0.5);
+  return { card:c, opts, ansIdx:opts.indexOf(c.m) };
+}
+
+function vSession(){
+  const s = S.session;
+  if(!s) return vToday();
+  if(!s.opts){ s.opts = currentQuestion(); }
+  const q = s.opts;
+  if(!q) return vDone();
+  const pct = Math.max(0, Math.round(100*s.hp/s.maxHp));
+  return `
+  <p class="tagline">第 ${s.i+1} / ${s.queue.length} 题 · ${s.combo>1?"连锁 ×"+(1+.15*(s.combo-1)).toFixed(2):"无连锁"}</p>
+  <div class="hp"><i style="width:${pct}%"></i></div>
+  <div class="hplabel"><span>剩余 ${s.hp} / ${s.maxHp}</span><span>答对继续，答错回血 2</span></div>
+
+  <div class="card qwrap">
+    <div class="word">${esc(q.card.w)}</div>
+    <div class="pos">选一个最接近的意思</div>
+  </div>
+
+  ${q.opts.map((o,i)=>`<button class="opt" data-opt="${i}">
+      <span class="k">${"ABCD"[i]}</span><span>${esc(o)}</span>
+    </button>`).join("")}
+
+  <div class="fb" id="fb">${s.chosen===null?"":s.feedback||""}</div>
+  ${s.chosen===null?`<div class="linkrow"><button class="link" id="retreat">撤退 · 只结束这一局</button></div>`:""}
+  ${s.chosen!==null?`<button class="btn" id="next">${s.i+1<s.queue.length?"继续 ›":"结算"}</button>`:""}`;
+}
+
+function answer(idx){
+  const s = S.session;
+  if(!s || s.chosen!==null) return;
+  const q = s.opts, right = idx===q.ansIdx;
+  const secs = (Date.now()-s.t0)/1000;
+  const rBefore = R(q.card);
+
+  reviewUpdate(q.card, right, secs);
+  const dS = q.card.S - (q.card.S - (right ? 0 : 0));
+  s.chosen = idx; s.total++; if(right){ s.right++; s.combo++; s.best=Math.max(s.best,s.combo); } else { s.combo=0; }
+
+  const base = {recognition:10}[q.card.item_type] || 10;
+  const speed = secs<=4?1:secs<=10?.7:.4;
+  const forget = rBefore<.4?1.2:rBefore<.7?1:.8;
+  const comboM = 1 + .15*Math.max(0,s.combo-1);
+  const dmg = right ? Math.min(Math.round(s.maxHp*.4), Math.round(10*speed*forget*comboM)) : 0;
+  if(right) s.hp = Math.max(0, s.hp - dmg); else s.hp = Math.min(s.maxHp, s.hp + 2);
+
+  S.history.push({at:S.today, word:q.card.w, ok:right, mode:"session"});
+  s.feedback = right
+    ? `答对，造成 ${dmg} 点伤害 · 稳定度 ${rBefore>0?q.card.S.toFixed(1):"1.0"} → ${q.card.S.toFixed(1)} 天 · 下次 ${q.card.due}`
+    : `答案是「${esc(q.card.m)}」· 稳定度回落到 ${q.card.S.toFixed(1)} 天，已排进复习`;
+  save(); render();
+}
+
+function nextQ(){
+  const s = S.session;
+  s.i++; s.chosen = null; s.feedback = ""; s.opts = null; s.t0 = Date.now();
+  if(s.i >= s.queue.length) { finish(s.hp<=0); return; }
+  save(); render();
+}
+
+function finish(win){
+  const s = S.session || {right:0,total:0,combo:0,hp:0,maxHp:0};
+  S.last = {right:s.right, total:s.total, combo:s.best||0, hp:s.hp, maxHp:s.maxHp, win:!!win};
+  if(s.right>0){
+    const idx = S.weekProgress.findIndex(x=>!x);
+    if(idx>=0) S.weekProgress[idx] = true;
+    evalRules();
+  }
+  S.session = null; S.screen = "done"; save(); render();
+}
+
 function evalRules(){
-  const done=S.weekProgress.filter(Boolean).length;
-  const sessions=S.history.length+1;
-  S.rules.forEach(function(r){
+  const done = S.weekProgress.filter(Boolean).length;
+  const sessions = S.history.length;
+  S.rules.forEach(r=>{
     if(!r.active) return;
-    const hit = (r.type==="streak"   && done>=r.n)
+    const hit = (r.type==="streak" && done>=r.n)
              || (r.type==="sessions" && sessions>=r.n)
-             || (r.type==="perfect"  && S.last && S.last.total>0 && S.last.right===S.last.total);
-    if(!hit) return;
-    const already=S.vouchers.some(function(v){return v.ruleId===r.id;});
-    if(already) return;
-    S.vouchers.push({ruleId:r.id, title:r.reward, at:S.today});
+             || (r.type==="perfect" && S.last && S.last.total>0 && S.last.right===S.last.total);
+    if(hit && !S.vouchers.some(v=>v.ruleId===r.id)) S.vouchers.push({ruleId:r.id,title:r.reward,at:S.today});
   });
 }
 
-function logCall(label){
-  S.telemetry.push({
-    label:label,
-    tokens: 120+Math.floor(Math.random()*280),
-    ms: 240+Math.floor(Math.random()*900),
-    at: S.today
-  });
-  if(S.telemetry.length>40) S.telemetry=S.telemetry.slice(-40);
+function vDone(){
+  const l = S.last || {right:0,total:0,combo:0,win:false};
+  const km = marathonKm();
+  const wrong = S.history.filter(h=>h.at===S.today && !h.ok).slice(-5);
+  return `
+  <p class="tagline">结算</p>
+  ${l.win
+    ? `<div class="banner win"><b>这一局清空了</b>不是拿到奖励，是这几张卡真的稳了。下周它还会回来一点。</div>`
+    : `<div class="banner lose"><b>没清空这一局</b>但进度、契约、书架上的灰，一个都没丢。</div>`}
+  <div class="card">
+    <div class="kv"><span>答对</span><b>${l.right}/${l.total}</b></div>
+    <div class="kv"><span>最长连锁</span><b>${l.combo} 连</b></div>
+    <div class="kv"><span>里程</span><b>${km.toFixed(1)} km</b></div>
+    <div class="kv"><span>本周</span><b>${S.weekProgress.filter(Boolean).length}/5 天</b></div>
+  </div>
+  ${wrong.length?`<h2>这一局答错</h2><div class="card">
+    ${wrong.map(w=>`<div class="kv"><span>${esc(w.word)}</span><b>已排进复习</b></div>`).join("")}
+  </div>`:""}
+  <button class="btn" data-go="today">回到今天</button>
+  <button class="btn ghost" data-go="library">去看书架</button>`;
 }
 
+/* ============================================================
+   render
+   ============================================================ */
+const MAP = { today:vToday, library:vLibrary, progress:vProgress, settings:vSettings,
+              weekly:vWeekly, gaps:vGap, session:vSession, done:vDone };
+
+function render(){
+  const fn = MAP[S.screen] || vToday;
+  $("#view").innerHTML = fn();
+  $$("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.go===S.screen));
+  bind();
+  $("#view").parentElement.scrollTop = 0;
+}
+
+function bind(){
+  $$("[data-go]").forEach(b=>b.addEventListener("click",()=>{ S.screen=b.dataset.go; save(); render(); }));
+  $$(".task").forEach(t=>{
+    if(t.classList.contains("dim")) return;
+    t.addEventListener("click",()=>{
+      if(t.dataset.start==="mix"){ openRunner(); return; }
+      start(t.dataset.start);
+    });
+  });
+  $$("[data-book]").forEach(b=>b.addEventListener("click",()=>openBook(b.dataset.book)));
+  $$("[data-opt]").forEach(b=>b.addEventListener("click",()=>answer(parseInt(b.dataset.opt,10))));
+
+  const nx = $("#next"); if(nx) nx.addEventListener("click",nextQ);
+  const rt = $("#retreat"); if(rt) rt.addEventListener("click",()=>finish(false));
+  const fl = $("#floor"); if(fl) fl.addEventListener("click",()=>{ S.goal.minutes=5; save(); start("review"); });
+
+  const aa = $("#acceptAdj");
+  if(aa) aa.addEventListener("click",()=>{
+    const due = reviewPool().length;
+    S.alpha = (S.alpha<.65 && due>3) ? .65 : S.alpha;
+    save(); render(); toast("已调整：擦灰占比 "+Math.round(S.alpha*100)+"%");
+  });
+  const da = $("#declineAdj"); if(da) da.addEventListener("click",()=>toast("保持原样"));
+
+  const ta = $("#toggleArm");
+  if(ta) ta.addEventListener("click",()=>{ S.arm = S.arm==="elastic"?"strict":"elastic"; save(); render();
+    toast(S.arm==="elastic"?"已切到弹性组":"已切到严格组"); });
+
+  const ar = $("#addRule");
+  if(ar) ar.addEventListener("click",()=>{
+    const presets=[{type:"streak",n:5,reward:"周日看一集剧"},{type:"sessions",n:10,reward:"买一杯咖啡"},{type:"perfect",n:1,reward:"今晚早睡"}];
+    const p = presets[S.rules.length % 3];
+    S.rules.push({id:"r"+(S.rules.length+1),...p,active:true});
+    save(); render(); toast("已加规则");
+  });
+
+  $$("[data-redeem]").forEach(b=>b.addEventListener("click",()=>{
+    const i = parseInt(b.dataset.redeem,10);
+    if(S.redeemed.indexOf(i)<0) S.redeemed.push(i);
+    save(); render(); toast("已兑换");
+  }));
+
+  const ex = $("#exportCsv"); if(ex) ex.addEventListener("click",exportCsv);
+  const rs = $("#resetAll"); if(rs) rs.addEventListener("click",()=>{
+    if(confirm("清空本地数据？")){ localStorage.removeItem(KEY); S=fresh(); save(); render(); }
+  });
+  const og = $("#openGap"); if(og) og.addEventListener("click",()=>{ S.screen="gaps"; save(); render(); });
+
+  const fi = $("#importFile");
+  if(fi) fi.addEventListener("change",()=>{
+    const f = fi.files && fi.files[0]; if(!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { const n = importCards(String(rd.result||"")); render(); toast(n?`已导入 ${n} 个新词`:"没有识别到可导入的行"); };
+    rd.readAsText(f,"utf-8");
+  });
+}
+
+/* ---------- io ---------- */
 function exportCsv(){
-  const rows=[["card_id","word","meaning","chapter","stability","difficulty","reps","lapses","due","seen"]];
-  S.cards.forEach(function(c){
-    rows.push([c.id,c.w,c.m,c.ch,c.S.toFixed(2),(c.D||5).toFixed(2),c.reps,c.lapses,c.due||"",c.seen?1:0]);
-  });
-  const csv=rows.map(function(r){return r.join(",");}).join("\n");
-  const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download="cognify_cards_"+S.today+".csv";
+  const rows = [["card_id","word","meaning","chapter","stability","difficulty","reps","lapses","due","seen"]];
+  S.cards.forEach(c=>rows.push([c.id,c.w,c.m,c.ch,c.S.toFixed(2),(c.D||5).toFixed(2),c.reps,c.lapses,c.due||"",c.seen?1:0]));
+  const csv = rows.map(r=>r.join(",")).join("\n");
+  const blob = new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `cognify_${S.today}.csv`;
   a.click();
-  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   toast("已导出 "+S.cards.length+" 张卡");
 }
 
 function importCards(text){
-  const lines=text.split(/\r?\n/).map(function(l){return l.trim();}).filter(Boolean);
-  const maxCh=S.cards.reduce(function(a,c){return Math.max(a,c.ch);},0);
-  let added=0;
-  lines.forEach(function(line){
-    const parts=line.split(/[,\t;]/);
+  const lines = text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  const maxCh = S.cards.reduce((a,c)=>Math.max(a,c.ch),0);
+  let added = 0;
+  lines.forEach(line=>{
+    const parts = line.split(/[,\t;]/);
     if(parts.length<2) return;
-    const w=parts[0].trim(), m=parts.slice(1).join(",").trim();
+    const w = parts[0].trim(), m = parts.slice(1).join(",").trim();
     if(!w||!m) return;
-    if(S.cards.some(function(c){return c.w.toLowerCase()===w.toLowerCase();})) return;
-    S.cards.push({
-      id:"b"+S.cards.length, w:w, m:m, ch:maxCh+1,
-      S:0, D:5, seen:false, due:"", last:"", reps:0, lapses:0
-    });
+    if(S.cards.some(c=>c.w.toLowerCase()===w.toLowerCase())) return;
+    S.cards.push({id:"b"+S.cards.length, w, m, ch:maxCh+1, S:0, D:5, seen:false, due:"", last:"", reps:0, lapses:0});
     added++;
   });
-  save();
-  return added;
+  save(); return added;
 }
 
-/* ================= sheet ================= */
-const sheet=$("#sheet");
-sheet.addEventListener("click",e=>{ if(e.target===sheet) sheet.classList.remove("on"); });
-function openBook(id){
-  const c=S.cards[id], r=R(c), d=dustOf(c);
-  const label=d>0.85?"蒙尘（几乎忘了）":d>0.5?"积灰（该复习了）":d>0.15?"在架":"稳固";
-  $("#sheetBody").innerHTML=`
-    <div style="font-family:Georgia,serif;font-size:25px;margin-bottom:2px">${c.w}</div>
-    <div style="color:var(--muted);font-size:13px;margin-bottom:14px">${c.m}</div>
-    <div class="kv"><span>状态</span><b>${label}</b></div>
-    <div class="kv"><span>可提取概率 R</span><b>${r.toFixed(2)}</b></div>
-    <div class="kv"><span>灰尘 1 − R</span><b>${d.toFixed(2)}</b></div>
-    <div class="kv"><span>稳定度 S</span><b>${c.S.toFixed(1)} 天</b></div>
-    <div class="kv"><span>下次到期</span><b>${c.due||"—"}</b></div>
-    <div class="kv"><span>复习 / 失误</span><b>${c.reps} / ${c.lapses}</b></div>
-    <button class="btn ghost small" id="closeSheet">关闭</button>
-    <p class="tiny">书架只读：真实版里改计划要走「重新排程」，不能在这里删书——删书会把记忆状态抹掉。</p>`;
-  $("#closeSheet").addEventListener("click",()=>sheet.classList.remove("on"));
-  sheet.classList.add("on");
-}
-
-/* ================= gap ================= */
-const MODULES=[
- ["real","记忆模型","R = e^(−t/S)，每次作答改写 S。原型与最终版公式一致。"],
- ["real","排期引擎","按 R 升序取到期卡，按预算截断；改复习比例会立刻反映到今天。"],
- ["real","书架灰尘","灰尘 = 1 − R，书的颜色和高度都跟着变。"],
- ["real","战斗与伤害","伤害 = B × 速度 × 遗忘 × 连锁 × buff，单次上限 40% 血量；答错回血但不倒扣。"],
- ["real","单词跑酷","用 Cognify 词库或导入 JSON/CSV 出题；三条跑道显示中文意思，最高分写回学习档案。"],
- ["real","局内 buff","每三次出手三选一，五种 buff，结算即清空。"],
- ["real","局内外边界","buff、连击、剩余出手都只在本局；稳定度与书架一个字节都不掉。"],
- ["real","可行性谈判","4 周 / 600 词时覆盖率约 35%，必须选一个才能继续。"],
- ["real","每周复盘","提议 + 接受/拒绝，只有点接受才会改比例。"],
- ["real","打卡与兑换券","五个圆点，满 5 天自动发一张券；省下的出手换明日新卡。"],
- ["mock","目标解析","固定模板。真实版由模型把一句话变成结构化目标，含可教性判断。"],
- ["mock","课程编译","内置 40 词 4 章。真实版按 CEFR 分级词库，或从上传材料抽取。"],
- ["mock","周报文案","文字写死。真实版读统计后生成。"],
- ["miss","账号与云同步","只存 localStorage。换设备 = 从零开始。"],
- ["miss","自订规则","现在只有一张固定券。真实版是 IF-THEN 规则引擎 + 兑换记录。"],
- ["miss","上传材料","PDF 解析 → 章节 → 知识点，带页码出处。"],
- ["miss","数据导出","实验要的完成率 / 留存 / 恢复率，现在算不出来。"],
- ["miss","离线与安装","缺 manifest 与 service worker，断网打不开。"]
-];
-const gap=$("#gap");
-$("#gapBtn").addEventListener("click",()=>{renderGap();gap.classList.add("on");});
-$("#gapClose").addEventListener("click",()=>gap.classList.remove("on"));
-
-function renderGap(){
-  const c={real:0,mock:0,miss:0}; MODULES.forEach(m=>c[m[0]]++);
-  const rows=MODULES.map(m=>{
-    const t=m[0]==="real"?"真实":m[0]==="mock"?"模拟":"缺失";
-    return `<div class="row"><div class="st ${m[0]}">${t}</div>
-      <div class="nm"><b>${m[1]}</b><span>${m[2]}</span></div></div>`;
-  }).join("");
-  $("#gapBody").innerHTML=`
-    <p class="lead" style="margin-bottom:12px">这个壳子故意把「真的」和「假的」分开标：${c.real} 项在跑真实逻辑，${c.mock} 项是壳，${c.miss} 项还没有。</p>
-    ${rows}
-    <h2>演示工具</h2>
-    <p class="tiny" style="margin-top:0">只在原型里有。用来演示「三天没学之后会发生什么」。</p>
-    <div class="toolrow">
-      <button class="iconbtn" id="sim">模拟跳过 3 天</button>
-      <button class="iconbtn" id="reset2">清空数据</button>
-    </div>
-    <p class="tiny">跳三天后回书架：书会变矮、颜色变灰、到期卡变多——这就是「恢复」要处理的状态。</p>`;
-  $("#sim").addEventListener("click",()=>{
-    S.today=addDays(S.today,3); save();
-    gap.classList.remove("on"); S.screen="library"; render();
-    toast("已跳到 "+S.today+"，看书架");
-  });
-  $("#reset2").addEventListener("click",()=>{
-    if(confirm("清空所有本地数据？")){localStorage.removeItem(KEY);S=fresh();gap.classList.remove("on");render();}
-  });
-}
-
-/* ================= toast ================= */
-let tt=null;
-function toast(msg){
-  const el=$("#toast"); el.textContent=msg; el.classList.add("on");
-  clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("on"),2800);
-}
-
-/* ================= word game bridge ================= */
+/* ---------- runner bridge ---------- */
 window.CognifyWordBridge = {
-  getBest: function(){ return Math.max(0, Number(S.wordBest) || 0); },
-  commitBest: function(value){
-    value = Math.max(0, Number(value) || 0);
-    if(value > (Number(S.wordBest) || 0)){
-      S.wordBest = value;
-      save();
-    }
+  getCognifyBank(){
+    const due = S.cards.filter(isDue).sort((a,b)=>R(a)-R(b));
+    const rest = S.cards.filter(c=>!isDue(c));
+    return due.concat(rest).map(c=>({word:c.w, meaning:c.m, chapter:c.ch}));
   },
-  getCognifyBank: function(){
-    // 到期卡優先，灰最厚的排前面：跑酷出的題和今天該複習的卡是同一批
-    const due = S.cards.filter(isDue).sort(function(a,b){ return R(a)-R(b); });
-    const rest = S.cards.filter(function(c){ return !isDue(c); });
-    return due.concat(rest).map(function(c){ return {word:c.w, meaning:c.m, chapter:c.ch}; });
-  },
-  getCustomBank: function(){ return cleanBankEntries(S.customBank); },
-  getBankSource: function(){ return S.wordBankSource === "custom" ? "custom" : "cognify"; },
-  setBankSource: function(source){
-    S.wordBankSource = source === "custom" ? "custom" : "cognify";
-    save();
-    return S.wordBankSource;
-  },
-  setCustomBank: function(entries){
-    S.customBank = cleanBankEntries(entries);
-    if(S.customBank.length >= 3) S.wordBankSource = "custom";
-    save();
-    return S.customBank.length;
-  },
-  clearCustomBank: function(){
-    S.customBank = [];
-    if(S.wordBankSource === "custom") S.wordBankSource = "cognify";
-    save();
-  },
-  refresh: function(){
-    if(!S || !S.accepted || S.screen === "session") return;
-    const y = view.scrollTop;
-    render();
-    view.scrollTop = y;
-  }
+  getCustomBank(){ return []; },
+  setCustomBank(){},
+  clearCustomBank(){},
+  getBest(){ return S.wordBest||0; },
+  commitBest(v){ S.wordBest = Math.max(S.wordBest||0, v|0); save(); },
+  getBankSource(){ return "cognify"; },
+  setBankSource(){},
+  refresh(){ render(); }
 };
 
-/* ================= boot ================= */
-$$("#nav button").forEach(b=>b.addEventListener("click",()=>{
-  if(!S.accepted){toast("先完成目标和契约");return;}
-  if(b.dataset.word){openWordGame();return;}
-  S.screen=b.dataset.go; save(); render();
-}));
-window.CognifyReviewHook = function (words) {
-  // 小遊戲答錯的詞，接回同一套記憶模型：穩定度打折、明天重考。
-  // 這樣分數只是顯示，真正被改寫的是書架上的狀態。
-  if (!Array.isArray(words) || !words.length) return 0;
+window.CognifyPracticeHook = function(results){
+  if(!Array.isArray(results) || !results.length) return 0;
   let n = 0;
-  words.forEach(function (w) {
-    const card = S.cards.find(function (c) { return c.w === w; });
-    if (!card) return;
-    if (!card.seen) { card.seen = true; card.S = 1; }
-    card.S = Math.max(0.6, card.S * 0.6);
-    card.lapses = (card.lapses || 0) + 1;
-    card.reps = (card.reps || 0) + 1;
-    card.last = S.today;
-    card.due = addDays(S.today, 1);
+  results.forEach(r=>{
+    const c = S.cards.find(x=>x.w===r.w);
+    if(!c) return;
+    reviewUpdate(c, !!r.ok, 3);
+    S.history.push({at:S.today, word:c.w, ok:!!r.ok, mode:"practice"});
     n++;
   });
-  if (n) save();
+  if(n){ if(n>0){ const i=S.weekProgress.findIndex(x=>!x); if(i>=0) S.weekProgress[i]=true; } evalRules(); save(); }
   return n;
 };
 
-window.CognifyPracticeHook = function (results) {
-  if (!Array.isArray(results) || !results.length) return 0;
-  let n = 0;
-  results.forEach(function (r) {
-    const card = S.cards.find(function (c) { return c.w === r.w; });
-    if (!card) return;
-    if (!card.seen) { card.seen = true; card.S = 1; }
-    if (r.ok) {
-      card.S = Math.min(365, card.S * 1.9 + 0.5);
-      card.D = Math.max(1, (card.D || 5) - 0.25);
-    } else {
-      card.S = Math.max(0.6, card.S * 0.5);
-      card.D = Math.min(10, (card.D || 5) + 0.9);
-      card.lapses = (card.lapses || 0) + 1;
-    }
-    card.reps = (card.reps || 0) + 1;
-    card.last = S.today;
-    card.due = addDays(S.today, Math.max(1, Math.round(card.S)));
-    if (!Array.isArray(S.history)) S.history = [];
-    S.history.push({ at: S.today, word: card.w, ok: !!r.ok, mode: "practice" });
-    n++;
-  });
-  if (n) save();
-  return n;
-};
+function openRunner(){
+  if(window.CognifyWordGame) window.CognifyWordGame.open();
+  else toast("跑酷正在加载，请稍后再试");
+}
 
-load(); render();
-})();
+/* ---------- toast ---------- */
+function toast(msg){
+  const t = $("#toast");
+  t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove("on"), 1900);
+}
+
+/* ---------- boot ---------- */
+$("#gapBtn").addEventListener("click",()=>{ S.screen="gaps"; save(); render(); });
+$("#sheet").addEventListener("click",e=>{ if(e.target.id==="sheet") $("#sheet").classList.remove("on"); });
+
+load();
+if(S.screen==="session" && !S.session) S.screen="today";
+render();
 </script>
 
 <script>
+
 (function(){
   "use strict";
 
@@ -3307,7 +2844,7 @@ load(); render();
     close: closeGame
   };
 })();
-</script>
 
+</script>
 </body>
 </html>
