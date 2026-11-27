@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cognify · 原型 v0.2</title>
+<title>Cognify · 原型 v0.3</title>
 <style>
 :root{
   --paper:#F7F5EF; --card:#FFFFFF; --ink:#1C1B18; --ink2:#4A4740; --muted:#6B675E;
@@ -27,12 +27,13 @@ body{
   display:flex;flex-direction:column;
   box-shadow:0 24px 60px rgba(0,0,0,.18);
 }
-@media(min-width:460px){#phone{border-radius:28px;height:880px}}
+@media(min-width:460px){#phone{border-radius:28px;height:min(880px,100dvh);max-height:880px}}
 header{
   padding:15px 18px 11px;display:flex;align-items:center;gap:10px;
   border-bottom:1px solid var(--line);
 }
-.brand{font-family:Georgia,"Songti SC",serif;font-size:19px;letter-spacing:.01em;line-height:1.15}
+.brand{font-family:Georgia,"Songti SC",serif;font-size:19px;letter-spacing:.01em;line-height:1.15;display:flex;align-items:center;gap:8px}
+.brand .applogo{width:26px;height:26px;border-radius:7px;flex:0 0 auto}
 .brand small{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.1em;font-family:inherit}
 .grow{flex:1}
 .iconbtn{
@@ -199,12 +200,353 @@ input[type=text]:focus{outline:2px solid var(--accent);outline-offset:-1px}
 .banner.lose{background:var(--warn-soft);border-color:var(--warn)}
 .banner b{display:block;font-family:Georgia,serif;font-size:19px;margin-bottom:6px}
 .banner span{font-size:12px;color:var(--muted);line-height:1.6}
+/* ================= Word Parkour feature ================= */
+#wordGame{
+  --mg-ink:#163a5f;
+  --mg-blue:#2f80ed;
+  --mg-sky:#bfeaff;
+  position:absolute;inset:0;z-index:70;
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--mg-sky);color:var(--mg-ink);
+  font-family:"Trebuchet MS","Arial Rounded MT Bold","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;user-select:none;
+}
+#wordGame.closed{display:none}
+
+#wordGame .mg-topbar{
+  flex:0 0 auto;display:flex;align-items:center;gap:10px;
+  padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;
+  background:rgba(247,245,239,.985);border-bottom:1px solid var(--line);
+}
+#wordGame .mg-back{
+  width:34px;height:34px;flex:0 0 34px;padding:0;
+  border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);
+  font:600 17px/1 inherit;cursor:pointer;
+}
+#wordGame .mg-back:hover{border-color:var(--muted)}
+#wordGame .mg-back:active{transform:translateY(1px)}
+#wordGame .mg-title{flex:1;min-width:0;line-height:1.1}
+#wordGame .mg-title b{
+  display:block;margin:0;font-family:Georgia,"Songti SC",serif;
+  font-size:15px;font-weight:500;letter-spacing:.01em;color:var(--ink);
+}
+#wordGame .mg-title span{
+  display:block;margin-top:3px;color:var(--muted);font-size:9.5px;
+  letter-spacing:.1em;text-transform:uppercase;
+}
+#wordGame .mg-top-best{
+  flex:0 0 auto;padding:5px 10px;border:1px solid #D7E5E0;border-radius:999px;
+  background:var(--accent-soft);color:var(--muted);font-size:10.5px;font-weight:600;
+}
+#wordGame .mg-top-best b{color:var(--accent);font-family:Georgia,serif;font-size:15px;margin-left:2px}
+
+#wordGame .game{
+  position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:var(--mg-sky);
+}
+#wordGame #mgCanvas{
+  position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;
+}
+
+/* score / level */
+#wordGame .hud{
+  position:absolute;z-index:10;top:0;left:0;right:0;
+  display:flex;align-items:flex-start;justify-content:space-between;
+  padding:12px 14px 0;pointer-events:none;
+}
+#wordGame .score-card{
+  min-width:94px;padding:6px 16px 7px;
+  background:rgba(255,255,255,.93);border:3px solid #fff;border-radius:20px;
+  box-shadow:0 7px 0 rgba(56,153,196,.16),0 10px 24px rgba(56,153,196,.14);
+}
+#wordGame .hud-label{
+  display:block;margin-bottom:1px;color:#5795b3;font-size:10px;font-weight:900;letter-spacing:.18em;
+}
+#wordGame #mgScore{
+  display:inline-block;color:#155a86;font-size:30px;font-weight:900;line-height:1.05;
+  transform-origin:left center;
+}
+#wordGame #mgScore.pop{animation:mg-score-pop .32s ease-out}
+@keyframes mg-score-pop{
+  0%{transform:scale(1)}
+  45%{transform:scale(1.34);color:#f49b18}
+  100%{transform:scale(1)}
+}
+#wordGame .hud-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+#wordGame .level-chip{
+  padding:6px 13px;color:#6b4800;font-size:13px;font-weight:900;
+  background:#ffe27a;border:3px solid #fff;border-radius:999px;
+  box-shadow:0 5px 0 rgba(189,139,0,.18);
+}
+
+/* question */
+#wordGame .question-banner{
+  position:absolute;z-index:9;top:84px;left:50%;min-width:172px;max-width:calc(100% - 40px);
+  padding:8px 22px 10px;color:#173e62;font-size:clamp(24px,5vw,38px);font-weight:900;line-height:1.1;
+  text-align:center;white-space:nowrap;background:rgba(255,255,255,.96);
+  border:4px solid #fff;border-radius:24px;
+  box-shadow:0 8px 0 rgba(57,150,191,.12),0 12px 28px rgba(35,118,157,.15);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translate(-50%,-10px) scale(.94);
+  transition:opacity .22s ease,transform .22s cubic-bezier(.2,.8,.3,1.2),border-color .2s ease,background .2s ease;
+}
+#wordGame .question-banner.show{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}
+#wordGame .question-banner.correct{color:#087f5b;background:#f0fff8;border-color:#6ee7b7}
+#wordGame .question-banner.wrong{color:#c92a2a;background:#fff4f4;border-color:#fca5a5}
+#wordGame .q-op{padding:0 .12em;color:#ff8a00}
+#wordGame .q-eq{padding:0 .1em;color:#5795b3}
+#wordGame .q-q{color:#2f80ed}
+
+/* touch controls */
+#wordGame .touch-controls{
+  position:absolute;z-index:8;right:calc(env(safe-area-inset-right,0px) + 18px);
+  bottom:calc(env(safe-area-inset-bottom,0px) + 18px);left:calc(env(safe-area-inset-left,0px) + 18px);
+  display:none;align-items:flex-end;justify-content:space-between;pointer-events:none;
+}
+#wordGame .move-btn{
+  width:60px;height:60px;padding:0;color:#1f6f9e;font:900 22px/1 inherit;
+  background:rgba(255,255,255,.9);border:3px solid #fff;border-radius:50%;
+  box-shadow:0 6px 0 rgba(58,150,190,.18),0 8px 20px rgba(58,150,190,.14);
+  pointer-events:auto;cursor:pointer;touch-action:manipulation;
+  transition:transform .1s ease,box-shadow .1s ease;
+}
+#wordGame .move-btn:active{box-shadow:0 2px 0 rgba(58,150,190,.18);transform:translateY(4px)}
+#wordGame .move-btn:focus-visible,#wordGame .mg-back:focus-visible{
+  outline:4px solid rgba(255,209,102,.95);outline-offset:3px;
+}
+
+/* overlays inside the game */
+#wordGame .overlay{
+  position:absolute;z-index:20;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:rgba(42,117,156,.22);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+  transition:opacity .25s ease,visibility .25s ease;
+}
+#wordGame .overlay.hidden{opacity:0;visibility:hidden;pointer-events:none}
+#wordGame .panel{
+  width:min(394px,100%);max-height:calc(100% - 24px);padding:24px 24px 20px;overflow-y:auto;
+  text-align:center;background:rgba(255,255,255,.97);border:4px solid #fff;border-radius:32px;
+  box-shadow:0 22px 55px rgba(31,108,148,.24),0 8px 0 rgba(103,187,220,.16);
+  font-family:inherit;color:var(--mg-ink);
+  transform:translateY(0) scale(1);transition:transform .34s cubic-bezier(.2,.85,.3,1.18);
+}
+#wordGame .overlay.hidden .panel{transform:translateY(20px) scale(.93)}
+#wordGame .logo{
+  display:flex;align-items:center;justify-content:center;width:72px;height:72px;margin:0 auto 8px;
+  color:#fff;font:900 50px/1 "Trebuchet MS",sans-serif;
+  background:linear-gradient(145deg,#ffdb6e 0%,#ffb830 100%);border:4px solid #fff;border-radius:50%;
+  box-shadow:0 7px 0 #e39a16,0 12px 22px rgba(227,154,22,.24);text-shadow:0 3px 0 rgba(196,122,0,.25);
+}
+#wordGame .panel h1{
+  margin:4px 0 7px;color:#155a86;font-family:inherit;font-size:38px;font-weight:900;
+  letter-spacing:.03em;line-height:1.08;text-shadow:0 3px 0 #d7f2ff;
+}
+#wordGame .panel h2{
+  margin:2px 0 5px;color:#155a86;font-family:inherit;font-size:31px;font-weight:900;line-height:1.15;
+}
+#wordGame .lead{margin:0 0 11px;color:#4d8099;font-size:14px;font-weight:700;line-height:1.55}
+#wordGame .rules{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:8px}
+#wordGame .rules span{
+  padding:5px 9px;color:#3c7a99;font-size:11px;font-weight:800;
+  background:#ecfaff;border:2px solid #d2f0ff;border-radius:999px;
+}
+#wordGame .primary-btn{
+  display:block;width:min(260px,100%);margin:12px auto 0;padding:13px 28px 14px;
+  color:#fff;font:900 20px/1.15 inherit;letter-spacing:.04em;
+  background:linear-gradient(180deg,#55abff 0%,#2f80ed 100%);border:0;border-radius:999px;
+  box-shadow:0 6px 0 #1e5fb4,0 12px 24px rgba(47,128,237,.3);cursor:pointer;
+  transition:transform .1s ease,box-shadow .1s ease;
+}
+#wordGame .primary-btn:hover{filter:brightness(1.04)}
+#wordGame .primary-btn:active{box-shadow:0 2px 0 #1e5fb4,0 5px 12px rgba(47,128,237,.24);transform:translateY(4px)}
+#wordGame .primary-btn:focus-visible{outline:4px solid rgba(255,209,102,.95);outline-offset:3px}
+#wordGame .howto{margin:11px 0 0;color:#679ab2;font-size:12px;font-weight:700;line-height:1.5}
+#wordGame .key{
+  display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+  margin:0 2px;padding:0 5px;color:#2b7196;font-size:12px;font-weight:900;
+  background:#edfaff;border:2px solid #cceeff;border-radius:6px;box-shadow:0 2px 0 #c3e9fa;
+  vertical-align:middle;
+}
+#wordGame .over-icon{
+  margin:0 auto 4px;font-size:55px;line-height:1;filter:drop-shadow(0 5px 0 rgba(90,160,190,.16));
+}
+#wordGame .final-score{margin:13px 0 10px;padding:10px 16px 12px;background:#effaff;border:3px dashed #b9e8fb;border-radius:20px}
+#wordGame .final-score span{display:block;margin-bottom:1px;color:#679ab2;font-size:11px;font-weight:900;letter-spacing:.12em}
+#wordGame .final-score strong{color:#155a86;font-size:50px;font-weight:900;line-height:1}
+#wordGame .over-stats{display:flex;justify-content:center;gap:10px;margin:0 0 7px}
+#wordGame .over-stats div{flex:1;padding:7px 8px;background:#fffaf0;border:2px solid #ffedbc;border-radius:14px}
+#wordGame .over-stats span{display:block;margin-bottom:1px;color:#a8894a;font-size:10px;font-weight:800}
+#wordGame .over-stats strong{color:#6b4800;font-size:20px;font-weight:900}
+#wordGame .answer-hint{margin:7px 0 0;color:#7096a7;font-size:12px;font-weight:700}
+#wordGame .sr-only{
+  position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);
+  white-space:nowrap;border:0;clip-path:inset(50%);
+}
+
+@media (hover:none),(max-width:900px){#wordGame .touch-controls{display:flex}}
+
+@media (max-width:430px){
+  #wordGame .panel{padding:21px 18px 18px;border-radius:28px}
+  #wordGame .panel h1{font-size:34px}
+  #wordGame .panel h2{font-size:28px}
+  #wordGame .logo{width:62px;height:62px;margin-bottom:7px;font-size:43px}
+  #wordGame .final-score strong{font-size:44px}
+}
+
+@media (max-height:550px){
+  #wordGame .overlay{padding:9px}
+  #wordGame .panel{
+    max-height:calc(100% - 18px);padding:12px 20px 13px;border-radius:24px;
+  }
+  #wordGame .logo{width:42px;height:42px;margin-bottom:2px;font-size:29px;box-shadow:0 4px 0 #e39a16}
+  #wordGame .panel h1{margin:1px 0 3px;font-size:27px}
+  #wordGame .panel h2{margin:0 0 2px;font-size:24px}
+  #wordGame .lead{margin-bottom:5px;font-size:12px}
+  #wordGame .rules{gap:4px;margin-bottom:3px}
+  #wordGame .rules span{padding:3px 7px;font-size:10px}
+  #wordGame .primary-btn{margin-top:6px;padding:9px 22px 10px;font-size:17px}
+  #wordGame .howto{margin-top:6px;font-size:10px}
+  #wordGame .key{min-width:18px;height:18px;font-size:10px}
+  #wordGame .over-icon{margin-bottom:0;font-size:36px}
+  #wordGame .final-score{margin:6px 0;padding:5px 12px 7px}
+  #wordGame .final-score strong{font-size:36px}
+  #wordGame .over-stats{margin-bottom:3px}
+  #wordGame .over-stats div{padding:4px 6px}
+  #wordGame .over-stats strong{font-size:17px}
+  #wordGame .answer-hint{margin-top:3px;font-size:10px}
+  #wordGame .question-banner{top:66px;padding:4px 16px 6px;font-size:25px;border-width:3px}
+  #wordGame .hud{padding:10px 12px 0}
+  #wordGame .score-card{min-width:78px;padding:4px 12px 5px;border-radius:16px}
+  #wordGame #mgScore{font-size:24px}
+  #wordGame .hud-label{font-size:9px}
+  #wordGame .level-chip{padding:4px 10px;font-size:11px;border-width:2px}
+  #wordGame .touch-controls{bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}
+  #wordGame .move-btn{width:52px;height:52px;font-size:19px}
+}
+
+@media (max-height:390px) and (orientation:landscape){
+  #wordGame .rules{display:none}
+  #wordGame .lead{margin-bottom:2px}
+  #wordGame .howto{margin-top:3px}
+  #wordGame .panel{padding-top:8px;padding-bottom:8px}
+  #wordGame .logo{width:34px;height:34px;font-size:24px}
+  #wordGame .panel h1{font-size:23px}
+  #wordGame .final-score{margin:3px 0;padding:3px 10px 5px}
+  #wordGame .final-score strong{font-size:31px}
+  #wordGame .over-icon{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  #wordGame .overlay,#wordGame .panel,#wordGame .question-banner,#wordGame .primary-btn,#wordGame .move-btn{transition-duration:.01ms}
+  #wordGame #mgScore.pop{animation:none}
+}
+
+/* ================= Word run overrides ================= */
+#wordGame [hidden]{display:none !important}
+#wordGame .logo{letter-spacing:-.06em}
+#wordGame .hud-right{
+  min-width:0;max-width:54%;
+}
+#wordGame .level-chip{
+  max-width:100%;padding:5px 12px;font-size:12px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+#wordGame .question-banner{
+  top:84px;width:max-content;min-width:210px;max-width:calc(100% - 36px);
+  padding:7px 24px 8px;line-height:1.08;white-space:normal;
+  font-size:12px;color:#173e62;
+}
+#wordGame .mg-word{
+  display:block;font-size:clamp(28px, 6vw, 42px);font-weight:900;
+  line-height:1.03;letter-spacing:.005em;overflow-wrap:anywhere;word-break:break-word;
+}
+#wordGame .question-banner.long-word .mg-word{font-size:clamp(20px, 4.7vw, 32px);letter-spacing:0}
+#wordGame .mg-prompt-sub{
+  display:block;margin-top:3px;color:#679ab2;font-size:10.5px;
+  font-weight:800;letter-spacing:.08em;
+}
+#wordGame .question-banner.correct .mg-prompt-sub{color:#0b9b68}
+#wordGame .question-banner.wrong .mg-prompt-sub{color:#b42318}
+
+#wordGame .mg-bank-details{
+  margin:2px 0 9px;border:1px solid #d7edf7;border-radius:14px;
+  background:#f5fcff;overflow:hidden;text-align:left;
+}
+#wordGame .mg-bank-details summary{
+  list-style:none;display:flex;align-items:center;gap:7px;
+  padding:8px 11px;color:#5c8da6;font-size:10.5px;font-weight:800;cursor:pointer;
+}
+#wordGame .mg-bank-details summary::-webkit-details-marker{display:none}
+#wordGame .mg-bank-details summary::after{
+  content:"▾";margin-left:5px;color:#7ba7ba;font-size:10px;
+  transition:transform .18s ease;
+}
+#wordGame .mg-bank-details[open] summary::after{transform:rotate(180deg)}
+#wordGame .mg-bank-details summary b{
+  margin-left:auto;max-width:66%;color:#155a86;font-size:11px;font-weight:900;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+#wordGame .mg-bank-body{
+  padding:0 10px 10px;border-top:1px dashed #d8edf6;
+  background:rgba(255,255,255,.55);
+}
+#wordGame .mg-bank-options{display:flex;gap:6px;margin-top:8px}
+#wordGame .mg-bank-chip{
+  flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;
+  padding:7px 8px;border:1px solid #cdeaf6;border-radius:10px;
+  background:#fff;color:#3b7898;font:800 10.5px/1.2 inherit;text-align:left;cursor:pointer;
+}
+#wordGame .mg-bank-chip small{font-size:9px;color:#7ba7ba;font-weight:700}
+#wordGame .mg-bank-chip.on{
+  border-color:#2f80ed;background:#eaf7ff;color:#145a86;
+  box-shadow:inset 0 0 0 1px #2f80ed;
+}
+#wordGame .mg-bank-chip:disabled{opacity:.42;cursor:not-allowed}
+#wordGame .mg-bank-actions{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+#wordGame .mg-mini-btn{
+  flex:1;min-width:0;padding:6px 8px;border:1px solid #cdeaf6;border-radius:9px;
+  background:#fff;color:#2b7196;font:800 10px/1.2 inherit;cursor:pointer;
+}
+#wordGame .mg-mini-btn:active{transform:translateY(1px)}
+#wordGame .mg-bank-hint{
+  margin:7px 0 0;color:#7ba7ba;font-size:9px;line-height:1.5;word-break:break-all;
+}
+#wordGame .mg-bank-status{
+  min-height:0;margin:5px 0 0;color:#5c8da6;font-size:10px;font-weight:700;line-height:1.45;
+}
+#wordGame .mg-bank-status:empty{display:none}
+#wordGame .mg-bank-status.ok{color:#0b8a5f}
+#wordGame .mg-bank-status.error{color:#bd2b2b}
+
+@media (max-width:430px){
+  #wordGame .hud-right{max-width:55%}
+  #wordGame .level-chip{max-width:100%;font-size:11px;padding:4px 10px}
+  #wordGame .question-banner{min-width:190px;padding:6px 18px 7px}
+}
+
+@media (max-height:550px){
+  #wordGame .question-banner{top:64px;padding:4px 14px 5px;border-width:3px}
+  #wordGame .mg-word{font-size:24px}
+  #wordGame .question-banner.long-word .mg-word{font-size:19px}
+  #wordGame .mg-prompt-sub{font-size:8.5px;margin-top:1px}
+  #wordGame .mg-bank-details{margin:1px 0 4px;border-radius:10px}
+  #wordGame .mg-bank-details summary{padding:5px 8px;font-size:9.5px}
+  #wordGame .mg-bank-details summary b{font-size:9.5px}
+  #wordGame .mg-bank-body{padding:0 7px 7px}
+  #wordGame .mg-bank-options{margin-top:5px;gap:4px}
+  #wordGame .mg-bank-chip{padding:5px 6px;font-size:9px}
+  #wordGame .mg-bank-chip small{font-size:8px}
+  #wordGame .mg-bank-actions{margin-top:4px;gap:4px}
+  #wordGame .mg-mini-btn{padding:5px 6px;font-size:9px}
+  #wordGame .mg-bank-hint{display:none}
+  #wordGame .mg-bank-status{font-size:9px;margin-top:3px}
+}
+
 </style>
 </head>
 <body>
 <div id="phone">
   <header>
-    <div class="brand">Cognify<small id="ver">原型 v0.4</small></div>
+    <div class="brand"><img class="applogo" alt="" src="data:image/png;base64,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"><span>Cognify<small id="ver">原型 v0.4</small></span></div>
     <div class="grow"></div>
     <button class="iconbtn" id="gapBtn">缺口</button>
   </header>
@@ -215,6 +557,7 @@ input[type=text]:focus{outline:2px solid var(--accent);outline-offset:-1px}
     <button data-go="today" class="on"><b>◉</b>今天</button>
     <button data-go="library"><b>▤</b>书架</button>
     <button data-go="progress"><b>◔</b>进度</button>
+    <button data-word="1"><b>Aa</b>单词</button>
   </nav>
 
   <div id="sheet"><div class="inner" id="sheetBody"></div></div>
@@ -227,6 +570,89 @@ input[type=text]:focus{outline:2px solid var(--accent);outline-offset:-1px}
       <button class="iconbtn" id="gapClose">返回</button>
     </div>
     <div class="body" id="gapBody"></div>
+  </div>
+
+  <!-- ================= Word Parkour feature ================= -->
+  <div id="wordGame" class="closed" role="dialog" aria-modal="true" aria-label="单词跑酷">
+    <div class="mg-topbar">
+      <button class="mg-back" id="mgBackBtn" type="button" aria-label="返回学习页">←</button>
+      <div class="mg-title"><b>单词跑酷</b><span>WORD · 词义训练</span></div>
+      <div class="mg-top-best">最高 <b id="mgTopBest">0</b></div>
+    </div>
+
+    <div class="game" id="wordGameView">
+      <canvas id="mgCanvas" aria-label="英文单词跑酷游戏"></canvas>
+
+      <div class="hud">
+        <div class="score-card">
+          <span class="hud-label">得分</span>
+          <strong id="mgScore">0</strong>
+        </div>
+        <div class="hud-right">
+          <div class="level-chip" id="mgLevel">Cognify 词库</div>
+        </div>
+      </div>
+
+      <div class="question-banner" id="mgQuestion" role="status" aria-live="polite" aria-hidden="true"></div>
+
+      <div class="touch-controls" aria-label="跑道控制">
+        <button class="move-btn" id="mgLeftBtn" type="button" aria-label="向左切换跑道">◀</button>
+        <button class="move-btn" id="mgRightBtn" type="button" aria-label="向右切换跑道">▶</button>
+      </div>
+
+      <div class="overlay" id="mgStartOverlay">
+        <div class="panel">
+          <div class="logo" aria-hidden="true">Aa</div>
+          <h1>单词跑酷</h1>
+          <p class="lead">看英文单词，选出正确的中文意思，一路向前冲！</p>
+          <div class="rules" aria-hidden="true">
+            <span>📘 英文单词</span>
+            <span>🚪 3 道门</span>
+            <span>⭐ 选对过关</span>
+          </div>
+
+          <details class="mg-bank-details" id="mgBankDetails">
+            <summary><span>题库</span><b id="mgBankSummary">Cognify 词库 · 40 词</b></summary>
+            <div class="mg-bank-body">
+              <div class="mg-bank-options">
+                <button class="mg-bank-chip on" id="mgCognifyChip" type="button" data-bank="cognify">Cognify 词库<small id="mgCognifyCount">40 词</small></button>
+                <button class="mg-bank-chip" id="mgCustomChip" type="button" data-bank="custom" disabled>我的题库<small id="mgCustomCount">0 词</small></button>
+              </div>
+              <div class="mg-bank-actions">
+                <button class="mg-mini-btn" id="mgImportBtn" type="button">导入 JSON / CSV</button>
+                <button class="mg-mini-btn" id="mgClearBankBtn" type="button" hidden>清除我的题库</button>
+              </div>
+              <p class="mg-bank-hint">CSV：word,meaning · JSON：[{"word":"apple","meaning":"苹果"}]</p>
+              <p class="mg-bank-status" id="mgBankStatus" aria-live="polite"></p>
+              <input id="mgFileInput" type="file" accept=".json,.csv,text/csv,application/json" hidden>
+            </div>
+          </details>
+
+          <button class="primary-btn" id="mgStartBtn" type="button">开始跑酷</button>
+          <p class="howto"><span class="key">←</span><span class="key">→</span> 方向键 / 左右滑动</p>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="mgOverOverlay">
+        <div class="panel">
+          <div class="over-icon" aria-hidden="true">💥</div>
+          <h2>选错了！</h2>
+          <p class="lead">把这个词记下来，再跑一次。</p>
+          <div class="final-score">
+            <span>本次得分</span>
+            <strong id="mgFinalScore">0</strong>
+          </div>
+          <div class="over-stats">
+            <div><span>答对</span><strong id="mgCorrectCount">0</strong></div>
+            <div><span>最高分</span><strong id="mgFinalBest">0</strong></div>
+          </div>
+          <p class="answer-hint" id="mgAnswerHint"></p>
+          <button class="primary-btn" id="mgRestartBtn" type="button">重新开始</button>
+        </div>
+      </div>
+
+      <div class="sr-only" id="mgLive" aria-live="assertive"></div>
+    </div>
   </div>
 </div>
 
@@ -270,11 +696,43 @@ function fresh(){
     alpha:0.5,
     cards:WORDS.map((w,i)=>({id:i,w:w[0],m:w[1],ch:w[2],S:0,seen:false,due:"",last:"",reps:0,lapses:0})),
     today:todayISO(), weekProgress:[false,false,false,false,false],
-    vouchers:[], last:null, session:null, negotiated:null, accepted:false, bonusNew:0
+    vouchers:[], last:null, session:null, negotiated:null, accepted:false, bonusNew:0,
+    wordBest:0, customBank:[], wordBankSource:"cognify"
   };
 }
-function load(){try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);if(S.v===2)return;}}catch(e){}S=fresh();}
+function load(){
+  try{
+    const r=localStorage.getItem(KEY);
+    if(r){
+      S=JSON.parse(r);
+      if(S.v===2){
+        if(typeof S.wordBest!=="number") S.wordBest=0;
+        if("mathBest" in S) delete S.mathBest;
+        if(!Array.isArray(S.customBank)) S.customBank=[];
+        if(S.wordBankSource!=="custom"&&S.wordBankSource!=="cognify") S.wordBankSource="cognify";
+        return;
+      }
+    }
+  }catch(e){}
+  S=fresh();
+}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function wordBest(){return Math.max(0,Number(S.wordBest)||0);}
+function cleanBankEntries(entries){
+  const out=[],seen=new Set();
+  (Array.isArray(entries)?entries:[]).forEach(function(item){
+    if(!item) return;
+    const word=String(item.word!=null?item.word:item.en!=null?item.en:item.prompt!=null?item.prompt:"").trim().slice(0,96);
+    const meaning=String(item.meaning!=null?item.meaning:item.zh!=null?item.zh:item.answer!=null?item.answer:"").trim().slice(0,96);
+    if(!word||!meaning) return;
+    const key=word.toLocaleLowerCase();
+    if(seen.has(key)) return;
+    seen.add(key);
+    out.push({word:word,meaning:meaning});
+  });
+  return out.slice(0,500);
+}
+function openWordGame(){if(window.CognifyWordGame){window.CognifyWordGame.open();}else{toast("单词跑酷正在加载，请稍后再试");}}
 
 /* ================= model ================= */
 function R(c){ if(!c.seen)return 1; const t=Math.max(0,daysBetween(c.last,S.today)); return Math.pow(0.9, t/Math.max(.4,c.S)); }
@@ -432,6 +890,12 @@ function vToday(){
     <div class="num">3</div>
     <div class="txt"><b>实战 · 约 6 分钟</b><span>混合出题，考的是提取不是认记</span></div>
     <div class="go">开始 ›</div>
+  </div>
+
+  <div class="task" data-word="1">
+    <div class="num">4</div>
+    <div class="txt"><b>单词跑酷 · 约 3 分钟</b><span>三条跑道 · 最高 ${wordBest()} 分 · 英文选中文</span></div>
+    <div class="go">开跑 ›</div>
   </div>
 
   <button class="btn ghost" id="floor">今天没空 → 切成 5 分钟保底版</button>
@@ -598,7 +1062,8 @@ function bind(){
   if(ac) ac.addEventListener("click",()=>{S.accepted=true;S.screen="today";save();render();});
 
   $$(".task").forEach(t=>{
-    if(t.classList.contains("dim")) return;
+    if(t.dataset.word){t.addEventListener("click",openWordGame);return;}
+    if(t.classList.contains("dim")||!t.dataset.start) return;
     t.addEventListener("click",()=>start(t.dataset.start));
   });
 
@@ -814,6 +1279,7 @@ const MODULES=[
  ["real","排期引擎","按 R 升序取到期卡，按预算截断；改复习比例会立刻反映到今天。"],
  ["real","书架灰尘","灰尘 = 1 − R，书的颜色和高度都跟着变。"],
  ["real","战斗与伤害","伤害 = B × 速度 × 遗忘 × 连锁 × buff，单次上限 40% 血量；答错回血但不倒扣。"],
+ ["real","单词跑酷","用 Cognify 词库或导入 JSON/CSV 出题；三条跑道显示中文意思，最高分写回学习档案。"],
  ["real","局内 buff","每三次出手三选一，五种 buff，结算即清空。"],
  ["real","局内外边界","buff、连击、剩余出手都只在本局；稳定度与书架一个字节都不掉。"],
  ["real","可行性谈判","4 周 / 600 词时覆盖率约 35%，必须选一个才能继续。"],
@@ -866,13 +1332,1632 @@ function toast(msg){
   clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("on"),2800);
 }
 
+/* ================= word game bridge ================= */
+window.CognifyWordBridge = {
+  getBest: function(){ return Math.max(0, Number(S.wordBest) || 0); },
+  commitBest: function(value){
+    value = Math.max(0, Number(value) || 0);
+    if(value > (Number(S.wordBest) || 0)){
+      S.wordBest = value;
+      save();
+    }
+  },
+  getCognifyBank: function(){
+    return S.cards.map(function(c){ return {word:c.w, meaning:c.m, chapter:c.ch}; });
+  },
+  getCustomBank: function(){ return cleanBankEntries(S.customBank); },
+  getBankSource: function(){ return S.wordBankSource === "custom" ? "custom" : "cognify"; },
+  setBankSource: function(source){
+    S.wordBankSource = source === "custom" ? "custom" : "cognify";
+    save();
+    return S.wordBankSource;
+  },
+  setCustomBank: function(entries){
+    S.customBank = cleanBankEntries(entries);
+    if(S.customBank.length >= 3) S.wordBankSource = "custom";
+    save();
+    return S.customBank.length;
+  },
+  clearCustomBank: function(){
+    S.customBank = [];
+    if(S.wordBankSource === "custom") S.wordBankSource = "cognify";
+    save();
+  },
+  refresh: function(){
+    if(!S || !S.accepted || S.screen === "session") return;
+    const y = view.scrollTop;
+    render();
+    view.scrollTop = y;
+  }
+};
+
 /* ================= boot ================= */
 $$("#nav button").forEach(b=>b.addEventListener("click",()=>{
   if(!S.accepted){toast("先完成目标和契约");return;}
+  if(b.dataset.word){openWordGame();return;}
   S.screen=b.dataset.go; save(); render();
 }));
+window.CognifyReviewHook = function (words) {
+  // 小遊戲答錯的詞，接回同一套記憶模型：穩定度打折、明天重考。
+  // 這樣分數只是顯示，真正被改寫的是書架上的狀態。
+  if (!Array.isArray(words) || !words.length) return 0;
+  let n = 0;
+  words.forEach(function (w) {
+    const card = S.cards.find(function (c) { return c.w === w; });
+    if (!card) return;
+    if (!card.seen) { card.seen = true; card.S = 1; }
+    card.S = Math.max(0.6, card.S * 0.6);
+    card.lapses = (card.lapses || 0) + 1;
+    card.reps = (card.reps || 0) + 1;
+    card.last = S.today;
+    card.due = addDays(S.today, 1);
+    n++;
+  });
+  if (n) save();
+  return n;
+};
+
 load(); render();
 })();
 </script>
+
+<script>
+(function(){
+  "use strict";
+
+  const host = document.getElementById("wordGame");
+
+  const FALLBACK_BANK = [
+    { word: "apple", meaning: "苹果" },
+    { word: "book", meaning: "书" },
+    { word: "water", meaning: "水" },
+    { word: "friend", meaning: "朋友" },
+    { word: "study", meaning: "学习" }
+  ];
+
+  const bridge = window.CognifyWordBridge || {
+    getBest: function(){
+      try { return Number(localStorage.getItem("cognifyWordBest")) || 0; } catch (err) { return 0; }
+    },
+    commitBest: function(value){
+      try { localStorage.setItem("cognifyWordBest", String(value)); } catch (err) {}
+    },
+    getCognifyBank: function(){ return FALLBACK_BANK.slice(); },
+    getCustomBank: function(){ return []; },
+    getBankSource: function(){ return "cognify"; },
+    setBankSource: function(){ return "cognify"; },
+    setCustomBank: function(){ return 0; },
+    clearCustomBank: function(){},
+    refresh: function(){}
+  };
+
+  const canvas = document.getElementById("mgCanvas");
+  const ctx = canvas.getContext("2d");
+  const TAU = Math.PI * 2;
+
+  const els = {
+    score: document.getElementById("mgScore"),
+    best: document.getElementById("mgTopBest"),
+    level: document.getElementById("mgLevel"),
+    question: document.getElementById("mgQuestion"),
+    startOverlay: document.getElementById("mgStartOverlay"),
+    overOverlay: document.getElementById("mgOverOverlay"),
+    startBtn: document.getElementById("mgStartBtn"),
+    restartBtn: document.getElementById("mgRestartBtn"),
+    backBtn: document.getElementById("mgBackBtn"),
+    finalScore: document.getElementById("mgFinalScore"),
+    correctCount: document.getElementById("mgCorrectCount"),
+    finalBest: document.getElementById("mgFinalBest"),
+    answerHint: document.getElementById("mgAnswerHint"),
+    leftBtn: document.getElementById("mgLeftBtn"),
+    rightBtn: document.getElementById("mgRightBtn"),
+    live: document.getElementById("mgLive"),
+    bankDetails: document.getElementById("mgBankDetails"),
+    bankSummary: document.getElementById("mgBankSummary"),
+    cognifyChip: document.getElementById("mgCognifyChip"),
+    customChip: document.getElementById("mgCustomChip"),
+    cognifyCount: document.getElementById("mgCognifyCount"),
+    customCount: document.getElementById("mgCustomCount"),
+    importBtn: document.getElementById("mgImportBtn"),
+    clearBankBtn: document.getElementById("mgClearBankBtn"),
+    fileInput: document.getElementById("mgFileInput"),
+    bankStatus: document.getElementById("mgBankStatus")
+  };
+
+  const COLORS = {
+    skyTop: "#ade2ff",
+    skyBottom: "#e9faff",
+    roadTop: "#ffffff",
+    roadBottom: "#f8feff",
+    roadEdge: "#7bcdec",
+    laneDash: "rgba(104, 185, 222, 0.52)"
+  };
+
+  const FONT_CJK = '"PingFang SC", "Microsoft YaHei", "Noto Sans TC", sans-serif';
+
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  let W = 0;
+  let H = 0;
+  let DPR = 1;
+  let horizonY = 0;
+  let playerY = 0;
+  let laneSep = 100;
+
+  function resize() {
+    const rect = document.getElementById("wordGameView").getBoundingClientRect();
+    W = Math.max(1, rect.width);
+    H = Math.max(1, rect.height);
+    DPR = clamp(window.devicePixelRatio || 1, 1, 2);
+
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    canvas.style.width = W + "px";
+    canvas.style.height = H + "px";
+
+    const shortScreen = H < 560;
+    horizonY = H * (shortScreen ? 0.315 : 0.255);
+    playerY = H * (shortScreen ? 0.80 : 0.835);
+
+    const aspect = W / H;
+    if (aspect > 1.2) {
+      laneSep = Math.min(W * 0.17, (playerY - horizonY) * 0.58);
+    } else {
+      laneSep = Math.min(W * 0.245, (playerY - horizonY) * 0.46);
+    }
+    laneSep = Math.max(68, laneSep);
+
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+  }
+
+  function project(z) {
+    const t = Math.max(0, z) / 0.9;
+    const qx = Math.pow(t, 1.2);
+    const qy = Math.pow(t, 1.9);
+    return {
+      t,
+      qx,
+      qy,
+      y: horizonY + (playerY + 26 - horizonY) * qy,
+      scale: 0.18 + 0.82 * qy
+    };
+  }
+
+  function roadHalfAt(z) {
+    const p = project(z);
+    return laneSep * (0.045 + 1.62 * p.qx);
+  }
+
+  function loadBest() {
+    return Math.max(0, Number(bridge.getBest ? bridge.getBest() : 0) || 0);
+  }
+
+  function saveBest(value) {
+    if (bridge.commitBest) bridge.commitBest(value);
+  }
+
+  const state = {
+    mode: "start",
+    time: 0,
+    runPhase: 0,
+    lane: 1,
+    visualLane: 1,
+    lean: 0,
+    score: 0,
+    correct: 0,
+    best: loadBest(),
+    bank: [],
+    bankLabel: "Cognify 词库",
+    bankSource: "cognify",
+    lastWord: "",
+    gate: null,
+    gateDelay: 1.1,
+    questionHold: 0,
+    scrollPhase: 0,
+    shake: 0,
+    flash: 0,
+    flashColor: "255, 82, 82",
+    particles: [],
+    floaters: [],
+    playerHit: 0,
+    overTimer: 0,
+    overShown: false
+  };
+
+  const CLOUDS = [
+    { x: 0.08, y: 0.23, s: 0.82, v: 5.0,  a: 0.62 },
+    { x: 0.57, y: 0.12, s: 0.58, v: 3.2,  a: 0.46 },
+    { x: 0.87, y: 0.35, s: 0.92, v: 6.2,  a: 0.58 },
+    { x: 0.35, y: 0.43, s: 0.46, v: 4.1,  a: 0.38 }
+  ];
+
+  function randInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, function(ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+
+  function normaliseBank(entries) {
+    const out = [];
+    const seen = new Set();
+    (Array.isArray(entries) ? entries : []).forEach(function(item) {
+      if (!item) return;
+      const word = String(item.word != null ? item.word : item.en != null ? item.en : item.prompt != null ? item.prompt : "").trim().slice(0, 96);
+      const meaning = String(item.meaning != null ? item.meaning : item.zh != null ? item.zh : item.answer != null ? item.answer : "").trim().slice(0, 96);
+      if (!word || !meaning) return;
+      const key = word.toLocaleLowerCase();
+      if (seen.has(key)) return;
+      seen.add(key);
+      out.push({ word: word, meaning: meaning });
+    });
+    return out.slice(0, 500);
+  }
+
+  function uniqueMeaningCount(entries) {
+    const set = new Set();
+    entries.forEach(function(e) { set.add(e.meaning); });
+    return set.size;
+  }
+
+  function getCognifyBank() {
+    return normaliseBank(bridge.getCognifyBank ? bridge.getCognifyBank() : FALLBACK_BANK);
+  }
+
+  function getCustomBank() {
+    return normaliseBank(bridge.getCustomBank ? bridge.getCustomBank() : []);
+  }
+
+  function getBankSource() {
+    return bridge.getBankSource && bridge.getBankSource() === "custom" ? "custom" : "cognify";
+  }
+
+  function effectiveBankSource(custom) {
+    return getBankSource() === "custom" && custom.length >= 3 && uniqueMeaningCount(custom) >= 3 ? "custom" : "cognify";
+  }
+
+  function bankSnapshot() {
+    const custom = getCustomBank();
+    if (effectiveBankSource(custom) === "custom") {
+      return { entries: custom, label: "我的题库", source: "custom", count: custom.length };
+    }
+    const cognify = getCognifyBank();
+    const entries = cognify.length >= 3 && uniqueMeaningCount(cognify) >= 3 ? cognify : FALLBACK_BANK;
+    return { entries: entries, label: "Cognify 词库", source: "cognify", count: entries.length };
+  }
+
+  function updateBankUI() {
+    const custom = getCustomBank();
+    const cognify = getCognifyBank();
+    const source = effectiveBankSource(custom);
+    els.cognifyCount.textContent = cognify.length + " 词";
+    els.customCount.textContent = custom.length + " 词";
+    els.cognifyChip.classList.toggle("on", source !== "custom");
+    els.customChip.classList.toggle("on", source === "custom");
+    els.customChip.disabled = custom.length < 3 || uniqueMeaningCount(custom) < 3;
+    els.clearBankBtn.hidden = custom.length === 0;
+    els.importBtn.textContent = custom.length ? "重新导入" : "导入 JSON / CSV";
+    els.bankSummary.textContent = (source === "custom" ? "我的题库" : "Cognify 词库") + " · " + (source === "custom" ? custom.length : cognify.length) + " 词";
+  }
+
+  function setBankStatus(text, kind) {
+    els.bankStatus.textContent = text || "";
+    els.bankStatus.classList.toggle("ok", kind === "ok");
+    els.bankStatus.classList.toggle("error", kind === "error");
+  }
+
+  function parseDelimitedRows(text) {
+    const firstLine = String(text).split(/\r?\n/, 1)[0] || "";
+    const counts = [
+      [",", (firstLine.match(/,/g) || []).length],
+      ["\t", (firstLine.match(/\t/g) || []).length],
+      [";", (firstLine.match(/;/g) || []).length]
+    ];
+    counts.sort(function(a, b) { return b[1] - a[1]; });
+    const delimiter = counts[0][1] > 0 ? counts[0][0] : ",";
+    const rows = [];
+    let row = [], field = "", quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (quoted) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') { field += '"'; i++; }
+          else quoted = false;
+        } else {
+          field += ch;
+        }
+      } else if (ch === '"') {
+        quoted = true;
+      } else if (ch === delimiter) {
+        row.push(field); field = "";
+      } else if (ch === "\n") {
+        row.push(field); rows.push(row); row = []; field = "";
+      } else if (ch !== "\r") {
+        field += ch;
+      }
+    }
+    if (field || row.length) { row.push(field); rows.push(row); }
+    return rows.filter(function(r) { return r.some(function(c) { return String(c).trim(); }); });
+  }
+
+  function isBankHeader(row) {
+    const a = String(row[0] || "").trim().toLowerCase();
+    const b = String(row[1] || "").trim().toLowerCase();
+    return /^(word|english|en|term|prompt|question|单词|英文|词汇)$/.test(a) &&
+           /^(meaning|zh|cn|chinese|translation|answer|definition|中文|意思|解释|翻译)$/.test(b);
+  }
+
+  function jsonBankEntries(data) {
+    let items = null;
+    if (Array.isArray(data)) items = data;
+    else if (data && Array.isArray(data.items)) items = data.items;
+    else if (data && Array.isArray(data.words)) items = data.words;
+    else if (data && Array.isArray(data.data)) items = data.data;
+    else if (data && typeof data === "object") {
+      if (data.word != null || data.meaning != null || data.en != null || data.zh != null) items = [data];
+      else items = Object.keys(data).map(function(k) { return { word: k, meaning: data[k] }; });
+    }
+    if (!items) return [];
+    return items.map(function(item) {
+      if (Array.isArray(item)) return { word: item[0], meaning: item[1] };
+      if (item && typeof item === "object") {
+        return {
+          word: item.word != null ? item.word : item.en != null ? item.en : item.english != null ? item.english : item.prompt != null ? item.prompt : item.term != null ? item.term : item.front,
+          meaning: item.meaning != null ? item.meaning : item.zh != null ? item.zh : item.cn != null ? item.cn : item.chinese != null ? item.chinese : item.translation != null ? item.translation : item.answer != null ? item.answer : item.definition != null ? item.definition : item.back
+        };
+      }
+      return null;
+    });
+  }
+
+  function parseImportedBank(text, fileName) {
+    const trimmed = String(text || "").replace(/^\uFEFF/, "").trim();
+    if (!trimmed) throw new Error("文件是空的");
+    let entries = [];
+    const lower = String(fileName || "").toLowerCase();
+    if (lower.endsWith(".json") || /^[\[{]/.test(trimmed)) {
+      let data;
+      try { data = JSON.parse(trimmed); } catch (err) { throw new Error("JSON 格式错误"); }
+      entries = jsonBankEntries(data);
+    } else {
+      const rows = parseDelimitedRows(trimmed);
+      if (rows.length && isBankHeader(rows[0])) rows.shift();
+      entries = rows.map(function(row) { return { word: row[0], meaning: row[1] }; });
+    }
+    const clean = normaliseBank(entries);
+    if (clean.length < 3) throw new Error("至少需要 3 个单词和中文意思");
+    if (uniqueMeaningCount(clean) < 3) throw new Error("中文意思至少要有 3 个不同选项");
+    return clean;
+  }
+
+  async function importBankFile(file) {
+    if (!file) return;
+    if (file.size > 1.5 * 1024 * 1024) {
+      setBankStatus("文件太大（上限 1.5MB）", "error");
+      els.fileInput.value = "";
+      return;
+    }
+    setBankStatus("正在读取题库…", "");
+    try {
+      let text;
+      if (typeof file.text === "function") {
+        text = await file.text();
+      } else {
+        text = await new Promise(function(resolve, reject) {
+          const reader = new FileReader();
+          reader.onload = function() { resolve(String(reader.result || "")); };
+          reader.onerror = function() { reject(new Error("读取文件失败")); };
+          reader.readAsText(file);
+        });
+      }
+      const entries = parseImportedBank(text, file.name);
+      const count = bridge.setCustomBank ? bridge.setCustomBank(entries) : 0;
+      if (bridge.setBankSource) bridge.setBankSource("custom");
+      updateBankUI();
+      els.bankDetails.open = true;
+      setBankStatus("已导入 " + count + " 个单词。下一局使用「我的题库」。", "ok");
+    } catch (err) {
+      setBankStatus(err && err.message ? err.message : "导入失败，请检查文件格式。", "error");
+      els.bankDetails.open = true;
+    } finally {
+      els.fileInput.value = "";
+    }
+  }
+
+  function createQuestion(bank) {
+    const entries = bank && bank.length ? bank : FALLBACK_BANK;
+    let entry = entries[randInt(0, entries.length - 1)];
+    for (let i = 0; i < 10 && entries.length > 1; i++) {
+      if (entry.word !== state.lastWord) break;
+      entry = entries[randInt(0, entries.length - 1)];
+    }
+    state.lastWord = entry.word;
+
+    const options = [entry.meaning];
+    const pool = shuffle(entries.filter(function(e) {
+      return e.word !== entry.word && e.meaning !== entry.meaning;
+    }));
+    for (let i = 0; i < pool.length && options.length < 3; i++) {
+      if (options.indexOf(pool[i].meaning) < 0) options.push(pool[i].meaning);
+    }
+    let guard = 0;
+    while (options.length < 3 && guard < 30) {
+      guard++;
+      const fallback = FALLBACK_BANK[randInt(0, FALLBACK_BANK.length - 1)].meaning;
+      if (options.indexOf(fallback) < 0) options.push(fallback);
+    }
+
+    const answers = shuffle(options.slice(0, 3));
+    return {
+      word: entry.word,
+      meaning: entry.meaning,
+      answers: answers,
+      correctLane: answers.indexOf(entry.meaning)
+    };
+  }
+
+  function announce(text) {
+    els.live.textContent = "";
+    window.setTimeout(() => {
+      els.live.textContent = text;
+    }, 30);
+  }
+
+  function updateHUD(pop) {
+    els.score.textContent = String(state.score);
+    els.best.textContent = String(Math.max(state.best, state.score));
+    els.level.textContent = state.bankLabel || "Cognify 词库";
+    els.level.title = els.level.textContent;
+
+    if (pop) {
+      els.score.classList.remove("pop");
+      void els.score.offsetWidth;
+      els.score.classList.add("pop");
+    }
+  }
+
+  function showQuestion(question) {
+    const word = String(question.word);
+    els.question.innerHTML =
+      `<span class="mg-word">${escapeHtml(word)}</span>` +
+      `<span class="mg-prompt-sub">选出正确的中文意思</span>`;
+    els.question.classList.toggle("long-word", Array.from(word).length > 14);
+    els.question.classList.remove("correct", "wrong");
+    els.question.classList.add("show");
+    els.question.setAttribute("aria-hidden", "false");
+    els.question.setAttribute("aria-label", "英文单词 " + word + "，请选出正确的中文意思");
+  }
+
+  function hideQuestion() {
+    els.question.classList.remove("show", "correct", "wrong", "long-word");
+    els.question.setAttribute("aria-hidden", "true");
+    els.question.removeAttribute("aria-label");
+  }
+
+  function resetToStart() {
+    state.mode = "start";
+    state.lane = 1;
+    state.visualLane = 1;
+    state.lean = 0;
+    state.score = 0;
+    state.correct = 0;
+    state.wrong = [];
+    state.gate = null;
+    state.gateDelay = 1.1;
+    state.questionHold = 0;
+    state.scrollPhase = 0;
+    state.shake = 0;
+    state.flash = 0;
+    state.particles.length = 0;
+    state.floaters.length = 0;
+    state.playerHit = 0;
+    state.overTimer = 0;
+    state.overShown = false;
+    state.best = loadBest();
+
+    hideQuestion();
+    els.overOverlay.classList.add("hidden");
+    els.startOverlay.classList.remove("hidden");
+    els.answerHint.textContent = "";
+    updateHUD();
+  }
+
+  function startGame() {
+    const snapshot = bankSnapshot();
+    state.bank = snapshot.entries;
+    state.bankLabel = snapshot.label;
+    state.bankSource = snapshot.source;
+    state.lastWord = "";
+    state.mode = "playing";
+    state.lane = 1;
+    state.visualLane = 1;
+    state.lean = 0;
+    state.score = 0;
+    state.correct = 0;
+    state.gate = null;
+    state.gateDelay = 1.05;
+    state.questionHold = 0;
+    state.scrollPhase = 0;
+    state.shake = 0;
+    state.flash = 0;
+    state.particles.length = 0;
+    state.floaters.length = 0;
+    state.playerHit = 0;
+    state.overTimer = 0;
+    state.overShown = false;
+
+    hideQuestion();
+    updateHUD(true);
+    els.startOverlay.classList.add("hidden");
+    els.overOverlay.classList.add("hidden");
+    els.answerHint.textContent = "";
+
+    if (document.activeElement && typeof document.activeElement.blur === "function") {
+      document.activeElement.blur();
+    }
+    announce("游戏开始。当前题库：" + state.bankLabel + "。用左右方向键或滑动切换跑道。");
+  }
+
+  function finishRun() {
+    state.mode = "over";
+    state.overTimer = 0.7;
+    state.overShown = false;
+    state.playerHit = 1;
+    state.shake = 17;
+    state.flash = 1;
+    state.flashColor = "255, 82, 82";
+
+    if (state.score > state.best) {
+      state.best = state.score;
+      saveBest(state.best);
+    }
+    updateHUD();
+    announce("游戏结束，得分 " + state.score + " 分。");
+  }
+
+  function showOverScreen() {
+    state.overShown = true;
+    els.finalScore.textContent = String(state.score);
+    els.correctCount.textContent = String(state.correct);
+    els.finalBest.textContent = String(state.best);
+
+    let scheduled = 0;
+    try {
+      scheduled = window.CognifyReviewHook ? window.CognifyReviewHook(state.wrong || []) : 0;
+    } catch (err) {
+      scheduled = 0;
+    }
+
+    if (state.gate) {
+      els.answerHint.textContent = `正确答案：${state.gate.word} = ${state.gate.meaning}`;
+    } else {
+      els.answerHint.textContent = "";
+    }
+    if (scheduled > 0) {
+      els.answerHint.textContent += ` · 已把答错的 ${scheduled} 个词排进今天的复习`;
+    }
+
+    els.overOverlay.classList.remove("hidden");
+    window.setTimeout(() => {
+      try { els.restartBtn.focus({ preventScroll: true }); } catch (err) {}
+    }, 120);
+  }
+
+  function spawnGate() {
+    const question = createQuestion(state.bank);
+    state.gate = {
+      ...question,
+      z: 0,
+      speed: 0.16 + Math.min(0.03, state.correct * 0.0025),
+      judged: false,
+      result: null,
+      fade: 0
+    };
+    state.questionHold = 0;
+    showQuestion(state.gate);
+  }
+
+  function judgeGate() {
+    const gate = state.gate;
+    if (!gate || gate.judged) return;
+
+    gate.judged = true;
+    const chosenAnswer = gate.answers[state.lane];
+    const isCorrect = chosenAnswer === gate.meaning;
+    const p = project(gate.z);
+    const laneX = W / 2 + (state.lane - 1) * laneSep;
+    const gateW = Math.min(laneSep * 0.94, H * 0.25, 215) * Math.min(1, p.scale * 1.22);
+    const hitY = p.y - Math.min(64, gateW * 0.48);
+
+    if (isCorrect) {
+      gate.result = "correct";
+      gate.fade = 0;
+      state.score += 10;
+      state.correct += 1;
+      if (state.score > state.best) {
+        state.best = state.score;
+        saveBest(state.best);
+      }
+      state.shake = 6;
+      state.flash = 0.38;
+      state.flashColor = "108, 231, 169";
+      state.questionHold = 0.86;
+
+      burst(laneX, hitY, ["#34d399", "#ffd166", "#60a5fa", "#f472b6", "#ffffff"], 26, gateW);
+      state.floaters.push({
+        x: laneX,
+        y: hitY - Math.min(70, H * 0.08),
+        text: "+10",
+        color: "#0b9b68",
+        life: 1,
+        maxLife: 1,
+        size: clamp(gateW * 0.5, 25, 46)
+      });
+
+      els.question.classList.remove("wrong");
+      els.question.classList.add("correct");
+      updateHUD(true);
+      announce("答对了，加十分。目前得分 " + state.score + " 分。");
+    } else {
+      gate.result = "wrong";
+      state.wrong.push(gate.word);
+      state.questionHold = 0;
+      burst(laneX, hitY, ["#ff6b6b", "#ffd166", "#ffffff", "#ff9f43"], 28, gateW);
+      els.question.classList.remove("correct");
+      els.question.classList.add("wrong");
+      finishRun();
+      announce("答错了。" + gate.word + " 的正确意思是「" + gate.meaning + "」。游戏结束。");
+    }
+  }
+
+  function moveLane(direction) {
+    if (state.mode !== "playing") return;
+    const next = clamp(state.lane + direction, 0, 2);
+    if (next === state.lane) return;
+    state.lane = next;
+  }
+
+  function burst(x, y, colors, count, doorWidth) {
+    const spread = clamp(doorWidth * 0.65, 22, 90);
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * TAU;
+      const speed = 85 + Math.random() * 240;
+      state.particles.push({
+        x: x + (Math.random() - 0.5) * spread,
+        y: y + (Math.random() - 0.5) * spread * 0.7,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 150,
+        gravity: 720,
+        life: 0.55 + Math.random() * 0.6,
+        maxLife: 1.15,
+        size: 3 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rotation: Math.random() * TAU,
+        spin: (Math.random() - 0.5) * 15,
+        shape: Math.random() < 0.3 ? "circle" : "rect"
+      });
+    }
+  }
+
+  function update(dt) {
+    state.time += dt;
+    state.runPhase += dt * (state.mode === "playing" ? 11.5 : state.mode === "over" ? 2.5 : 5.5);
+
+    const diff = state.lane - state.visualLane;
+    state.lean += (diff * 0.9 - state.lean) * Math.min(1, dt * 10);
+    state.visualLane += diff * (1 - Math.exp(-dt * 16));
+    if (Math.abs(diff) < 0.001) state.visualLane = state.lane;
+
+    if (state.mode === "playing") {
+      state.scrollPhase = (state.scrollPhase + dt * 0.235) % 1;
+
+      if (state.gate) {
+        const gate = state.gate;
+        if (!gate.judged) {
+          gate.z += gate.speed * dt;
+          if (gate.z >= 0.9) judgeGate();
+        } else if (gate.result === "correct") {
+          gate.fade += dt * 4.2;
+          gate.z += dt * 0.15;
+          if (gate.fade >= 1) {
+            state.gate = null;
+            state.gateDelay = 0.72;
+          }
+        }
+      } else {
+        state.gateDelay -= dt;
+        if (state.gateDelay <= 0) spawnGate();
+      }
+
+      if (state.questionHold > 0) {
+        state.questionHold -= dt;
+        if (state.questionHold <= 0) hideQuestion();
+      }
+    } else if (state.mode === "start") {
+      state.scrollPhase = (state.scrollPhase + dt * 0.045) % 1;
+    } else if (state.mode === "over") {
+      state.overTimer -= dt;
+      state.playerHit = Math.max(0, state.playerHit - dt * 1.7);
+      if (state.overTimer <= 0 && !state.overShown) showOverScreen();
+    }
+
+    for (const p of state.particles) {
+      p.life -= dt;
+      p.vy += p.gravity * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.rotation += p.spin * dt;
+    }
+    state.particles = state.particles.filter((p) => p.life > 0);
+
+    for (const f of state.floaters) {
+      f.life -= dt * 0.95;
+      f.y -= dt * 54;
+    }
+    state.floaters = state.floaters.filter((f) => f.life > 0);
+
+    state.shake *= Math.exp(-7.2 * dt);
+    state.flash = Math.max(0, state.flash - dt * 1.55);
+  }
+
+  function roundRectPath(x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+
+  function doorPath(x, y, w, h) {
+    const shoulder = y + h * 0.4;
+    ctx.beginPath();
+    ctx.moveTo(x, h + y);
+    ctx.lineTo(x, shoulder);
+    ctx.bezierCurveTo(x, y + h * 0.12, x + w * 0.16, y, x + w * 0.5, y);
+    ctx.bezierCurveTo(x + w * 0.84, y, x + w, y + h * 0.12, x + w, shoulder);
+    ctx.lineTo(x + w, y + h);
+    ctx.closePath();
+  }
+
+  function drawCloud(x, y, scale, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.arc(x, y, 24 * scale, 0, TAU);
+    ctx.arc(x + 28 * scale, y - 12 * scale, 32 * scale, 0, TAU);
+    ctx.arc(x + 64 * scale, y - 1 * scale, 23 * scale, 0, TAU);
+    ctx.arc(x + 34 * scale, y + 12 * scale, 25 * scale, 0, TAU);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawStar(x, y, radius, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const r = i % 2 === 0 ? radius : radius * 0.36;
+      const angle = -Math.PI / 2 + i * Math.PI / 4;
+      const px = Math.cos(angle) * r;
+      const py = Math.sin(angle) * r;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawSky() {
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, COLORS.skyTop);
+    grad.addColorStop(0.55, "#cdefff");
+    grad.addColorStop(1, COLORS.skyBottom);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    const sunX = W * 0.82;
+    const sunY = Math.max(58, horizonY * 0.52);
+    const sunR = clamp(Math.min(W, H) * 0.1, 29, 70);
+
+    const glow = ctx.createRadialGradient(sunX, sunY, sunR * 0.2, sunX, sunY, sunR * 2.8);
+    glow.addColorStop(0, "rgba(255, 246, 174, 0.72)");
+    glow.addColorStop(0.45, "rgba(255, 242, 164, 0.24)");
+    glow.addColorStop(1, "rgba(255, 242, 164, 0)");
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(sunX, sunY, sunR * 2.8, 0, TAU);
+    ctx.fill();
+
+    ctx.fillStyle = "rgba(255, 249, 195, 0.82)";
+    ctx.beginPath();
+    ctx.arc(sunX, sunY, sunR, 0, TAU);
+    ctx.fill();
+
+    for (const c of CLOUDS) {
+      const span = W + 300;
+      const x = ((c.x * span + state.time * c.v) % span) - 150;
+      const y = 24 + c.y * Math.max(40, horizonY - 38);
+      drawCloud(x, y, c.s, c.a);
+    }
+
+    ctx.save();
+    ctx.fillStyle = "rgba(154, 228, 219, 0.42)";
+    ctx.beginPath();
+    ctx.moveTo(0, horizonY + 4);
+    ctx.bezierCurveTo(W * 0.12, horizonY - 46, W * 0.3, horizonY + 8, W * 0.48, horizonY - 22);
+    ctx.bezierCurveTo(W * 0.66, horizonY - 52, W * 0.82, horizonY + 4, W, horizonY - 20);
+    ctx.lineTo(W, horizonY + 40);
+    ctx.lineTo(0, horizonY + 40);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = "rgba(195, 241, 236, 0.55)";
+    ctx.beginPath();
+    ctx.moveTo(0, horizonY + 7);
+    ctx.bezierCurveTo(W * 0.17, horizonY - 18, W * 0.33, horizonY + 13, W * 0.58, horizonY - 8);
+    ctx.bezierCurveTo(W * 0.76, horizonY - 26, W * 0.9, horizonY + 12, W, horizonY + 1);
+    ctx.lineTo(W, horizonY + 40);
+    ctx.lineTo(0, horizonY + 40);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawRoad() {
+    const cx = W / 2;
+    const zMax = 1.03;
+    const steps = 30;
+    const left = [];
+    const right = [];
+
+    for (let i = 0; i <= steps; i++) {
+      const z = (i / steps) * zMax;
+      const p = project(z);
+      const half = roadHalfAt(z);
+      left.push([cx - half, p.y]);
+      right.push([cx + half, p.y]);
+    }
+
+    ctx.save();
+    ctx.shadowColor = "rgba(40, 145, 185, 0.18)";
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetY = 9;
+
+    ctx.beginPath();
+    ctx.moveTo(left[0][0], left[0][1]);
+    for (let i = 1; i < left.length; i++) ctx.lineTo(left[i][0], left[i][1]);
+    for (let i = right.length - 1; i >= 0; i--) ctx.lineTo(right[i][0], right[i][1]);
+    ctx.closePath();
+
+    const roadGrad = ctx.createLinearGradient(0, horizonY, 0, H);
+    roadGrad.addColorStop(0, COLORS.roadTop);
+    roadGrad.addColorStop(0.7, "#ffffff");
+    roadGrad.addColorStop(1, COLORS.roadBottom);
+    ctx.fillStyle = roadGrad;
+    ctx.fill();
+    ctx.restore();
+
+    for (const side of [left, right]) {
+      ctx.beginPath();
+      ctx.moveTo(side[0][0], side[0][1]);
+      for (let i = 1; i < side.length; i++) ctx.lineTo(side[i][0], side[i][1]);
+      ctx.strokeStyle = COLORS.roadEdge;
+      ctx.lineWidth = 5;
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+    }
+
+    const bands = 7;
+    for (let i = 0; i < bands; i++) {
+      const z = (i / bands + state.scrollPhase) % 1;
+      const z1 = Math.min(z + 0.013, 1.02);
+      const p0 = project(z);
+      const p1 = project(z1);
+      const h0 = roadHalfAt(z);
+      const h1 = roadHalfAt(z1);
+
+      ctx.beginPath();
+      ctx.moveTo(cx - h0, p0.y);
+      ctx.lineTo(cx + h0, p0.y);
+      ctx.lineTo(cx + h1, p1.y);
+      ctx.lineTo(cx - h1, p1.y);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(174, 226, 246, 0.25)";
+      ctx.fill();
+    }
+
+    const dashPhase = state.scrollPhase * 1.45;
+    for (const side of [-0.5, 0.5]) {
+      for (let i = 0; i < 12; i++) {
+        let z = ((i / 12 + dashPhase) % 1) * 0.985;
+        if (z > 0.98) z = 0;
+        const z1 = Math.min(z + 0.038, 1.01);
+        const p0 = project(z);
+        const p1 = project(z1);
+        const x0 = cx + side * laneSep * p0.qx;
+        const x1 = cx + side * laneSep * p1.qx;
+
+        ctx.beginPath();
+        ctx.moveTo(x0, p0.y);
+        ctx.lineTo(x1, p1.y);
+        ctx.strokeStyle = COLORS.laneDash;
+        ctx.lineWidth = Math.max(1, 1 + 3.2 * p0.qy);
+        ctx.stroke();
+      }
+    }
+
+    // raised 3D side rails
+    for (const side of [left, right]) {
+      ctx.beginPath();
+      ctx.moveTo(side[0][0], side[0][1]);
+      for (let i = 1; i < side.length; i++) ctx.lineTo(side[i][0], side[i][1]);
+      ctx.strokeStyle = "rgba(48, 153, 192, 0.22)";
+      ctx.lineWidth = 15;
+      ctx.stroke();
+      ctx.strokeStyle = "#9ce7fc";
+      ctx.lineWidth = 7;
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+    }
+
+    // moving marker posts make the depth readable
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 8; i++) {
+        const z = ((i / 8 + state.scrollPhase * 0.9) % 1) * 0.985;
+        if (z < 0.045) continue;
+        const p = project(z);
+        const half = roadHalfAt(z);
+        const x = cx + side * half;
+        const postH = 3 + 18 * p.qy;
+        const postW = Math.max(1.4, 1 + 3.8 * p.qy);
+        ctx.fillStyle = "rgba(31, 119, 157, 0.35)";
+        roundRectPath(x - postW / 2, p.y - postH, postW, postH, postW / 2);
+        ctx.fill();
+        ctx.fillStyle = "rgba(220, 250, 255, 0.9)";
+        roundRectPath(x - postW * 0.28, p.y - postH * 0.96, postW * 0.56, Math.max(1, postH * 0.16), postW * 0.2);
+        ctx.fill();
+        if (p.qy > 0.48) {
+          ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
+          ctx.beginPath();
+          ctx.arc(x, p.y - postH * 0.98, Math.max(1, postW * 0.5), 0, TAU);
+          ctx.fill();
+        }
+      }
+    }
+
+    const sheen = ctx.createLinearGradient(0, horizonY, 0, H);
+    sheen.addColorStop(0, "rgba(255, 255, 255, 0)");
+    sheen.addColorStop(0.7, "rgba(255, 255, 255, 0.34)");
+    sheen.addColorStop(1, "rgba(255, 255, 255, 0)");
+    ctx.fillStyle = sheen;
+    ctx.beginPath();
+    ctx.moveTo(cx - laneSep * 0.16, horizonY);
+    ctx.lineTo(cx + laneSep * 0.16, horizonY);
+    ctx.lineTo(cx + laneSep * 1.35, H);
+    ctx.lineTo(cx - laneSep * 1.35, H);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function wrapCanvasLines(text, maxWidth) {
+    const chars = Array.from(String(text));
+    const lines = [];
+    let line = "";
+    for (const ch of chars) {
+      const test = line + ch;
+      if (line && ctx.measureText(test).width > maxWidth) {
+        lines.push(line);
+        line = ch;
+      } else {
+        line = test;
+      }
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function drawGateText(text, cx, cy, maxWidth, maxHeight, color) {
+    if (maxWidth < 8 || maxHeight < 8) return;
+    let fontSize = Math.max(7, Math.floor(maxHeight * 0.5));
+    let lines = [];
+    for (; fontSize >= 6; fontSize--) {
+      ctx.font = `900 ${fontSize}px ${FONT_CJK}`;
+      lines = wrapCanvasLines(text, maxWidth);
+      if (lines.length <= 3 && lines.length * fontSize * 1.12 <= maxHeight) break;
+    }
+    if (!lines.length) return;
+    if (lines.length > 3) {
+      lines = lines.slice(0, 3);
+      lines[2] = lines[2].slice(0, Math.max(1, lines[2].length - 1)) + "…";
+    }
+    if (lines.length === 2) {
+      const chars = Array.from(String(text));
+      const half = Math.ceil(chars.length / 2);
+      const balanced = [chars.slice(0, half).join(""), chars.slice(half).join("")];
+      if (balanced[0] && balanced[1] &&
+          ctx.measureText(balanced[0]).width <= maxWidth &&
+          ctx.measureText(balanced[1]).width <= maxWidth) {
+        lines = balanced;
+      }
+    }
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = color;
+    const lineH = fontSize * 1.12;
+    const startY = cy - (lines.length - 1) * lineH / 2;
+    for (let i = 0; i < lines.length; i++) {
+      ctx.fillText(lines[i], cx, startY + i * lineH);
+    }
+  }
+
+  function drawDoor(cx, baseY, width, height, text, gate, laneIndex, alpha) {
+    if (width < 2 || height < 2 || alpha <= 0.01) return;
+
+    const selected = gate.judged && laneIndex === state.lane;
+    const revealCorrect = gate.judged && gate.result === "wrong" && laneIndex === gate.correctLane;
+    const correct = (selected && gate.result === "correct") || revealCorrect;
+    const wrong = selected && gate.result === "wrong";
+    const x = cx - width / 2;
+    const y = baseY - height;
+    const postW = Math.max(1.2, width * 0.055);
+    const beamH = Math.max(1.4, height * 0.09);
+    const depth = Math.max(1, width * 0.032);
+    const signX = x + postW * 1.35;
+    const signY = y + beamH * 1.2;
+    const signW = width - postW * 2.7;
+    const signH = height - beamH * 1.2 - height * 0.08;
+    if (signW < 2 || signH < 2) return;
+
+    const frame = wrong ? "#e65454" : correct ? "#1eaa6c" : "#57c1e8";
+    const frameHi = wrong ? "#ffc1c1" : correct ? "#a9f3ce" : "#d5f8ff";
+    const frameDark = wrong ? "#8f2727" : correct ? "#0b6d46" : "#256f8f";
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    // soft light pad on the track
+    const pad = ctx.createRadialGradient(cx, baseY, 0, cx, baseY, width * 0.72);
+    pad.addColorStop(0, wrong ? "rgba(255,110,110,.32)" : correct ? "rgba(88,230,160,.32)" : "rgba(97,204,239,.28)");
+    pad.addColorStop(1, "rgba(97,204,239,0)");
+    ctx.fillStyle = pad;
+    ctx.beginPath();
+    ctx.ellipse(cx, baseY, width * 0.68, Math.max(2, width * 0.12), 0, 0, TAU);
+    ctx.fill();
+
+    // rear frame gives the gate visible depth
+    ctx.fillStyle = frameDark;
+    roundRectPath(x + depth, y + depth, postW, height, postW * 0.45);
+    ctx.fill();
+    roundRectPath(x + width - postW + depth, y + depth, postW, height, postW * 0.45);
+    ctx.fill();
+    roundRectPath(x + depth, y + depth, width, beamH, beamH * 0.4);
+    ctx.fill();
+
+    // translucent answer panel
+    roundRectPath(signX, signY, signW, signH, Math.max(2, signW * 0.07));
+    const signGrad = ctx.createLinearGradient(0, signY, 0, signY + signH);
+    if (wrong) {
+      signGrad.addColorStop(0, "#fff2f2");
+      signGrad.addColorStop(1, "#ffbaba");
+    } else if (correct) {
+      signGrad.addColorStop(0, "#effff7");
+      signGrad.addColorStop(1, "#aaf2ce");
+    } else {
+      signGrad.addColorStop(0, "rgba(240, 254, 255, 0.97)");
+      signGrad.addColorStop(1, "rgba(150, 232, 251, 0.95)");
+    }
+    ctx.fillStyle = signGrad;
+    ctx.fill();
+    ctx.strokeStyle = frameHi;
+    ctx.lineWidth = Math.max(1, width * 0.018);
+    ctx.stroke();
+
+    if (width > 26) {
+      ctx.beginPath();
+      ctx.moveTo(signX + signW * 0.08, signY + signH * 0.18);
+      ctx.lineTo(signX + signW * 0.92, signY + signH * 0.18);
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.72)";
+      ctx.lineWidth = Math.max(1, signH * 0.07);
+      ctx.stroke();
+    }
+
+    drawGateText(
+      text,
+      cx,
+      signY + signH * 0.53,
+      signW * 0.86,
+      signH * 0.76,
+      wrong ? "#a11f1f" : correct ? "#075c3c" : "#0c3d5b"
+    );
+
+    // front frame
+    ctx.fillStyle = frame;
+    ctx.strokeStyle = frameHi;
+    ctx.lineWidth = Math.max(0.8, width * 0.012);
+    roundRectPath(x, y, postW, height, postW * 0.45);
+    ctx.fill();
+    ctx.stroke();
+    roundRectPath(x + width - postW, y, postW, height, postW * 0.45);
+    ctx.fill();
+    ctx.stroke();
+    roundRectPath(x, y, width, beamH, beamH * 0.45);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.7)";
+    ctx.lineWidth = Math.max(0.8, beamH * 0.14);
+    ctx.beginPath();
+    ctx.moveTo(x + postW * 1.4, y + beamH * 0.26);
+    ctx.lineTo(x + width - postW * 1.4, y + beamH * 0.26);
+    ctx.stroke();
+
+    if (width > 20) {
+      ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+      roundRectPath(x + postW, baseY - Math.max(1, height * 0.035), width - postW * 2, Math.max(1, height * 0.035), 1);
+      ctx.fill();
+    }
+
+    if (width > 38) {
+      ctx.fillStyle = frameHi;
+      ctx.beginPath();
+      ctx.arc(x + postW * 0.5, y + beamH * 0.3, Math.max(1, width * 0.014), 0, TAU);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(x + width - postW * 0.5, y + beamH * 0.3, Math.max(1, width * 0.014), 0, TAU);
+      ctx.fill();
+    }
+
+    if (selected) {
+      roundRectPath(x, y, width, height, Math.max(2, width * 0.02));
+      ctx.strokeStyle = wrong ? "rgba(230, 60, 60, 0.9)" : "rgba(26, 180, 110, 0.9)";
+      ctx.lineWidth = Math.max(1, width * 0.025);
+      ctx.stroke();
+    }
+
+    if (correct) {
+      const sparkle = clamp(1 - gate.fade, 0, 1);
+      drawStar(cx, y - height * 0.1, Math.max(2, width * 0.12 * sparkle), "rgba(255, 236, 117, 0.95)");
+    }
+
+    ctx.restore();
+  }
+
+  function drawGate(gate) {
+    if (!gate) return;
+    const z = gate.z;
+    if (z < 0) return;
+
+    const p = project(z);
+    const appear = clamp((z - 0.012) / 0.13, 0, 1);
+    let alpha = appear;
+    if (gate.judged && gate.result === "correct") {
+      alpha *= clamp(1 - gate.fade, 0, 1);
+    }
+    if (alpha <= 0.01) return;
+
+    const baseWidth = Math.min(laneSep * 0.94, H * 0.25, 215) * Math.min(1, p.scale * 1.22);
+    const baseHeight = baseWidth * 0.84;
+    if (baseWidth < 2) return;
+
+    for (let lane = 0; lane < 3; lane++) {
+      const cx = W / 2 + (lane - 1) * laneSep * p.qx;
+      const bounce = gate.judged ? 0 : Math.sin(state.time * 4.4 + lane * 1.7) * baseHeight * 0.012;
+      drawDoor(cx, p.y + bounce, baseWidth, baseHeight, gate.answers[lane], gate, lane, alpha);
+    }
+  }
+
+  function drawRunnerLeg(hipX, swing, b, color) {
+    const footX = hipX + swing * b * 0.35;
+    const footY = -b * 0.04;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = b * 0.33;
+    ctx.beginPath();
+    ctx.moveTo(hipX, -b * 1.15);
+    ctx.quadraticCurveTo(hipX + swing * b * 0.16, -b * 0.58, footX, footY);
+    ctx.stroke();
+
+    ctx.fillStyle = "#ffd15c";
+    ctx.beginPath();
+    ctx.ellipse(footX, footY + b * 0.06, b * 0.28, b * 0.14, 0, 0, TAU);
+    ctx.fill();
+    ctx.strokeStyle = "#dca01a";
+    ctx.lineWidth = Math.max(1, b * 0.03);
+    ctx.stroke();
+  }
+
+  function drawRunnerArm(shoulderX, swing, b, color) {
+    const handX = shoulderX + swing * b * 0.32;
+    const handY = -b * 1.24;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = b * 0.24;
+    ctx.beginPath();
+    ctx.moveTo(shoulderX, -b * 2.04);
+    ctx.quadraticCurveTo(shoulderX + swing * b * 0.22, -b * 1.64, handX, handY);
+    ctx.stroke();
+
+    ctx.fillStyle = "#ffd9b8";
+    ctx.beginPath();
+    ctx.arc(handX, handY, b * 0.13, 0, TAU);
+    ctx.fill();
+  }
+
+  function drawPlayer() {
+    const b = clamp(Math.min(laneSep * 0.37, H * 0.055), 15, 34);
+    const px = W / 2 + (state.visualLane - 1) * laneSep;
+    const isOver = state.mode === "over";
+    const running = state.mode === "playing" || state.mode === "start";
+    const bob = running ? Math.abs(Math.sin(state.runPhase)) * b * 0.09 : 0;
+    const swing = running ? Math.sin(state.runPhase) : 0;
+    const tilt = state.lean * 0.11 + (isOver ? Math.sin(state.time * 22) * 0.12 * state.playerHit : 0);
+
+    ctx.save();
+    ctx.fillStyle = "rgba(37, 119, 155, 0.2)";
+    ctx.beginPath();
+    ctx.ellipse(px, playerY + b * 0.04, b * 1.15, b * 0.3, 0, 0, TAU);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(px, playerY - bob);
+    ctx.rotate(tilt);
+
+    drawRunnerLeg(-b * 0.28, -swing, b, "#1c53a8");
+    drawRunnerLeg(b * 0.28, swing, b, "#2a6bd2");
+    drawRunnerArm(-b * 0.52, -swing, b, "#2a6acb");
+
+    const bodyGrad = ctx.createLinearGradient(0, -b * 2.3, 0, -b * 0.85);
+    bodyGrad.addColorStop(0, "#57a8ff");
+    bodyGrad.addColorStop(1, "#2f7be6");
+    ctx.fillStyle = bodyGrad;
+    roundRectPath(-b * 0.64, -b * 2.3, b * 1.28, b * 1.45, b * 0.45);
+    ctx.fill();
+    ctx.strokeStyle = "#2468c8";
+    ctx.lineWidth = Math.max(1, b * 0.045);
+    ctx.stroke();
+
+    // hood on the back
+    ctx.fillStyle = "#286bcb";
+    ctx.beginPath();
+    ctx.ellipse(0, -b * 2.23, b * 0.55, b * 0.28, 0, 0, TAU);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.42)";
+    ctx.lineWidth = Math.max(1, b * 0.035);
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.8)";
+    ctx.lineWidth = Math.max(1, b * 0.032);
+    ctx.beginPath();
+    ctx.moveTo(-b * 0.18, -b * 2.18);
+    ctx.quadraticCurveTo(-b * 0.24, -b * 1.96, -b * 0.16, -b * 1.88);
+    ctx.moveTo(b * 0.18, -b * 2.18);
+    ctx.quadraticCurveTo(b * 0.24, -b * 1.96, b * 0.16, -b * 1.88);
+    ctx.stroke();
+
+    // small Cognify mark on the hoodie
+    ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+    ctx.font = `900 ${Math.max(7, b * 0.34)}px "Trebuchet MS", Arial, sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("C", 0, -b * 1.55);
+
+    drawRunnerArm(b * 0.52, swing, b, "#3b8af2");
+
+    // neck / head
+    ctx.fillStyle = "#f1bea0";
+    ctx.fillRect(-b * 0.13, -b * 2.44, b * 0.26, b * 0.18);
+
+    ctx.fillStyle = "#4a3328";
+    ctx.beginPath();
+    ctx.arc(0, -b * 2.93, b * 0.78, 0, TAU);
+    ctx.fill();
+
+    ctx.fillStyle = "#ffd9b8";
+    ctx.beginPath();
+    ctx.arc(-b * 0.76, -b * 2.96, b * 0.13, 0, TAU);
+    ctx.arc(b * 0.76, -b * 2.96, b * 0.13, 0, TAU);
+    ctx.fill();
+
+    // blue cap from behind
+    ctx.fillStyle = "#1f63c6";
+    ctx.beginPath();
+    ctx.arc(0, -b * 3.0, b * 0.81, Math.PI, Math.PI * 2);
+    ctx.lineTo(b * 0.81, -b * 2.95);
+    ctx.lineTo(-b * 0.81, -b * 2.95);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = "#154f9f";
+    roundRectPath(-b * 0.72, -b * 3.04, b * 1.44, b * 0.13, b * 0.06);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.65)";
+    ctx.lineWidth = Math.max(1, b * 0.028);
+    ctx.beginPath();
+    ctx.moveTo(-b * 0.28, -b * 3.19);
+    ctx.lineTo(b * 0.28, -b * 3.19);
+    ctx.stroke();
+
+    ctx.fillStyle = "#ffd15c";
+    ctx.beginPath();
+    ctx.arc(0, -b * 3.82, b * 0.07, 0, TAU);
+    ctx.fill();
+
+    if (isOver && state.playerHit > 0.15) {
+      for (let i = 0; i < 3; i++) {
+        const angle = state.time * 5 + i * (TAU / 3);
+        drawStar(
+          Math.cos(angle) * b * 1.0,
+          -b * 3.7 + Math.sin(angle) * b * 0.22,
+          b * 0.13 * state.playerHit,
+          "rgba(255, 214, 82, 0.95)"
+        );
+      }
+    }
+
+    ctx.restore();
+  }
+
+  function drawFog() {
+    const top = horizonY - 40;
+    const bottom = horizonY + Math.min(150, H * 0.22);
+    const grad = ctx.createLinearGradient(0, top, 0, bottom);
+    grad.addColorStop(0, "rgba(238, 251, 255, 0)");
+    grad.addColorStop(0.5, "rgba(238, 251, 255, 0.55)");
+    grad.addColorStop(1, "rgba(238, 251, 255, 0)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, top, W, bottom - top);
+  }
+
+  function drawParticles() {
+    for (const p of state.particles) {
+      const alpha = clamp(p.life / p.maxLife, 0, 1);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rotation);
+      ctx.fillStyle = p.color;
+      if (p.shape === "circle") {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.size * 0.5, 0, TAU);
+        ctx.fill();
+      } else {
+        ctx.fillRect(-p.size * 0.5, -p.size * 0.35, p.size, p.size * 0.7);
+      }
+      ctx.restore();
+    }
+  }
+
+  function drawFloaters() {
+    for (const f of state.floaters) {
+      const alpha = clamp(f.life / f.maxLife, 0, 1);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = `900 ${f.size}px "Trebuchet MS", "Arial Rounded MT Bold", Arial, sans-serif`;
+      ctx.lineWidth = Math.max(3, f.size * 0.16);
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.95)";
+      ctx.strokeText(f.text, f.x, f.y);
+      ctx.fillStyle = f.color;
+      ctx.fillText(f.text, f.x, f.y);
+      ctx.restore();
+    }
+  }
+
+  function render() {
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    const sx = (Math.random() * 2 - 1) * state.shake;
+    const sy = (Math.random() * 2 - 1) * state.shake;
+    const camBob = (state.mode === "playing" || state.mode === "start") ? Math.sin(state.runPhase * 0.55) * 1.4 : 0;
+
+    ctx.save();
+    ctx.translate(sx, sy + camBob);
+
+    drawSky();
+    drawRoad();
+    drawGate(state.gate);
+    drawFog();
+    drawPlayer();
+    drawParticles();
+    drawFloaters();
+
+    ctx.restore();
+
+    if (state.flash > 0.002) {
+      ctx.save();
+      ctx.globalAlpha = clamp(state.flash * 0.42, 0, 0.42);
+      ctx.fillStyle = `rgb(${state.flashColor})`;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+
+    const topShade = ctx.createLinearGradient(0, 0, 0, Math.min(150, H * 0.2));
+    topShade.addColorStop(0, "rgba(195, 237, 255, 0.34)");
+    topShade.addColorStop(1, "rgba(195, 237, 255, 0)");
+    ctx.fillStyle = topShade;
+    ctx.fillRect(0, 0, W, Math.min(150, H * 0.2));
+  }
+
+  function openGame() {
+    host.classList.remove("closed");
+    updateBankUI();
+    setBankStatus("", "");
+    els.bankDetails.open = false;
+    const snapshot = bankSnapshot();
+    state.bankLabel = snapshot.label;
+    state.bankSource = snapshot.source;
+    state.best = loadBest();
+    resetToStart();
+    resize();
+    window.requestAnimationFrame(resize);
+    window.setTimeout(() => {
+      if (host.classList.contains("closed")) return;
+      try { els.startBtn.focus({ preventScroll: true }); } catch (err) {}
+    }, 120);
+  }
+
+  function closeGame() {
+    if (state.mode === "playing") {
+      if (!window.confirm("离开这一局？当前进度不会保留。")) return;
+    }
+    resetToStart();
+    host.classList.add("closed");
+    if (bridge.refresh) bridge.refresh();
+  }
+
+  els.backBtn.addEventListener("click", closeGame);
+  els.startBtn.addEventListener("click", startGame);
+  els.restartBtn.addEventListener("click", startGame);
+  els.leftBtn.addEventListener("click", () => moveLane(-1));
+  els.rightBtn.addEventListener("click", () => moveLane(1));
+
+  els.cognifyChip.addEventListener("click", function() {
+    if (bridge.setBankSource) bridge.setBankSource("cognify");
+    updateBankUI();
+    setBankStatus("下一局使用 Cognify 词库。", "ok");
+  });
+
+  els.customChip.addEventListener("click", function() {
+    const custom = getCustomBank();
+    if (custom.length < 3 || uniqueMeaningCount(custom) < 3) {
+      setBankStatus("请先导入至少 3 个含不同中文意思的单词。", "error");
+      return;
+    }
+    if (bridge.setBankSource) bridge.setBankSource("custom");
+    updateBankUI();
+    setBankStatus("下一局使用「我的题库」。", "ok");
+  });
+
+  els.importBtn.addEventListener("click", function() {
+    els.fileInput.value = "";
+    els.fileInput.click();
+  });
+
+  els.fileInput.addEventListener("change", function() {
+    const file = this.files && this.files[0];
+    if (file) importBankFile(file);
+  });
+
+  els.clearBankBtn.addEventListener("click", function() {
+    if (!getCustomBank().length) return;
+    if (!window.confirm("清除「我的题库」？")) return;
+    if (bridge.clearCustomBank) bridge.clearCustomBank();
+    updateBankUI();
+    setBankStatus("已清除我的题库，下一局使用 Cognify 词库。", "ok");
+  });
+
+  window.addEventListener("keydown", (event) => {
+    if (host.classList.contains("closed")) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeGame();
+      return;
+    }
+    if (event.repeat) return;
+    const key = event.key;
+    if (key === "ArrowLeft" || key === "a" || key === "A") {
+      event.preventDefault();
+      moveLane(-1);
+    } else if (key === "ArrowRight" || key === "d" || key === "D") {
+      event.preventDefault();
+      moveLane(1);
+    }
+  });
+
+  let pointerStart = null;
+
+  canvas.addEventListener("pointerdown", (event) => {
+    if (state.mode !== "playing") return;
+    pointerStart = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY
+    };
+    try { canvas.setPointerCapture(event.pointerId); } catch (err) {}
+    event.preventDefault();
+  }, { passive: false });
+
+  canvas.addEventListener("pointerup", (event) => {
+    if (!pointerStart || pointerStart.id !== event.pointerId) return;
+
+    const dx = event.clientX - pointerStart.x;
+    const dy = event.clientY - pointerStart.y;
+    pointerStart = null;
+
+    const threshold = clamp(W * 0.055, 20, 54);
+    if (Math.abs(dx) > threshold && Math.abs(dx) > Math.abs(dy) * 1.15) {
+      moveLane(dx > 0 ? 1 : -1);
+    }
+    event.preventDefault();
+  }, { passive: false });
+
+  canvas.addEventListener("pointercancel", () => {
+    pointerStart = null;
+  });
+
+  let resizeFrame = 0;
+  window.addEventListener("resize", () => {
+    if (resizeFrame) window.cancelAnimationFrame(resizeFrame);
+    resizeFrame = window.requestAnimationFrame(() => {
+      resizeFrame = 0;
+      if (!host.classList.contains("closed")) resize();
+    });
+  });
+
+  window.addEventListener("orientationchange", () => {
+    window.setTimeout(() => {
+      if (!host.classList.contains("closed")) resize();
+    }, 160);
+  });
+
+  let lastFrame = performance.now();
+
+  function frame(now) {
+    const dt = Math.min(0.05, Math.max(0, (now - lastFrame) / 1000));
+    lastFrame = now;
+    if (!host.classList.contains("closed")) {
+      update(dt);
+      render();
+    }
+    window.requestAnimationFrame(frame);
+  }
+
+  resize();
+  updateHUD();
+  updateBankUI();
+  setBankStatus("", "");
+  window.requestAnimationFrame(frame);
+
+  window.CognifyWordGame = {
+    open: openGame,
+    close: closeGame
+  };
+})();
+</script>
+
 </body>
 </html>
