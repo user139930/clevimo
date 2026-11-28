@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Cognify v1.9 · 极简主线与教练胶囊重构版</title>
+<title>Cognify v1.8 · Honest REAL/SIMULATED Runtime + Remote Compiler + Replan Log</title>
 <style>
 :root{
   --ink:#16202c; --ink2:#3d4a5a; --muted:#6f7d8f;
@@ -1179,165 +1179,42 @@ html[data-theme="dark"] .toast{background:#e2e8f0;color:#0f172a}
   .more-modes{border:1px solid var(--line);border-radius:var(--r);padding:10px 13px;background:var(--card);margin-bottom:12px}
   .more-modes summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--ink);list-style:none;display:flex;align-items:center;justify-content:space-between}
 
-
-  /* === v1.9 Editorial Visual System (Ch. 4 Design Tokens & 5 Prohibitions) === */
-  :root{
-    --accent:#2B4A6F;
-    --ink:#111417;
-    --muted:#5C636B;
-    --line:#E3E5E2;
-    --bg:#F6F6F3;
-    --card:#FFFFFF;
-    --good:#2F7D57;
-    --warn:#A8701C;
-    --bad:#A8402F;
-    --r1:12px; --r2:16px; --r3:22px; --r:16px;
-    --e1:0 1px 2px rgba(17,20,23,.06);
-    --e2:0 8px 24px rgba(17,20,23,.10);
-  }
-  [data-theme="dark"]{
-    --accent:#6B94C2;
-    --ink:#ECEDEE;
-    --muted:#9BA3AD;
-    --line:#282E36;
-    --bg:#121519;
-    --card:#1A1F25;
-    --good:#4CA77B;
-    --warn:#D2993D;
-    --bad:#D66B5A;
-    --e1:0 1px 2px rgba(0,0,0,.25);
-    --e2:0 8px 24px rgba(0,0,0,.35);
-  }
-  body{background:var(--bg);color:var(--ink)}
-  header{background:var(--bg);border-bottom:1px solid var(--line);padding:12px 24px}
-  header .brand{font-size:17px;font-weight:600;letter-spacing:-.01em}
-  main{padding:20px 24px 104px !important}
-  main.battle-mode{padding:12px 16px 24px !important}
-  h1{font-size:28px !important;font-weight:600 !important;line-height:1.3 !important;letter-spacing:-.02em;margin:0 0 16px !important}
-  h2{font-size:17px !important;font-weight:600 !important;line-height:1.4 !important;margin:24px 0 12px !important;color:var(--ink)}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--e1);padding:16px;margin-bottom:12px}
-  .btn{background:var(--accent);color:#fff;border-radius:var(--r1);transition:transform .16s ease,opacity .16s ease}
-  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-  #nav{grid-template-columns:repeat(3,1fr) !important;background:var(--card);border:1px solid var(--line);border-radius:var(--r3);box-shadow:var(--e2);left:24px;right:24px;bottom:14px;padding:6px 8px}
-  #nav button{font-size:12px;font-weight:500;color:var(--muted);border-radius:var(--r1);transition:color .18s ease,background .18s ease}
-  #nav button.on{color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent);font-weight:600}
-
-  /* Today 3-part minimalist flow */
-  .today-head{display:flex;align-items:baseline;justify-content:space-between;margin-top:12px;margin-bottom:16px}
-  .today-date{font-size:12px;font-weight:500;color:var(--muted)}
-  .week-strip{margin-bottom:18px}
-
-/* 今日概况：三格静态信息，不可点 */
-.today-stats{display:flex;gap:10px;margin:0 0 20px}
-.today-stats div{flex:1;background:rgba(255,255,255,.55);border:1px solid rgba(23,32,44,.07);
-  border-radius:12px;padding:10px 12px}
-.today-stats b{display:block;font-size:18px;font-family:Georgia,serif;line-height:1.1}
-.today-stats span{font-size:10px;color:var(--muted);letter-spacing:.06em}
-
-/* 里程：一行细条，不可点 */
-.week-trail{display:flex;justify-content:space-between;margin:22px 4px 0}
-.wt-item{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:9.5px;color:var(--muted)}
-.wt-item i{width:26px;height:26px;border-radius:50%;border:1px solid rgba(23,32,44,.12);
-  background:rgba(255,255,255,.5);display:block}
-.wt-item i.on{background:linear-gradient(150deg,#3b7cbf,#245a94);border-color:transparent}
-
-.km-strip{display:flex;align-items:center;gap:10px;margin:18px 0 0;padding:0 2px}
-.km-strip .bar{flex:1;height:5px;border-radius:3px;background:rgba(23,32,44,.08);overflow:hidden}
-.km-strip .bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#6ea8e8,#2f6fb3)}
-.km-strip small{font-size:10.5px;color:var(--muted);white-space:nowrap}
-
-.coach-pill{display:flex;align-items:center;gap:9px;width:100%;text-align:left;
-  background:rgba(255,255,255,.6);border:1px solid rgba(23,32,44,.07);border-radius:999px;
-  padding:11px 14px;margin:12px 0 0;font-family:inherit;font-size:12.5px;color:var(--ink);
-  cursor:pointer;box-shadow:0 2px 10px rgba(23,32,44,.05)}
-.coach-pill:active{transform:scale(.99)}
-.coach-pill b{font-weight:600}
-.cap-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:0 0 auto}
-
-.streak-s{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#a8641f;
-  background:rgba(255,190,90,.16);border:1px solid rgba(232,140,60,.24);
-  padding:4px 9px;border-radius:999px}
-  .week-strip-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:8px}
-  .week-bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
-  .week-bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .24s ease}
-  .today-hero-cta{width:100%;min-height:60px;padding:16px 20px;border-radius:var(--r2);background:var(--accent);color:#fff;border:none;font-size:17px;font-weight:600;line-height:1.35;cursor:pointer;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--e2);transition:transform .16s ease,opacity .16s ease;margin-bottom:20px}
-  .today-hero-cta:active{transform:scale(.99)}
-  .today-hero-cta small{display:block;font-size:12px;font-weight:400;opacity:.84;margin-top:2px;text-align:left}
-  .today-hero-cta.done{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:var(--e1)}
-
-  /* Coach Capsule (72px) */
-  .coach-capsule{width:100%;min-height:72px;padding:14px 18px;border-radius:var(--r3);background:var(--card);border:1px solid var(--line);box-shadow:var(--e2);display:flex;align-items:center;gap:14px;cursor:pointer;text-align:left;transition:transform .16s ease,border-color .18s ease;margin-bottom:20px}
-  .coach-capsule:hover{border-color:var(--accent)}
-  .coach-capsule:active{transform:scale(.99)}
-  .cap-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;background:var(--accent)}
-  .cap-dot.warn{background:var(--warn)}
-  .cap-dot.ok{background:var(--good)}
-  .cap-text{flex:1;min-width:0}
-  .cap-text b{display:block;font-size:15px;font-weight:500;color:var(--ink);line-height:1.4}
-  .cap-text span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
-  .today-floor-row{display:flex;align-items:center;justify-content:space-between;padding:4px 2px;font-size:12px;color:var(--muted)}
-  .floor-link{background:none;border:none;padding:6px 0;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-  .floor-link:hover{color:var(--ink)}
-
-  /* Coach 4 Action Cards */
-  .coach-card{width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--e1);padding:16px;margin-bottom:12px;transition:border-color .18s ease}
-  .coach-card.open{border-color:var(--accent)}
-  .coach-card-btn{width:100%;background:none;border:none;padding:0;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--ink)}
-  .coach-card-btn b{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:500;line-height:1.4}
-  .coach-card-btn span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
-  .coach-card-body{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:15px;line-height:1.6}
-  .coach-divider{height:1px;background:var(--line);margin:20px 0 16px}
-  .coach-ask-label{font-size:12px;font-weight:500;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between}
-
-  /* Library In-Place Type Filter Chips & Compact 40px Volumes */
-  .type-chips{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;padding-bottom:2px}
-  .type-chip{padding:8px 16px;border-radius:var(--r1);border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .16s,color .16s,border-color .16s}
-  .type-chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .vol-row{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r2);margin-bottom:8px;cursor:pointer;box-shadow:var(--e1);transition:border-color .16s}
-  .vol-row.on{border-color:var(--accent)}
-  .vol-thumb{width:32px;height:40px;border-radius:6px;background:color-mix(in srgb,var(--accent) 14%,var(--bg));color:var(--accent);display:grid;place-items:center;font-size:12px;font-weight:600;flex-shrink:0}
-  .skill-item-row{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:14px 16px;margin-bottom:10px;box-shadow:var(--e1);display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
-  .skill-item-row b{display:block;font-size:15px;font-weight:500;color:var(--ink)}
-  .skill-item-row span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
-
-  /* Me (Settings) 5 clean sections */
-  .me-section{margin-bottom:24px}
-  .me-title{font-size:12px;font-weight:500;color:var(--muted);margin:0 0 8px 4px;letter-spacing:.02em}
-  .me-group{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--e1);overflow:hidden}
-  .me-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);font-size:15px}
-  .me-row:last-child{border-bottom:none}
-  .me-row small{color:var(--muted);font-size:12px;display:block;margin-top:2px}
-  .dev-details{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:14px 16px;margin-bottom:20px}
-  .dev-details summary{cursor:pointer;font-size:15px;font-weight:500;color:var(--muted);list-style:none;display:flex;align-items:center;justify-content:space-between}
-
 </style>
 </head>
 <body>
 <div id="app">
   <header>
     <img class="logo-mark" alt="" src="data:image/png;base64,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">
-    <div class="brand">Cognify</div>
+    <div class="brand">Cognify<small>HONEST RUNTIME + COMPILER · v1.8</small></div>
     <div class="grow"></div>
-    <button class="iconbtn" id="agentQuickBtn" style="display:none" aria-hidden="true" type="button"></button>
-    <button class="iconbtn" id="dbQuickBtn" style="display:none" aria-hidden="true" type="button"></button>
+    <button class="iconbtn agent-btn-hdr" id="agentQuickBtn" title="Cognify AI Agent 控制台" aria-label="AI 导师" type="button"></button>
+    <button class="iconbtn" id="dbQuickBtn" title="PostgreSQL 十表数据库" aria-label="数据库" type="button"></button>
     <button class="iconbtn" id="quickThemeBtn" title="切换深浅模式" aria-label="切换主题" type="button"></button>
-    <button class="iconbtn" id="gapBtn" style="display:none" aria-hidden="true" type="button"></button>
+    <button class="iconbtn" id="gapBtn" title="系统状态与缺口" aria-label="功能缺口" type="button"></button>
   </header>
 
   <main id="mainScroll"><div class="view" id="view"></div></main>
 
   <nav id="nav">
     <button data-go="today" class="on" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
       今天
     </button>
+    <button data-go="plan" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+      计划
+    </button>
     <button data-go="library" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
       书架
     </button>
+    <button data-go="progress" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+      进度
+    </button>
     <button data-go="settings" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg>
-      我
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      设定
     </button>
   </nav>
 
@@ -1661,7 +1538,7 @@ function fresh(){
       { role:"ai", text:"你好！我是 Cognify 受控学习 Agent（严格遵守报告第 4.11 节 8 位点边界与 OWASP 4 层防护）。我可以读取你的十表学习数据，帮你编译专属词卷、生成本周诊断、深度批改微写作，或解释任何易忘词的记忆钩子。", meta:"System · OWASP L1–L4 Active" }
     ],
     pgTab:"srs_state",
-    lib:{ ch:null, q:"", filter:"all", skillType:"all", page:1 }, prefMode:"roguelite", coachOpenCard:0,
+    lib:{ ch:null, q:"", filter:"all", page:1 },
     missedDays:0,
     missedSnapshot:null,
     compiledVolumes:[],
@@ -1795,7 +1672,7 @@ const CognifyPG = {
   exportPostgresSQL(){
     const snap = this.getTablesSnapshot();
     const q = v => v == null ? "NULL" : typeof v === "number" ? String(v) : typeof v === "boolean" ? (v?"TRUE":"FALSE") : "'" + String(v).replace(/'/g,"''") + "'";
-    let sql = `-- Cognify PostgreSQL 16 Production Schema & Live Snapshot (10 Tables: 8 R1 + 2 R2)\n-- Generated by Cognify v1.9 on ${S.today}\n\n`;
+    let sql = `-- Cognify PostgreSQL 16 Production Schema & Live Snapshot (10 Tables: 8 R1 + 2 R2)\n-- Generated by Cognify v1.8 on ${S.today}\n\n`;
     sql += `CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, nickname TEXT, timezone TEXT, pilot_arm TEXT, created_at DATE);\n`;
     sql += `CREATE TABLE IF NOT EXISTS goals (id TEXT PRIMARY KEY, user_id TEXT REFERENCES users(id), title TEXT, deadline_days INT, daily_budget_min INT, target_words INT, status TEXT);\n`;
     sql += `CREATE TABLE IF NOT EXISTS nodes (id TEXT PRIMARY KEY, goal_id TEXT REFERENCES goals(id), chapter_order INT, title TEXT, est_minutes INT);\n`;
@@ -2042,7 +1919,7 @@ async function compileMaterialRemote(rawText, customTitle){
         "Content-Type": "application/json",
         "Authorization": "Bearer " + key,
         "HTTP-Referer": "https://cognify-fyp.local",
-        "X-Title": "Cognify v1.9 Material Compiler"
+        "X-Title": "Cognify v1.8 Material Compiler"
       },
       body: JSON.stringify({
         model,
@@ -2417,7 +2294,7 @@ function vCompiler(){
   return `
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
     <p class="tagline" style="margin:0">${ICO.sparkle(12)} 素材与编译 · 支持真实远程 API 与断网降级</p>
-    <button class="floor-link" data-go="agent" type="button" style="text-decoration:none;color:var(--accent)">← 返回教练</button>
+    ${modeBadge(RUNTIME.mode === "REAL" ? "REAL" : "LOCAL", RUNTIME.lastLatencyMs)}
   </div>
   <h1>把你的教材贴进来，我先帮你拆成章节</h1>
   <p class="lead">课件、笔记、课本任意一段都行，中文英文都可以。联网优先走真实模型 API（8 秒超时校验），断网或未配 Key 自动降级本地规则。</p>
@@ -2580,123 +2457,132 @@ function exportSusCsv(){
 }
 
 function vAgent(){
-  const p = plan();
-  const open = S.coachOpenCard || 0;
-  const dueN = p.dueTotal;
-  const seenN = S.cards.filter(c=>c.seen).length;
-  const sessN = S.history.length;
-  const avgAcc = sessN ? Math.round(S.history.reduce((a,h)=>a+(h.acc||80),0)/sessN) : 0;
-  const dustyN = S.cards.filter(c=>c.seen && R(c)<0.80).length;
-  const hasMiss = !!(S.missedSnapshot || S.missedDays >= 2 || dustyN >= 5);
-  const snap = S.missedSnapshot || {
-    days: Math.max(2, S.missedDays || 3),
-    dustyCount: Math.max(3, dustyN),
-    oldTargetDate: addDays(S.today, Math.max(1, S.goal.days)),
-    newTargetDate: addDays(S.today, Math.max(1, S.goal.days) + 3),
-    newMins: Math.min(30, S.goal.minutes + 3),
-    capped: S.goal.minutes + 3 > 30,
-    extraTotalMins: 12
-  };
-
+  const hasKey = !!(S.ai && S.ai.apiKey && S.ai.apiKey.trim().length > 10);
+  const calls = S.telemetry.length;
+  const f = feasibilityCalc(S.goal);
+  const totalSci = (S.agentTraces || []).reduce((a,t)=>a+(t.sciMwh||0), 0).toFixed(2);
   return `
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
-    <button class="floor-link" data-go="today" type="button" style="text-decoration:none;font-size:15px;color:var(--accent)">← 返回今天</button>
-    <span style="font-size:12px;color:var(--muted)">学习教练</span>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;gap:6px">
+    <p class="tagline" style="margin:0">${ICO.bot(12)} Agent 状态与审计</p>
+    <div style="display:flex;align-items:center;gap:6px">
+      ${modeBadge(RUNTIME.mode, RUNTIME.lastLatencyMs)}
+      <button class="extract-btn" data-go="db" type="button">${ICO.db(13)} 十表库</button>
+    </div>
   </div>
-  <h1>需要我帮你做什么？</h1>
+  <h1>五位受控行动 Agent</h1>
+  <p class="lead">聊天没有价值，能安全修改学习状态的 Agent 才有。每个 Agent 严格遵守 <code>Input Schema → Tool Call → Output Schema → Fallback</code>，对话教练降级为底部只读抽屉。</p>
 
-  <div class="coach-card ${open===1?"open":""}">
-    <button class="coach-card-btn" data-toggle-card="1" type="button">
-      <div>
-        <b>今天该怎么排？</b>
-        <span>给你今天的顺序和理由</span>
-      </div>
-      <span style="color:var(--muted)">${open===1?"收起":"展开"}</span>
-    </button>
-    ${open===1 ? `<div class="coach-card-body">
-      <div style="font-weight:600;margin-bottom:6px">${dueN ? `先做这 ${dueN} 张到期词，再学 ${p.newN} 张新词` : `今天无到期欠账，先学 ${p.newN} 张新词`}</div>
-      <div style="font-size:12px;color:var(--muted);margin-bottom:12px">${dueN ? `理由：这 ${dueN} 张的可提取率已接近 80% 积灰线，今天复习一次性价比最高。` : `理由：当前书架稳固，适合推进新章节；状态差时只做 5 张也行。`}</div>
-      <div style="font-size:12px;color:var(--muted);margin-bottom:12px">备选：全技能融合远征 · 或 5 分钟保底复习</div>
-      <button class="btn" data-start="${dueN?"review":(S.prefMode||"roguelite")}" type="button" style="margin:0;width:100%">按这个开始</button>
-    </div>` : ""}
-  </div>
-
-  <div class="coach-card ${open===2?"open":""}">
-    <button class="coach-card-btn" data-toggle-card="2" type="button">
-      <div>
-        <b>我这周怎么样？</b>
-        <span>三句话讲完这周</span>
-      </div>
-      <span style="color:var(--muted)">${open===2?"收起":"展开"}</span>
-    </button>
-    ${open===2 ? `<div class="coach-card-body">
-      ${sessN < 3 ? `
-        <div style="margin-bottom:8px">· 本周已完成 ${sessN} 局练习，已建档 ${seenN} 张词卡。</div>
-        <div style="margin-bottom:8px">· 当前有 ${dustyN} 张词卡开始积灰。</div>
-        <div style="font-size:12px;color:var(--muted)">样本太少（本周不足 3 局），不做主观评价，下周再看。</div>
-      ` : `
-        <div style="margin-bottom:6px">1. <b>做了什么</b>：本周完成了 ${sessN} 局，累计建档 ${seenN} 张词卡，平均正确率 ${avgAcc}%。</div>
-        <div style="margin-bottom:6px">2. <b>卡在哪</b>：目前有 ${dustyN} 张词卡掉进积灰带，主要集中在高难度词。</div>
-        <div style="margin-bottom:10px">3. <b>下周只改一件</b>：${dustyN>=3 ? "先把这几张积灰词清完，再开新章节。" : "保持当前节奏，把你自己的课堂资料导进来练。"}</div>
-        <div style="font-size:12px;color:var(--muted)">摘要：${sessN} 局 · ${avgAcc}% 正确 · ${seenN} 词 · ${dustyN} 积灰</div>
-      `}
-    </div>` : ""}
+  <div class="agent-card">
+    <div class="agent-card-head">
+      <b>1. Goal Parser（目标解析器）</b>
+      <span class="agent-badge">写 goals 表</span>
+    </div>
+    <div class="agent-flow"><b>触发</b>：用户一句自然语言 → <b>工具</b>：parse_goal(topic, deadline, budget) → <b>失败兜底</b>：追问 1 个明确问题，绝不乱猜</div>
+    <div style="display:flex;gap:6px">
+      <input class="txt-input" id="agGoalInput" value="${esc(S.goal.text)}" placeholder="如：21 天掌握 300 个软件工程词，每天 20 分钟" style="font-size:12px">
+      <button class="btn small" id="runGoalParserBtn" type="button" style="margin:0;white-space:nowrap">执行</button>
+    </div>
   </div>
 
-  <div class="coach-card ${open===3?"open":""}">
-    <button class="coach-card-btn" data-go="compiler" type="button">
-      <div>
-        <b>把材料变成课程</b>
-        <span>粘贴一段文字或 PDF，拆成章节和卡片</span>
-      </div>
-      <span style="color:var(--muted)">${ICO.chevR(18)}</span>
-    </button>
+  <div class="agent-card">
+    <div class="agent-card-head">
+      <b>2. Curriculum Compiler（教材编译器）</b>
+      <span class="agent-badge">写 nodes / cards</span>
+    </div>
+    <div class="agent-flow"><b>触发</b>：粘贴教材 / 上传 PDF → <b>工具</b>：split_chapters + gen_cards + init_D0() → <b>失败兜底</b>：降级本地 Grade-B 模板课纲</div>
+    <div style="display:flex;gap:7px">
+      <button class="btn small" data-go="compiler" type="button" style="margin:0;flex:1">${ICO.sparkle(13)} 打开完整教材编译器</button>
+      <button class="btn ghost small" id="agentCompileVolBtn" type="button" style="margin:0" ${AGENT_BUSY?"disabled":""}>一键编译 8 词</button>
+    </div>
   </div>
 
-  <div class="coach-card ${open===4?"open":""}">
-    <button class="coach-card-btn" data-toggle-card="4" type="button">
-      <div>
-        <b>${hasMiss ? `<span class="cap-dot warn"></span>` : ""}我掉队了，重排</b>
-        <span>压缩、顺延还是砍范围，你选</span>
-      </div>
-      <span style="color:var(--muted)">${open===4?"收起":"展开"}</span>
-    </button>
-    ${open===4 ? `<div class="coach-card-body">
-      <div style="font-size:12px;color:var(--muted);margin-bottom:10px">这 ${snap.days} 天里有 ${snap.dustyCount} 张卡该复习，堆着不清会越来越重。选一条路，我马上重排：</div>
-      <label class="radio-opt ${RUNTIME.selectedReplan==="defer"?"on":""}" data-replan-radio="defer">
-        <input type="radio" name="replanChoice" value="defer" ${RUNTIME.selectedReplan==="defer"?"checked":""}>
-        <div><b>往后顺延</b><small style="display:block;color:var(--muted)">目标日顺延至 ${snap.newTargetDate.slice(5)}，每天还是 ${S.goal.minutes} 分钟。</small></div>
-      </label>
-      <label class="radio-opt ${RUNTIME.selectedReplan==="intensify"?"on":""}" data-replan-radio="intensify">
-        <input type="radio" name="replanChoice" value="intensify" ${RUNTIME.selectedReplan==="intensify"?"checked":""}>
-        <div><b>压缩加时</b><small style="display:block;color:var(--muted)">目标日不变，每天调至 ${snap.newMins} 分钟${snap.capped?"（已达 30 分上限，建议顺延）":""}。</small></div>
-      </label>
-      <label class="radio-opt ${RUNTIME.selectedReplan==="reduce"?"on":""}" data-replan-radio="reduce">
-        <input type="radio" name="replanChoice" value="reduce" ${RUNTIME.selectedReplan==="reduce"?"checked":""}>
-        <div><b>砍范围（只复习）</b><small style="display:block;color:var(--muted)">目标日与每日时长不变，这周不推新章节，只做复习。</small></div>
-      </label>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px">
-        <button class="btn" id="confirmReplanBtn" type="button" style="margin:0;flex:1">就按这个来</button>
-        <button class="floor-link" id="dismissReplanBtn" type="button">我自己看看</button>
-      </div>
-      <div style="margin-top:10px;text-align:right">
-        <button class="floor-link" id="simMiss3Days" type="button">演示：模拟离开 3 天</button>
-      </div>
-    </div>` : ""}
+  <div class="agent-card">
+    <div class="agent-card-head">
+      <b>3. Negotiator（可行性谈判官）</b>
+      <span class="agent-badge">${f.feasible ? `覆盖 ${f.coverage}%` : `警告 ${f.coverage}%`}</span>
+    </div>
+    <div class="agent-flow"><b>触发</b>：覆盖率 &lt; 95% 或掉队缺课 → <b>工具</b>：compute_3_options(延期/减量/加时) → <b>失败兜底</b>：停在谈判页，不强行签约</div>
+    <div style="display:flex;gap:7px">
+      <button class="btn small" data-go="plan" type="button" style="margin:0;flex:1">进入可行性契约谈判</button>
+      <button class="btn ghost small" id="agSimMissBtn" type="button" style="margin:0">模拟缺课 3 天</button>
+    </div>
   </div>
 
-  <div class="coach-divider"></div>
-  <div class="coach-ask-label"><span>追问（只读）</span><span>不会修改你的计划或数据</span></div>
-  <div class="chat-input-row">
-    <input class="txt-input" id="agentInput" placeholder="${AGENT_BUSY?"正在回答（只读）…":"对上面的结论有疑问？例如：为什么先做这些词？"}" ${AGENT_BUSY?"disabled":""}>
-    <button class="btn small" id="agentSendBtn" type="button" style="margin:0;padding:0 14px" ${AGENT_BUSY?"disabled":""}>${ICO.send(15)}</button>
+  <div class="agent-card">
+    <div class="agent-card-head">
+      <b>4. Weekly Coach（周报教练）</b>
+      <span class="agent-badge">读 reviews 表</span>
+    </div>
+    <div class="agent-flow"><b>触发</b>：每周日 / 掉队后 → <b>工具</b>：summarise_reviews() + 1 条具体调整 → <b>失败兜底</b>：只展示真实统计数字，不编故事</div>
+    ${S.coachBrief ? `<div class="dsr-reason" style="margin-top:0">${esc(S.coachBrief)}</div>` : ""}
+    <button class="btn ghost small" id="runWeeklyCoachBtn" type="button" style="margin:0;width:100%">生成本周数据化诊断与 1 条调整建议</button>
   </div>
-  <details class="dev-details" style="margin-top:12px;padding:10px 14px">
-    <summary style="font-size:12px"><span>历史追问记录（${S.agentChat.length} 条）</span><span>展开 ▾</span></summary>
-    <div class="chat-box" id="agentChatBox" style="margin-top:10px;max-height:180px">
-      ${S.agentChat.map(m=>`<div class="msg ${m.role}">
-        <div>${esc(m.text).replace(/\n/g,"<br>")}</div>
-      </div>`).join("")}
+
+  <div class="agent-card">
+    <div class="agent-card-head">
+      <b>5. Auditor（遥测与能耗审计员）</b>
+      <span class="agent-badge">${calls} 次调用 · ${totalSci} mWh</span>
+    </div>
+    <div class="agent-flow"><b>触发</b>：每次模型调用 → <b>工具</b>：log_telemetry + ISO/IEC 21031 SCI 能耗计算 → <b>失败兜底</b>：仅记录失败，绝不阻断学习</div>
+    <button class="btn ghost small" data-go="db" type="button" style="margin:0;width:100%">${ICO.db(13)} 查看 llm_telemetry_logs 与十表真库</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge-ico">${ICO.shield(15)}</span>Agent 执行轨迹审计（最近 ${(S.agentTraces||[]).length} 条）</div>
+    ${(S.agentTraces||[]).slice(0,8).map(t=>`<div class="trace-item">
+      <div class="trace-item-top">
+        <span><span class="src-pill ${esc(t.source||"LOCAL")}">${esc(t.source||"LOCAL")}</span><code>${esc(t.tool)}</code></span>
+        <span style="color:var(--muted);font-family:monospace;font-size:10.5px">${t.ts ? fmtClock(t.ts) : esc(t.at)}</span>
+      </div>
+      <div style="color:var(--ink);margin-top:2px">${esc(t.detail)}</div>
+      <div style="font-size:10.5px;color:var(--muted);margin-top:2px">${esc(t.agent)} · 表：<code>${esc(t.table)}</code> · ${esc(t.status)}</div>
+    </div>`).join("")}
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge-ico">${ICO.shield(15)}</span>OpenRouter 网关配置（OWASP 四层防护）</div>
+    <div style="font-size:11.5px;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between">
+      <span><i class="status-dot ${hasKey?"ok":""}"></i>${hasKey?"已配置 Key（仅存于本机浏览器）":"未配置 Key（当前使用本地确定性降级）"}</span>
+      <b style="color:var(--muted)">已审计 ${calls} 次</b>
+    </div>
+    <input class="txt-input" id="orKeyInput" type="password" value="${esc(S.ai.apiKey||"")}" placeholder="粘贴你的 OpenRouter API Key (sk-or-v1-...)">
+    <div style="display:flex;gap:7px;margin-top:8px">
+      <select class="txt-input" id="orModelSelect" style="flex:1">
+        ${[
+          ["deepseek/deepseek-chat","DeepSeek Chat (推荐·低成本)"],
+          ["deepseek/deepseek-chat-v3-0324","DeepSeek V3 0324"],
+          ["openai/gpt-4.1-mini","GPT-4.1 Mini"],
+          ["google/gemini-2.0-flash-001","Gemini 2.0 Flash"]
+        ].map(([v,lbl])=>`<option value="${v}" ${S.ai.model===v?"selected":""}>${lbl}</option>`).join("")}
+      </select>
+      <button class="btn small" id="saveAiKeyBtn" type="button" style="margin:0">保存</button>
+    </div>
+    <input class="txt-input" id="orCustomModel" value="${esc(S.ai.customModel||"")}" placeholder="可选：自定义 OpenRouter 模型 ID（留空则用上方所选）" style="margin-top:7px;font-size:11.5px">
+    <div class="owasp-strip">
+      <span class="owasp-tag">L1 注入/PII隔离</span>
+      <span class="owasp-tag">L2 Strict JSON</span>
+      <span class="owasp-tag">L3 2×重试降级</span>
+      <span class="owasp-tag">L4 遥测审计</span>
+    </div>
+  </div>
+
+  <details class="readonly-drawer">
+    <summary><span>${ICO.bot(14)} 问教练（只读问答 · 严禁修改任何学习状态）</span><span>展开 ▾</span></summary>
+    <div style="margin-top:10px">
+      <div class="chip-row">
+        <button class="qchip" data-qchip="分析我目前书架最容易忘的词，给我3条具体记忆钩子" type="button">诊断易忘词</button>
+        <button class="qchip" data-qchip="结合我当前的目标覆盖率，给我今天怎么分配最科学？" type="button">今日冲刺建议</button>
+      </div>
+      <div class="chat-box" id="agentChatBox">
+        ${S.agentChat.map(m=>`<div class="msg ${m.role}">
+          <div>${esc(m.text).replace(/\n/g,"<br>")}</div>
+          ${m.meta ? `<div class="m-meta">${esc(m.meta)}</div>` : ""}
+        </div>`).join("")}
+      </div>
+      <div class="chat-input-row">
+        <input class="txt-input" id="agentInput" placeholder="${AGENT_BUSY?"教练正在回答（只读模式）…":"提问记忆技巧或词义辨析（不会修改数据库）…"}" ${AGENT_BUSY?"disabled":""}>
+        <button class="btn small" id="agentSendBtn" type="button" style="margin:0;padding:0 14px" ${AGENT_BUSY?"disabled":""}>${ICO.send(15)}</button>
+      </div>
     </div>
   </details>`;
 }
@@ -2749,7 +2635,7 @@ function load(){
         S = Object.assign(fresh(), o, {v:5});
         S.cards = S.cards.map(c=>({D:5, ...c}));
         S.chapterNames = Object.assign({}, CHAPTER_META, o.chapterNames || {});
-        S.lib = Object.assign({ch:null, q:"", filter:"all", skillType:"all", page:1}, o.lib || {}); if(!S.prefMode) S.prefMode="roguelite";
+        S.lib = Object.assign({ch:null, q:"", filter:"all", page:1}, o.lib || {});
     if(typeof S.missedDays !== "number") S.missedDays = 0;
     if(!Array.isArray(S.compiledVolumes)) S.compiledVolumes = [];
     if(!Array.isArray(S.agentTraces)) S.agentTraces = fresh().agentTraces;
@@ -3327,109 +3213,208 @@ function evalRules(){
 /* ============================================================
    VIEWS
    ============================================================ */
-function coachCapsuleState(){
-  const p = plan();
-  const overdue = S.cards.filter(c=>c.seen && R(c) < 0.75).length;
-  const sessCount = S.history.length;
-  if(S.missedSnapshot || S.missedDays >= 2 || overdue >= 5){
-    return { dot:"warn", title:`你掉队了 ${Math.max(2, S.missedDays||2)} 天，我可以重排`, sub:"点击教练 · 压缩、顺延或砍范围", card:4 };
-  }
-  if(sessCount >= 3){
-    return { dot:"ok", title:"本周复盘好了，看 3 条结论", sub:"点击教练 · 查看本周进展与下周微调", card:2 };
-  }
-  if(p.dueTotal > 0){
-    return { dot:"", title:`今天先做快忘的那 ${p.dueTotal} 张`, sub:"点击教练 · 查看今日顺序与理由", card:1 };
-  }
-  return { dot:"", title:"问我：今天该怎么排？", sub:"点击教练 · 排顺序、看复盘、导入教材", card:1 };
-}
-
 function vToday(){
-  const p = plan();
-  const doneDays = S.weekProgress.filter(Boolean).length;
-  const remainSess = Math.max(0, 5 - doneDays);
-  const weekPct = Math.min(100, Math.round((doneDays / 5) * 100));
-  const totalToday = Math.max(1, p.reviewN + p.newN);
+  const p = plan(), f = feasibilityCalc(S.goal);
+  const done = S.weekProgress.filter(Boolean).length;
+  const km = marathonKm(), medal = medalOf(km);
+  const pct = Math.round((done/5)*100);
+  const C = 2*Math.PI*37;
+  const estMins = Math.max(4, Math.min(S.goal.minutes, Math.round((p.reviewN + p.newN) * 0.6) || S.goal.minutes));
   const lastHist = S.history.length ? S.history[S.history.length - 1] : null;
   const allDoneToday = (S.todayDeferred === S.today) || (lastHist && lastHist.at === S.today && p.dueTotal === 0);
-  const cap = coachCapsuleState();
   const stDays = streakDays();
+  const focusTopic = S.lastCompileResult ? S.lastCompileResult.title : (p.dueTotal ? `先把 ${p.dueTotal} 张快忘的救回来` : `${p.newN} 张核心新词`);
+
+  const heroTitle = allDoneToday
+    ? `今天的 ${estMins} 分钟结束了`
+    : `今天 ${estMins} 分钟：${focusTopic}`;
+  const heroSub = allDoneToday
+    ? `明天见，下一次复习在 ${addDays(S.today, 2).slice(5)}。`
+    : lastHist
+      ? `最近一次练习正确率 ${lastHist.acc || 80}% · 共答 ${lastHist.total || 0} 题${S.pauseNewUntil && S.today<=S.pauseNewUntil ? "（本周仅复习，不推新词）" : ""}`
+      : (p.dueTotal ? `排程器已按可提取率 R 从低到高排序，点任何词卡都能看到 30 天记忆曲线。` : `只需要回答一个问题、做一个动作，剩下的排程交给系统。`);
 
   return `
-  <div class="today-head">
-    <h1 style="margin:0 !important">今天</h1>
-    <span style="display:flex;align-items:center;gap:8px">
-      ${stDays>0?`<span class="streak-s">
-        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.5 3.2-2.4 4.4-3.6 6.5C7.2 10.6 7 12 7 13a5 5 0 0 0 10 0c0-1.6-.6-3-1.6-4.2-.6 1-1.4 1.7-2.4 1.9.9-2.8.4-6-1-8.7z"/></svg>
-        ${stDays} 天</span>`:""}
-      <span class="today-date">${S.today}</span>
-    </span>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:2px">
+    <p class="tagline" style="margin:0">${ICO.clock(12)} ${S.today}</p>
+    <span class="streak">${ICO.flame(14)} ${stDays} 天连续</span>
   </div>
-
-  <div class="week-strip">
-    <div class="week-strip-top">
-      <span>本周进度 ${doneDays} / 5</span>
-      <span>${remainSess ? `本周还剩 ${remainSess} 局` : "本周目标已达标"}</span>
-    </div>
-    <div class="week-bar"><i style="width:${weekPct}%"></i></div>
-  </div>
-
-  <div class="today-stats">
-    <div><b>${p.newN}</b><span>新学</span></div>
-    <div><b>${p.reviewN}</b><span>复习</span></div>
-    <div><b>${p.budget || 15}<small style="font-size:10px;font-family:inherit"> 分钟</small></b><span>今日一局</span></div>
-  </div>
+  <h1>今天</h1>
 
   ${RUNTIME.corruptBackup ? `<div class="err-banner">
-    <b>本地数据读不出来了</b><br>已经备份原始内容，你可以重新开始，或者先导出看看。
-    <div style="display:flex;gap:8px;margin-top:8px">
+    <b>本地数据读不出来了（E8）</b><br>已经备份原始内容，你可以重新开始，或者先导出看看。
+    <div style="display:flex;gap:7px;margin-top:8px">
       <button class="btn ghost small" id="exportCorruptBtn" type="button" style="margin:0">导出原始数据</button>
       <button class="btn small" id="resetCorruptBtn" type="button" style="margin:0">重新开始</button>
     </div>
   </div>` : ""}
 
   ${RUNTIME.quotaError ? `<div class="err-banner">
-    <b>本地空间满了</b><br>删掉一些旧教材，或者先去「我」导出备份。
+    <b>本地空间满了（E9）</b><br>删掉一些旧教材，或者先导出备份。
+    <div style="margin-top:6px"><button class="btn ghost small" data-go="settings" type="button" style="margin:0">管理教材与导出</button></div>
   </div>` : ""}
 
   ${stDays >= 7 ? `<div class="calm-banner">
-    <div>连续 ${stDays} 天，你比上周多学了 24 分钟。</div>
+    <div><b>连续 ${stDays} 天</b>，你比上周多学了 24 分钟。</div>
+    <button class="btn ghost small" data-go="progress" type="button" style="margin:0">继续</button>
   </div>` : ""}
 
-  ${allDoneToday
-    ? `<button class="today-hero-cta done" data-start="${S.prefMode||"roguelite"}" type="button">
-        <div>
-          今天完成了
-          <small>明天见，下一次复习在 ${addDays(S.today, 2).slice(5)} · 点此可加练一局</small>
-        </div>
-        ${ICO.check(20)}
-      </button>`
-    : `<button class="today-hero-cta" data-start="${p.dueTotal ? "review" : (S.prefMode||"roguelite")}" type="button">
-        <div>
-          开始今天的 ${totalToday} 张
-          <small>${p.dueTotal ? `优先复习 ${p.dueTotal} 张快忘的词` : `今日新学 ${p.newN} 张`}${S.pauseNewUntil && S.today<=S.pauseNewUntil ? " · 本周仅复习" : ""}</small>
-        </div>
-        ${ICO.chevR(22)}
-      </button>`}
+  ${S.missedSnapshot ? `<div class="missed-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+      <h3 style="margin:0">${ICO.alert(16)} 你离开了 ${S.missedSnapshot.days} 天</h3>
+      ${modeBadge("LOCAL", 2)}
+    </div>
+    <p>这 ${S.missedSnapshot.days} 天里有 <b>${S.missedSnapshot.dustyCount} 张卡</b>该复习，堆着不清会越来越重。我们有三条路，你选一条，我马上重排。</p>
+    <label class="radio-opt ${RUNTIME.selectedReplan==="defer"?"on":""}" data-replan-radio="defer">
+      <input type="radio" name="replanChoice" value="defer" ${RUNTIME.selectedReplan==="defer"?"checked":""}>
+      <div><b>往后顺延</b><small style="display:block;color:var(--muted)">目标日期从 ${S.missedSnapshot.oldTargetDate.slice(5)} 改到 ${S.missedSnapshot.newTargetDate.slice(5)}，每天还是 ${S.goal.minutes} 分钟。</small></div>
+    </label>
+    <label class="radio-opt ${RUNTIME.selectedReplan==="intensify"?"on":""}" data-replan-radio="intensify">
+      <input type="radio" name="replanChoice" value="intensify" ${RUNTIME.selectedReplan==="intensify"?"checked":""}>
+      <div><b>每天加一点</b><small style="display:block;color:var(--muted)">目标日期不变，每天从 ${S.goal.minutes} 分钟变成 ${S.missedSnapshot.newMins} 分钟${S.missedSnapshot.capped?"（已到 30 分钟上限，建议顺延）":`（总共约多花 ${S.missedSnapshot.extraTotalMins} 分钟）`}。</small></div>
+    </label>
+    <label class="radio-opt ${RUNTIME.selectedReplan==="reduce"?"on":""}" data-replan-radio="reduce">
+      <input type="radio" name="replanChoice" value="reduce" ${RUNTIME.selectedReplan==="reduce"?"checked":""}>
+      <div><b>少学一点新的</b><small style="display:block;color:var(--muted)">目标日期不变，每天时长不变，但这周不推新章节，只做复习。</small></div>
+    </label>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px">
+      <button class="btn" id="confirmReplanBtn" type="button" style="margin:0;flex:1">就按这个来</button>
+      <button class="quiet-link" id="dismissReplanBtn" type="button">我自己看看</button>
+    </div>
+  </div>` : ""}
 
-  <button class="coach-pill" id="openCoachCapsule" data-coach-card="${cap.card}" type="button">
-    <span class="cap-dot ${cap.dot}"></span>
-    <b>${esc(cap.title)}</b>
-    <span style="color:var(--muted);margin-left:auto">${ICO.chevR(16)}</span>
+  <div class="hero-brief">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font-size:11px;font-weight:700;color:var(--muted)">今日学习决策</span>
+      ${modeBadge("LOCAL", 1)}
+    </div>
+    <div class="hero-brief-top">
+      <div class="ring" style="width:68px;height:68px;flex-shrink:0">
+        <svg width="68" height="68" viewBox="0 0 88 88">
+          <circle cx="44" cy="44" r="37" fill="none" stroke="rgba(23,32,44,.09)" stroke-width="7"/>
+          <circle cx="44" cy="44" r="37" fill="none" stroke="url(#g1)" stroke-width="7" stroke-linecap="round"
+            stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}"/>
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/>
+          </linearGradient></defs>
+        </svg>
+        <div class="val"><b>${done}</b><small>/ 5 天</small></div>
+      </div>
+      <div class="txt" style="flex:1;min-width:0">
+        <h3>${esc(heroTitle)}</h3>
+        <p>${esc(heroSub)}</p>
+        <div class="dots" style="margin-top:6px">${S.weekProgress.map(v=>`<i class="${v?"on":""}"></i>`).join("")}</div>
+      </div>
+    </div>
+    <div style="margin-top:13px">
+      ${allDoneToday
+        ? `<button class="btn" data-go="progress" type="button" style="margin:0;width:100%">看看这周学了什么</button>`
+        : `<button class="btn" data-start="${p.dueTotal?"review":"roguelite"}" type="button" style="margin:0;width:100%">${ICO.play(15)} 开始（${estMins} 分钟）</button>`}
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+        <button class="quiet-link" id="deferTodayLink" type="button">今天没空？往后挪一天</button>
+        <button class="quiet-link" data-go="compiler" type="button">+ 添加我的教材</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="moat-card" data-go="compiler" type="button">
+    <div class="moat-ico">${ICO.sparkle(22)}</div>
+    <div style="flex:1;min-width:0">
+      <b>把你的课本 / PPT / PDF 变成课程 <span class="moat-pill">多邻国做不到</span></b>
+      <span>贴教材 → 章节与 D₀ 词卡（支持真实 API + 断网降级）· 已编译 ${S.compiledVolumes.length} 份</span>
+    </div>
+    <div style="opacity:.8">${ICO.chevR(18)}</div>
   </button>
 
-  <div class="km-strip">
-    <small>${(S.cards.filter(c=>c.seen&&c.S>=7).length*0.1).toFixed(1)} km</small>
-    <span class="bar"><i style="width:${Math.min(100,(S.cards.filter(c=>c.seen&&c.S>=7).length*0.1)/42*100)}%"></i></span>
-    <small>42 km</small>
+  <div class="coffee-bar">
+    <div style="display:flex;align-items:center;gap:8px;min-width:0">
+      ${ICO.coffee(18)}
+      <span><b>弹性储备</b> · 剩余 <b>${S.reservesLeft}/2</b></span>
+    </div>
+    <div style="display:flex;gap:6px">
+      <button class="coffee-btn" id="simMiss3Days" type="button" style="background:rgba(245,158,11,.16);color:#b45309">模拟缺课3天</button>
+      <button class="coffee-btn" id="useReserve" type="button">保底/请假</button>
+    </div>
   </div>
 
-  <div class="week-trail">
-    ${["一","二","三","四","五"].map((d,i)=>`<div class="wt-item"><i class="${S.weekProgress[i]?"on":""}"></i><span>${d}</span></div>`).join("")}
-  </div>
+  ${!f.feasible ? `<div class="banner warn" style="cursor:pointer" data-go="plan">
+    <b>${ICO.alert(14)} 当前计划覆盖率仅 ${f.coverage}%（需协商调整）</b>
+    <span>${S.goal.days} 天背 ${S.goal.target} 词超出每日 ${S.goal.minutes} 分钟预算，点此进入可行性谈判 ›</span>
+  </div>` : ""}
 
-  <div class="today-floor-row">
-    <button class="floor-link" id="todayOneCardBtn" type="button">今天只做 1 张</button>
-    <button class="floor-link" id="deferTodayLink" type="button">今天没空？往后挪一天</button>
+  <details class="more-modes">
+    <summary><span>今天还有更多训练模式（全技能远征 / 跑酷 / 听说写）</span><span style="color:var(--accent);font-size:12px">展开 ▾</span></summary>
+    <div style="margin-top:10px">
+      <button class="task omni" data-start="omni" type="button">
+        <div class="ico g5">${ICO.sparkle(20)}</div>
+        <div class="txt">
+          <b>全技能融合肉鸽远征 <span class="pill-tag">多邻国做不到</span></b>
+          <span>同一 Boss 轮换：飞牌词义 → 盲听拦截 → 语法咒语 → 造句终结技 · 共享 12 种叠层 Buff</span>
+        </div>
+        <div class="chev">${ICO.chevR(18)}</div>
+      </button>
+
+      <button class="task featured" data-start="roguelite" type="button">
+        <div class="ico g4">${ICO.swords(20)}</div>
+        <div class="txt">
+          <b>无尽卡牌肉鸽战 <span class="pill-tag">无倒计时</span></b>
+          <span>选中文牌打出斩击 · 12种叠层Buff · 纪录 Wave ${S.bestWave||1}${S.maxHit?` · 最高 ${S.maxHit}`:""}</span>
+        </div>
+        <div class="chev">${ICO.chevR(18)}</div>
+      </button>
+
+      <button class="task ${p.newN?"":"dim"}" data-start="new" type="button">
+        <div class="ico">${ICO.book(19)}</div>
+        <div class="txt"><b>新学卡牌战</b><span>${p.newN? p.newN+" 个新词待上架 · 首次认记" : "当前词库已全部上架或本周暂停新词"}</span></div>
+        ${p.newN?`<div class="chev">${ICO.chevR(18)}</div>`:""}
+      </button>
+
+      <button class="task ${p.reviewN?"":"dim"}" data-start="review" type="button">
+        <div class="ico g2">${ICO.sparkle(19)}</div>
+        <div class="txt"><b>擦灰复习战</b><span>${p.dueTotal? p.dueTotal+" 张到期 · 优先清理最厚灰尘" : "今天没有到期的卡"}</span></div>
+        ${p.reviewN?`<div class="chev">${ICO.chevR(18)}</div>`:""}
+      </button>
+
+      <button class="task" data-start="parkour" type="button">
+        <div class="ico g3">${ICO.zap(19)}</div>
+        <div class="txt"><b>实战 · 三道单词跑酷</b><span>三条跑道冲刺 · 跑满 10 关同源结算</span></div>
+        <div class="chev">${ICO.chevR(18)}</div>
+      </button>
+
+      <h2>${ICO.layers(15)} 全技能训练工坊（同源记忆联动）</h2>
+      <div class="skill-grid">
+        <button class="skill-btn" data-go="grammar" type="button">
+          <div class="sb-ico gr">${ICO.puzzle(18)}</div>
+          <b>语法工坊</b>
+          <small>句块拼装 · 语病填空 · 已练 ${S.skillStats.grammarDone}</small>
+        </button>
+        <button class="skill-btn" data-go="listening" type="button">
+          <div class="sb-ico li">${ICO.headph(18)}</div>
+          <b>听力实验</b>
+          <small>多倍速精听 · 原文对照 · 已练 ${S.skillStats.listenDone}</small>
+        </button>
+        <button class="skill-btn" data-go="writing" type="button">
+          <div class="sb-ico wr">${ICO.pen(18)}</div>
+          <b>微写作坊</b>
+          <small>目标词造句 · 四维评分 · 已写 ${S.skillStats.writeDone}</small>
+        </button>
+      </div>
+    </div>
+  </details>
+
+  <div class="card marathon">
+    <div class="top">
+      <div style="display:flex;align-items:center;gap:6px">${ICO.trophy(18)}<span class="km">${km.toFixed(1)}<small>km</small></span></div>
+      <div style="font-size:10.5px;color:var(--muted)">${medal?medal.label:"目标 42 km"}</div>
+    </div>
+    <div class="track">
+      <i class="fill" style="width:${Math.min(100,km/42*100)}%"></i>
+      ${MEDALS.map(m=>`<span class="mk" style="left:${m.km/42*100}%"><b>${m.km}</b></span>`).join("")}
+    </div>
+    <div class="medals">
+      ${MEDALS.map(m=>`<div class="m ${km>=m.km?"on":""}">${km>=m.km?ICO.check(11):ICO.award(11)} ${m.label}</div>`).join("")}
+    </div>
+    <p class="tiny">${stableCount()} 张已稳固（S ≥ 7天）· 每 10 张前进 1 km</p>
   </div>`;
 }
 
@@ -3486,106 +3471,88 @@ function vPlan(){
 function vLibrary(){
   const chapters = [...new Set(S.cards.map(c=>c.ch))].sort((a,b)=>a-b);
   const lib = S.lib;
-  const st = lib.skillType || "all";
   const q = (lib.q || "").trim().toLowerCase();
 
-  let listHTML = "";
-  if(st === "grammar"){
-    listHTML = GRAMMAR_BANK.map((g, idx)=>`
-      <div class="skill-item-row" data-open-grammar="${idx}">
-        <div>
-          <b>${esc(g.topic)}</b>
-          <span>${esc(g.zh)}</span>
-        </div>
-        <span style="color:var(--muted)">${ICO.chevR(16)}</span>
-      </div>`).join("");
-  }else if(st === "listening"){
-    listHTML = LISTENING_BANK.map((l, idx)=>`
-      <div class="skill-item-row" data-open-listen="${idx}">
-        <div>
-          <b>${esc(l.scene)} · ${esc(l.word)}</b>
-          <span>${esc(l.q || "精听理解练习")}</span>
-        </div>
-        <span style="color:var(--muted)">${ICO.chevR(16)}</span>
-      </div>`).join("");
-  }else if(st === "writing"){
-    listHTML = WRITING_PROMPTS.map((w, idx)=>`
-      <div class="skill-item-row" data-open-write="${idx}">
-        <div>
-          <b>${esc(w.title)}</b>
-          <span>目标词：${(w.words||[]).join(" · ")}</span>
-        </div>
-        <span style="color:var(--muted)">${ICO.chevR(16)}</span>
-      </div>`).join("");
-  }else{
-    let filtered = S.cards.filter(c=>{
-      if(lib.ch !== null && c.ch !== lib.ch) return false;
-      if(q && !c.w.toLowerCase().includes(q) && !c.m.toLowerCase().includes(q)) return false;
-      if(lib.filter === "due") return isDue(c);
-      if(lib.filter === "dusty") return c.seen && R(c) < 0.7;
-      if(lib.filter === "stable") return stable(c);
-      if(lib.filter === "unseen") return !c.seen;
-      return true;
-    });
-    const PAGE_SIZE = 15;
-    const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-    if(lib.page > totalPages) lib.page = totalPages;
-    const slice = filtered.slice((lib.page - 1) * PAGE_SIZE, lib.page * PAGE_SIZE);
+  let filtered = S.cards.filter(c=>{
+    if(lib.ch !== null && c.ch !== lib.ch) return false;
+    if(q && !c.w.toLowerCase().includes(q) && !c.m.toLowerCase().includes(q)) return false;
+    if(lib.filter === "due") return isDue(c);
+    if(lib.filter === "dusty") return c.seen && R(c) < 0.7;
+    if(lib.filter === "stable") return stable(c);
+    if(lib.filter === "unseen") return !c.seen;
+    return true;
+  });
 
-    listHTML = `
-      <div style="margin-bottom:16px">
-        ${chapters.map(ch=>{
-          const cards = S.cards.filter(c=>c.ch===ch);
-          const due = cards.filter(isDue).length;
-          const meta = S.chapterNames[ch] || { name:`第 ${ch} 卷` };
-          const active = lib.ch === ch;
-          return `<div class="vol-row ${active?"on":""}" data-vol="${ch}">
-            <div class="vol-thumb">V${ch}</div>
-            <div style="flex:1;min-width:0">
-              <div style="font-size:15px;font-weight:500">${esc(meta.name)}</div>
-              <div style="font-size:12px;color:var(--muted)">${cards.length} 张卡${due ? ` · ${due} 张到期` : ""}</div>
-            </div>
-            <span style="font-size:12px;color:var(--muted)">${active?"已选":"查看"}</span>
-          </div>`;
-        }).join("")}
-      </div>
-
-      <div style="display:flex;gap:8px;margin-bottom:12px">
-        <input class="txt-input" id="libSearch" value="${esc(lib.q||"")}" placeholder="搜索单词或中文…" style="flex:1">
-        ${lib.ch !== null ? `<button class="btn ghost small" id="clearVolBtn" type="button" style="margin:0">全部卷</button>` : ""}
-      </div>
-
-      <div class="word-list">
-        ${slice.map(c=>{
-          const rPct = Math.round(R(c)*100);
-          const statusTxt = !c.seen ? "新词" : rPct < 60 ? `R ${rPct}%` : rPct < 80 ? `R ${rPct}%` : `稳固`;
-          return `<button class="wrow" data-book="${c.id}" type="button">
-            <div><b>${esc(c.w)}</b><small>${esc(c.m)}</small></div>
-            <span style="font-size:12px;color:${!c.seen?"var(--muted)":rPct<60?"var(--bad)":rPct<80?"var(--warn)":"var(--good)"}">${statusTxt}</span>
-          </button>`;
-        }).join("") || `<div class="card" style="text-align:center;color:var(--muted);font-size:15px">没有匹配的词卡</div>`}
-      </div>
-
-      ${totalPages > 1 ? `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12px;color:var(--muted)">
-        <button class="btn ghost small" id="prevPage" type="button" style="margin:0" ${lib.page<=1?"disabled":""}>上一页</button>
-        <span>第 ${lib.page} / ${totalPages} 页</span>
-        <button class="btn ghost small" id="nextPage" type="button" style="margin:0" ${lib.page>=totalPages?"disabled":""}>下一页</button>
-      </div>` : ""}`;
-  }
+  const PAGE_SIZE = 15;
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  if(lib.page > totalPages) lib.page = totalPages;
+  const slice = filtered.slice((lib.page - 1) * PAGE_SIZE, lib.page * PAGE_SIZE);
 
   return `
-  <div class="today-head" style="margin-top:12px">
-    <h1 style="margin:0 !important">书架</h1>
-    <span class="today-date">${S.cards.length} 张卡 · ${chapters.length} 卷</span>
+  <p class="tagline">${ICO.book(12)} Scalable Volume Library · ${S.cards.length} 词</p>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+    <h1 style="margin:0">知识书架</h1>
+    <button class="btn ghost small" id="quickPasteBtn" type="button" style="margin:0">${ICO.fileText(13)} 粘贴建卷</button>
+  </div>
+  <p class="lead">一本书对应一整卷主题词册（轻松承载 2,000+ 词），灰层越厚代表该卷平均遗忘风险越高。</p>
+
+  <div class="vol-grid">
+    ${chapters.map(ch=>{
+      const cards = S.cards.filter(c=>c.ch===ch);
+      const seen = cards.filter(c=>c.seen).length;
+      const due = cards.filter(isDue).length;
+      const avgDust = cards.reduce((a,c)=>a+dustOf(c),0)/Math.max(1,cards.length);
+      const meta = S.chapterNames[ch] || { name:`自定义第 ${ch} 卷`, color:"#0d9488" };
+      const pct = Math.round((seen/Math.max(1,cards.length))*100);
+      return `<button class="vol-card ${lib.ch===ch?"active":""}" data-vol="${ch}" type="button">
+        <div class="vol-spine" style="background:${meta.color}"></div>
+        <div class="vol-dust-veil" style="opacity:${(avgDust*0.85).toFixed(2)}"></div>
+        <div class="vol-top">
+          <span style="font-size:10px;font-weight:800;color:${meta.color}">VOL.${ch}</span>
+          <span class="vol-due ${due?"":"ok"}">${due?`${due} 到期`:"无到期"}</span>
+        </div>
+        <div class="vol-name">${esc(meta.name)}</div>
+        <div class="vol-meta">${seen}/${cards.length} 词 · 灰 ${avgDust.toFixed(2)}</div>
+        <div class="vol-bar"><i style="width:${pct}%"></i></div>
+      </button>`;
+    }).join("")}
   </div>
 
-  <div class="type-chips">
-    ${[["all","全部"],["grammar","语法"],["listening","听力"],["writing","写作"]].map(([k,lbl])=>
-      `<button class="type-chip ${st===k?"on":""}" data-skill-type="${k}" type="button">${lbl}</button>`
+  ${lib.ch !== null ? `<div style="display:flex;gap:8px;margin-bottom:10px">
+    <button class="btn small" id="drillVolBtn" type="button" style="flex:1;margin:0">${ICO.swords(14)} 只刷第 ${lib.ch} 卷卡牌战</button>
+    <button class="btn ghost small" id="clearVolBtn" type="button" style="margin:0">显示全部卷</button>
+  </div>` : ""}
+
+  <div class="search-row">
+    <div class="search-box">
+      ${ICO.search(15)}
+      <input id="libSearch" value="${esc(lib.q)}" placeholder="搜索英文或中文词义（支持 2000+ 词秒搜）">
+    </div>
+  </div>
+
+  <div class="filter-pills">
+    ${[["all","全部"],["due","急需复习"],["dusty","积灰"],["stable","已稳固"],["unseen","未上架"]].map(([k,lbl])=>
+      `<button class="fpill ${lib.filter===k?"on":""}" data-lfilter="${k}" type="button">${lbl}</button>`
     ).join("")}
   </div>
 
-  ${listHTML}`;
+  <div class="word-list">
+    ${slice.length ? slice.map(c=>{
+      const r = R(c);
+      const col = !c.seen ? "#94a3b8" : r>=0.85 ? "#15803d" : r>=0.55 ? "#d97706" : "#b91c1c";
+      return `<button class="word-row" data-book="${c.id}" type="button">
+        <span class="wr-dot" style="background:${col}"></span>
+        <div class="wr-main"><b>${esc(c.w)}</b><span>${esc(c.m)}</span></div>
+        <div class="wr-stat"><b>${c.seen?Math.round(r*100)+"%":"未学"}</b><span>${c.seen?`S=${c.S.toFixed(1)}d`:`Vol.${c.ch}`}</span></div>
+      </button>`;
+    }).join("") : `<div class="card"><p class="tiny" style="margin:0;text-align:center">当前筛选下没有匹配的单词。</p></div>`}
+  </div>
+
+  <div class="pager">
+    <button class="btn ghost small" id="prevPage" type="button" style="margin:0" ${lib.page<=1?"disabled":""}>上一页</button>
+    <span>第 ${lib.page} / ${totalPages} 页 · 共 ${filtered.length} 词</span>
+    <button class="btn ghost small" id="nextPage" type="button" style="margin:0" ${lib.page>=totalPages?"disabled":""}>下一页</button>
+  </div>`;
 }
 
 function vSession(){
@@ -3844,150 +3811,72 @@ function vWeekly(){
 }
 
 function vSettings(){
-  const f = feasibilityCalc(S.goal);
-  const hasKey = !!(S.ai && S.ai.apiKey && S.ai.apiKey.trim().length > 10);
-  const susMean = S.susSessions.length ? (S.susSessions.reduce((a,b)=>a+b.total,0)/S.susSessions.length).toFixed(1) : null;
-
+  const ruleText = r => r.type==="streak" ? `连续 ${r.n} 天` : r.type==="sessions" ? `累计 ${r.n} 次答题` : "单局全对";
   return `
-  <div class="today-head" style="margin-top:12px">
-    <h1 style="margin:0 !important">我</h1>
-    <span class="today-date">v1.9</span>
+  <p class="tagline">${ICO.sliders(12)} Settings</p>
+  <h1>设定</h1>
+
+  <div class="card">
+    <div class="card-title"><span class="badge-ico">${ICO.target(15)}</span>对照实验与外观</div>
+    <div class="kv"><span>实验分组（Pilot Arm）</span><b>${S.arm==="elastic"?"弹性组（不断签）":"严格组（断签归零）"}</b></div>
+    <button class="btn ghost small" id="toggleArm" type="button">切换分组（演示用）</button>
+    <div class="kv" style="margin-top:8px"><span>深色模式</span><button class="btn ghost small" id="toggleTheme" type="button" style="margin:0">${S.theme==="dark"?"已开启":"已关闭"}</button></div>
+    <div class="kv"><span>音效与震动</span><button class="btn ghost small" id="toggleSound" type="button" style="margin:0">${S.sound?"开启":"关闭"}</button></div>
   </div>
 
-  <div class="me-section">
-    <div class="me-title">目标与契约</div>
-    <div class="me-group">
-      <div class="me-row">
-        <div><b>当前计划</b><small>${S.goal.days} 天 · 目标 ${S.goal.target} 词 · 覆盖率 ${f.coverage}%</small></div>
-        <button class="floor-link" data-go="plan" type="button" style="text-decoration:none;color:var(--accent)">调整</button>
-      </div>
-      <div class="me-row" style="display:block">
-        <div style="font-size:15px;margin-bottom:8px">每日时长</div>
-        <div class="min-caps" style="margin:0">
-          ${[5,10,15,20,30].map(m=>`<button class="min-cap ${S.goal.minutes===m?"on":""}" data-me-mins="${m}" type="button">${m}分</button>`).join("")}
-        </div>
-      </div>
-      ${S.replanLog.length ? `<div class="me-row">
-        <div><b>最近一次重排</b><small>${esc(S.replanLog[0].from)} → ${esc(S.replanLog[0].to)}</small></div>
-        <span style="font-size:12px;color:var(--muted)">${S.replanLog.length} 次</span>
-      </div>` : ""}
-    </div>
+  <div class="card">
+    <div class="card-title"><span class="badge-ico">${ICO.gift(15)}</span>承诺规则与兑换券</div>
+    ${S.rules.map(r=>`<div class="kv"><span>${ruleText(r)}</span><b>${esc(r.reward)}</b></div>`).join("")}
+    <button class="btn ghost small" id="addRule" type="button">＋ 新增一条规则</button>
+    ${S.vouchers.length ? `<div style="margin-top:10px">${S.vouchers.map((v,i)=>{
+      const done = S.redeemed.includes(i);
+      return `<div class="voucher">
+        <div class="v1">${done?"已兑换":"待兑换"}</div>
+        <div class="v2">${esc(v.title)}</div>
+        <div class="v3">${v.at} 发出</div>
+        ${done?"":`<button class="btn small" data-redeem="${i}" type="button">标记已兑换</button>`}
+      </div>`;
+    }).join("")}</div>` : `<p class="tiny">达成规则条件后自动发放兑换券。</p>`}
   </div>
 
-  <div class="me-section">
-    <div class="me-title">练习类型偏好</div>
-    <div class="me-group">
-      <div class="me-row" style="display:block">
-        <div style="font-size:15px;margin-bottom:8px">默认开始模式</div>
-        <div class="min-caps" style="margin:0">
-          ${[["roguelite","卡牌肉鸽"],["omni","全技能远征"],["new","新词记忆"]].map(([k,lbl])=>
-            `<button class="min-cap ${(S.prefMode||"roguelite")===k?"on":""}" data-pref-mode="${k}" type="button">${lbl}</button>`
-          ).join("")}
-        </div>
-      </div>
-      <div class="me-row">
-        <div><b>三道单词跑酷</b><small>最高纪录 ${S.wordBest || 0} 分</small></div>
-        <button class="btn ghost small" data-start="parkour" type="button" style="margin:0">开始跑酷</button>
-      </div>
+  <div class="card">
+    <div class="card-title"><span class="badge-ico">${ICO.upload(15)}</span>词库导入 / 导出 / 压力测试</div>
+    <div class="kv"><span>当前词数 / 答题数</span><b>${S.cards.length} 词 · ${S.history.length} 条</b></div>
+    <input type="file" id="importFile" accept=".csv,.txt" style="margin-top:9px;width:100%">
+    <p class="tiny">支持 CSV（每行 <code>word,中文</code>）直接生成新卷册。</p>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn small" id="exportJsonBtn" type="button" style="flex:1;margin:0">${ICO.download(13)} 导出我的数据 (JSON)</button>
+      <button class="btn ghost small" id="exportCsv" type="button" style="margin:0">CSV</button>
     </div>
+    <button class="btn ghost small" id="deleteAllBtn" type="button" style="width:100%;margin-top:8px;color:var(--bad);border-color:rgba(239,68,68,.35)">删除全部数据（不可恢复）</button>
+    <button id="resetAll" type="button" style="display:none">重置数据</button>
   </div>
 
-  <div class="me-section">
-    <div class="me-title">数据与导出</div>
-    <div class="me-group">
-      <div class="me-row">
-        <div><b>导出我的数据</b><small>JSON（含版本与时间）或 CSV 词表</small></div>
-        <div style="display:flex;gap:6px">
-          <button class="btn ghost small" id="exportJsonBtn" type="button" style="margin:0">JSON</button>
-          <button class="btn ghost small" id="exportCsv" type="button" style="margin:0">CSV</button>
-        </div>
-      </div>
-      <div class="me-row">
-        <div><b>导入 CSV 词表</b><small>每行 word,中文</small></div>
-        <label class="btn ghost small" for="importFile" style="margin:0;cursor:pointer">选择文件</label>
-        <input type="file" id="importFile" accept=".csv,.txt" style="display:none">
-      </div>
-      <div class="me-row">
-        <div><b style="color:var(--bad)">删除全部数据</b><small>清空教材、计划与全部记录，不可恢复</small></div>
-        <button class="btn ghost small" id="deleteAllBtn" type="button" style="margin:0;color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,var(--line))">删除</button>
-        <button id="resetAll" type="button" style="display:none">重置</button>
-      </div>
+  <details class="readonly-drawer" style="margin-top:0;margin-bottom:10px">
+    <summary><span>学习计划（可随时改）与重排记录（${(S.replanLog||[]).length} 条）</span><span>展开 ▾</span></summary>
+    <div style="margin-top:9px">
+      <div class="kv"><span>当前计划</span><b>${S.goal.days} 天 · 每天 ${S.goal.minutes} 分钟</b></div>
+      <div class="kv"><span>暂停新词至</span><b>${S.pauseNewUntil || "未暂停"}</b></div>
+      <button class="btn ghost small" data-go="plan" type="button" style="width:100%;margin:6px 0 8px">打开完整可行性谈判页</button>
+      ${(S.replanLog||[]).slice(0,5).map(r=>`<div class="trace-item"><div class="trace-item-top"><span>${esc(r.reason)}</span><span style="font-size:10.5px;color:var(--muted)">${fmtClock(r.at)}</span></div><div style="color:var(--muted)">${esc(r.from)} → ${esc(r.to)}</div></div>`).join("") || `<p class="tiny">暂无重排记录。点首页「模拟缺课 3 天」或「往后挪一天」即可产生真实记录。</p>`}
     </div>
-  </div>
+  </details>
 
-  <div class="me-section">
-    <div class="me-title">设定</div>
-    <div class="me-group">
-      <div class="me-row">
-        <span>深色模式</span>
-        <button class="btn ghost small" id="toggleTheme" type="button" style="margin:0">${S.theme==="dark"?"已开启":"已关闭"}</button>
-      </div>
-      <div class="me-row">
-        <span>音效与震动</span>
-        <button class="btn ghost small" id="toggleSound" type="button" style="margin:0">${S.sound?"已开启":"已关闭"}</button>
-      </div>
-      <div class="me-row">
-        <div><span>连签保护模式</span><small>${S.arm==="elastic"?"弹性不断签":"严格归零"}</small></div>
-        <button class="btn ghost small" id="toggleArm" type="button" style="margin:0">切换</button>
-      </div>
+  <details class="readonly-drawer" style="margin-top:0;margin-bottom:10px">
+    <summary><span>E1–E10 错误与空状态验收面板（答辩自查）</span><span>展开 ▾</span></summary>
+    <div style="margin-top:9px;display:flex;flex-wrap:wrap;gap:6px">
+      <button class="preset-btn" data-test-e="e1" type="button">E1 无教材</button>
+      <button class="preset-btn" data-test-e="e3" type="button">E3 降级提示</button>
+      <button class="preset-btn" data-test-e="e5" type="button">E5 今日已完成</button>
+      <button class="preset-btn" data-test-e="e7" type="button">E7 掉队重排</button>
+      <button class="preset-btn" data-test-e="e8" type="button">E8 数据损坏备份</button>
+      <button class="preset-btn" data-test-e="e9" type="button">E9 存储已满</button>
+      <button class="preset-btn" data-test-e="e10" type="button">E10 连续 7 天</button>
     </div>
-  </div>
+  </details>
 
-  <details class="dev-details">
-    <summary><span>开发者检视（运行态 / API / 十表库 / SUS）</span><span>展开 ▾</span></summary>
-    <div style="margin-top:14px">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-        <span style="font-size:12px;color:var(--muted)">当前运行态</span>
-        ${modeBadge(RUNTIME.mode, RUNTIME.lastLatencyMs)}
-      </div>
-
-      <div style="font-size:12px;font-weight:600;margin-bottom:6px">OpenRouter 网关（仅存本机浏览器）</div>
-      <input class="txt-input" id="orKeyInput" type="password" value="${esc(S.ai.apiKey||"")}" placeholder="sk-or-v1-..." style="font-size:12px">
-      <div style="display:flex;gap:6px;margin-top:6px">
-        <select class="txt-input" id="orModelSelect" style="flex:1;font-size:12px">
-          ${[
-            ["deepseek/deepseek-chat","DeepSeek Chat"],
-            ["deepseek/deepseek-chat-v3-0324","DeepSeek V3 0324"],
-            ["openai/gpt-4.1-mini","GPT-4.1 Mini"],
-            ["google/gemini-2.0-flash-001","Gemini 2.0 Flash"]
-          ].map(([v,lbl])=>`<option value="${v}" ${S.ai.model===v?"selected":""}>${lbl}</option>`).join("")}
-        </select>
-        <button class="btn small" id="saveAiKeyBtn" type="button" style="margin:0">保存</button>
-      </div>
-      <input class="txt-input" id="orCustomModel" value="${esc(S.ai.customModel||"")}" placeholder="可选自定义模型 ID" style="margin-top:6px;font-size:12px">
-
-      <div style="font-size:12px;font-weight:600;margin:14px 0 6px">工具调用轨迹（最近 ${(S.agentTraces||[]).length} 条）</div>
-      ${(S.agentTraces||[]).slice(0,5).map(t=>`<div class="trace-item">
-        <div class="trace-item-top">
-          <span><span class="src-pill ${esc(t.source||"LOCAL")}">${esc(t.source||"LOCAL")}</span><code>${esc(t.tool)}</code></span>
-          <span style="font-family:monospace;font-size:10.5px;color:var(--muted)">${t.ts ? fmtClock(t.ts) : esc(t.at)}</span>
-        </div>
-        <div style="color:var(--muted);margin-top:2px">${esc(t.detail)}</div>
-      </div>`).join("")}
-
-      <div style="font-size:12px;font-weight:600;margin:14px 0 6px">SUS 可用性测试（${S.susSessions.length}/5 · 均分 ${susMean||"—"}）</div>
-      <div style="display:flex;gap:6px;margin-bottom:12px">
-        <button class="btn ghost small" id="openSusBtn" type="button" style="flex:1;margin:0">新增 SUS 问卷</button>
-        <button class="btn ghost small" id="exportSusBtn" type="button" style="margin:0">导出 CSV</button>
-      </div>
-
-      <div style="display:flex;gap:6px;margin-bottom:12px">
-        <button class="btn ghost small" data-go="db" type="button" style="flex:1;margin:0">十表数据库</button>
-        <button class="btn ghost small" id="openGap" type="button" style="flex:1;margin:0">架构缺口清单</button>
-      </div>
-
-      <div style="font-size:12px;font-weight:600;margin-bottom:6px">E1–E10 空状态与错误态自测</div>
-      <div style="display:flex;flex-wrap:wrap;gap:6px">
-        <button class="preset-btn" data-test-e="e1" type="button">E1 无教材</button>
-        <button class="preset-btn" data-test-e="e3" type="button">E3 降级提示</button>
-        <button class="preset-btn" data-test-e="e5" type="button">E5 今日完成</button>
-        <button class="preset-btn" data-test-e="e7" type="button">E7 掉队重排</button>
-        <button class="preset-btn" data-test-e="e8" type="button">E8 数据损坏</button>
-        <button class="preset-btn" data-test-e="e9" type="button">E9 存储已满</button>
-        <button class="preset-btn" data-test-e="e10" type="button">E10 连续7天</button>
-      </div>
-    </div>
-  </details>`;
+  <button class="btn" data-go="db" type="button" style="margin-bottom:8px">${ICO.db(15)} 打开 PostgreSQL 十表数据库检视器 & .sql 导出</button>
+  <button class="btn ghost" id="openGap" type="button">${ICO.layers(15)} 查看系统架构与待接入后端清单</button>`;
 }
 
 function vGap(){
@@ -4283,48 +4172,6 @@ function bind(){
   $$("[data-play-card]").forEach(b=>b.onclick = ()=>playCard(parseInt(b.dataset.playCard, 10)));
   $$("[data-inspect-buff]").forEach(b=>b.onclick = ()=>inspectBuff(b.dataset.inspectBuff));
 
-  // v1.9 Coach Capsule, 4 Action Cards, Today 1-card floor, Library In-Place Chips, Me quick prefs
-  const occ = $("#openCoachCapsule");
-  if(occ) occ.onclick = ()=>{ S.coachOpenCard = parseInt(occ.dataset.coachCard, 10) || 1; S.screen = "agent"; save(); render(); };
-  const t1c = $("#todayOneCardBtn");
-  if(t1c) t1c.onclick = ()=>startBattle("review", { floor: true });
-  $$("[data-toggle-card]").forEach(b=>b.onclick = ()=>{
-    const id = parseInt(b.dataset.toggleCard, 10);
-    S.coachOpenCard = (S.coachOpenCard === id) ? 0 : id;
-    render();
-  });
-  $$("[data-skill-type]").forEach(b=>b.onclick = ()=>{
-    S.lib.skillType = b.dataset.skillType;
-    S.lib.page = 1;
-    save(); render();
-  });
-  $$("[data-open-grammar]").forEach(el=>el.onclick = ()=>{
-    initGrammar(parseInt(el.dataset.openGrammar, 10) || 0);
-    S.screen = "grammar"; render();
-  });
-  $$("[data-open-listen]").forEach(el=>el.onclick = ()=>{
-    LISTEN.idx = parseInt(el.dataset.openListen, 10) || 0;
-    LISTEN.ans = null; LISTEN.showScript = false;
-    S.screen = "listening"; render();
-  });
-  $$("[data-open-write]").forEach(el=>el.onclick = ()=>{
-    WRITE.idx = parseInt(el.dataset.openWrite, 10) || 0;
-    WRITE.draft = ""; WRITE.result = null; WRITE.showModel = false;
-    S.screen = "writing"; render();
-  });
-  const cvb = $("#clearVolBtn");
-  if(cvb) cvb.onclick = ()=>{ S.lib.ch = null; S.lib.page = 1; save(); render(); };
-  $$("[data-me-mins]").forEach(b=>b.onclick = ()=>{
-    const m = parseInt(b.dataset.meMins, 10) || 10;
-    S.goal.minutes = m;
-    S.goal.text = `${S.goal.days} 天掌握 ${S.goal.target} 词，每天 ${m} 分钟`;
-    save(); render(); toast(`每日时长已改为 ${m} 分钟`);
-  });
-  $$("[data-pref-mode]").forEach(b=>b.onclick = ()=>{
-    S.prefMode = b.dataset.prefMode;
-    save(); render(); toast("默认练习模式已更新");
-  });
-
   const sw = $("#speakWordBtn");
   if(sw && S.session && S.session.hand) sw.onclick = ()=>speakWord(S.session.hand.card.w);
   const wtc = $("#whyThisCardBtn");
@@ -4460,7 +4307,7 @@ function bind(){
     if(k === "e1"){ S.compiledVolumes = []; S.lastCompileResult = null; S.screen = "compiler"; render(); }
     else if(k === "e3"){ S.compilerFallbackNotice = "模拟断网 / 8000ms 超时"; const local = compileMaterialLocal(MATERIAL_PRESETS.se.text, MATERIAL_PRESETS.se.title); commitCompiledCourse(local, "local_nlp"); S.screen = "compiler"; render(); }
     else if(k === "e5"){ S.todayDeferred = S.today; S.screen = "today"; render(); }
-    else if(k === "e7"){ S.coachOpenCard = 4; S.screen = "agent"; simulateMissedDays(3); }
+    else if(k === "e7"){ S.screen = "today"; simulateMissedDays(3); }
     else if(k === "e8"){ RUNTIME.corruptBackup = '{"corrupt":true}'; S.screen = "today"; render(); }
     else if(k === "e9"){ RUNTIME.quotaError = true; S.screen = "today"; render(); }
     else if(k === "e10"){ S.weekProgress = [true,true,true,true,true]; for(let i=0;i<7;i++){ const d=addDays(S.today,-i); if(!S.history.some(h=>h.at===d)) S.history.push({at:d,acc:90,total:8}); } S.screen = "today"; save(); render(); }
