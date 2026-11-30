@@ -1,8 +1,8 @@
-<img src="frontend/public/icons/logo.png" alt="Cognify" width="120" align="right" />
+<img src="frontend/public/icons/logo.png" alt="Clevimo" width="120" align="right" />
 
-# Cognify — prototype v2.5
+# Clevimo — prototype v2.5
 
-Cognify compiles a study goal into a daily plan and keeps that plan alive when
+Clevimo compiles a study goal into a daily plan and keeps that plan alive when
 the learner falls behind. This repository is the first working slice of that
 system: the deterministic core, the API surface, the database schema, and a
 UI reference.
@@ -140,8 +140,8 @@ stored is evidence — every review, and one row per user per day.
 `db/schema.sql` is ready to load:
 
 ```bash
-createdb cognify
-psql cognify -f db/schema.sql
+createdb clevimo
+psql clevimo -f db/schema.sql
 ```
 
 To wire it up, replace the `Store` class in `app/main.py` with SQLAlchemy
@@ -168,14 +168,14 @@ in the initial report, and the schema already reserves room for them.
 
 ## Prototype version
 
-`frontend/prototype/cognify-prototype.html` — **v2.5** (single-file build, latest).
-Live installable build: <https://user139930.github.io/cognify/>
+`frontend/prototype/clevimo-prototype.html` — **v2.5** (single-file build, latest).
+Live installable build: <https://user139930.github.io/clevimo/>
 
 Older reference copies (do not extend these):
 
 | File | Version | Note |
 |---|---|---|
-| `frontend/prototype/cognify-prototype.html` | v2.5 | current — extend this one |
+| `frontend/prototype/clevimo-prototype.html` | v2.5 | current — extend this one |
 | `gh-pages` branch | v2.5 | deployed build with manifest + service worker |
 
 The database schema lives in `db/schema.sql` (ten tables), and the API in

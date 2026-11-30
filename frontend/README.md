@@ -2,7 +2,7 @@
 
 ## Status
 
-Not built yet. What exists is `prototype/cognify-prototype.html`: a single-file,
+Not built yet. What exists is `prototype/clevimo-prototype.html`: a single-file,
 clickable reference for the five screens, the encounter layer and the library.
 
 Open it by double-clicking, or in a browser. It runs offline, needs no server,
