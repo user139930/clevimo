@@ -318,6 +318,77 @@ nav button.on{color:var(--accent);background:var(--accent-soft);font-weight:700}
 input[type=file]{font-size:12px}
 code{background:rgba(23,32,44,.07);padding:1px 5px;border-radius:4px;font-size:11px}
 
+/* ============ STREAK CARD & CALENDAR ============ */
+.streak-card{
+  width:100%;display:flex;align-items:center;gap:11px;text-align:left;
+  margin:10px 0 14px;padding:11px 12px;border-radius:18px;
+  background:var(--card-strong);border:1px solid var(--line);
+  box-shadow:0 7px 20px rgba(23,32,44,.055);color:var(--ink);
+  font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.streak-card:active{transform:scale(.995)}
+.sc-flame{
+  width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,#fff4c7,#ffe08a);color:#c07a00;
+  box-shadow:0 4px 0 rgba(217,151,20,.22),inset 0 0 0 1px rgba(255,255,255,.7);
+}
+.sc-main{flex:1;min-width:0}
+.sc-top{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+.sc-top span{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.04em}
+.sc-top b{font-family:Georgia,"Songti SC",serif;font-size:20px;line-height:1;color:var(--ink)}
+.sc-top em{font-style:normal;font-size:11px;font-weight:800;color:var(--muted)}
+.sc-week{display:flex;gap:4px;margin-top:7px}
+.sc-day{
+  flex:1;min-width:0;padding:4px 0 3px;border-radius:7px;text-align:center;
+  background:var(--bg);border:1px solid transparent;color:var(--muted);
+}
+.sc-day span{display:block;font-size:8px;font-weight:800;line-height:1.2}
+.sc-day i{display:block;font-style:normal;font-size:11px;font-weight:800;line-height:1.3;color:var(--ink2)}
+.sc-day.on{background:#fff6d6;border-color:#ffe4a0;color:#b45309}
+.sc-day.on i{color:#b45309}
+.sc-day.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.sc-day.today i{color:var(--accent)}
+.sc-chev{flex:0 0 auto;color:var(--muted);display:flex;align-items:center}
+.streak-sheet{padding:1px 1px 6px}
+.ss-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:14px}
+.ss-kicker{font-size:10px;font-weight:900;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.ss-head h2{margin:3px 0 4px;font-family:Georgia,"Songti SC",serif;font-size:24px;font-weight:500;color:var(--ink)}
+.ss-head h2 b{color:var(--accent);font-size:30px}
+.ss-head p{margin:0;color:var(--muted);font-size:11px;line-height:1.5}
+.ss-close{
+  width:32px;height:32px;flex:0 0 32px;border-radius:50%;border:1px solid var(--line);
+  background:var(--bg);color:var(--muted);font:800 20px/1 inherit;cursor:pointer;
+}
+.ss-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.ss-stat{padding:9px 11px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.ss-stat b{display:block;font-family:Georgia,serif;font-size:21px;line-height:1.05;color:var(--ink)}
+.ss-stat span{display:block;margin-top:2px;font-size:9.5px;color:var(--muted);font-weight:700}
+.ss-month{display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px;padding:0 2px}
+.ss-month b{font-size:13px;color:var(--ink)}
+.ss-nav{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--card-strong);color:var(--ink2);font:800 18px/1 inherit;cursor:pointer}
+.ss-weekdays,.ss-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.ss-weekdays{margin-bottom:4px}
+.ss-weekdays span{text-align:center;font-size:9px;font-weight:800;color:var(--muted)}
+.ss-cell{
+  position:relative;min-height:35px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  color:var(--ink2);font-size:12px;font-weight:700;background:var(--bg);border:1px solid transparent;
+}
+.ss-cell b{font-weight:800}
+.ss-cell.on{background:#fff4cf;color:#a86100;border-color:#ffe3a0}
+.ss-cell.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.ss-cell.out{background:transparent;color:var(--muted);opacity:.35}
+.ss-cell i{position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:#e6a100}
+.ss-month-summary{margin:12px 0 8px;color:var(--muted);font-size:10.5px;font-weight:700;text-align:center}
+.ss-medal{padding:10px 11px;border-radius:12px;background:linear-gradient(135deg,#fffaf0,#fff4d3);border:1px solid #ffe4a0}
+.ss-medal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:10.5px;font-weight:800;color:#9a6b1b}
+.ss-medal-head b{color:#b45309}
+.ss-bar{height:7px;border-radius:99px;background:rgba(217,151,20,.18);overflow:hidden}
+.ss-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffd15c,#f0a500)}
+html[data-theme="dark"] .streak-card{background:var(--card);border-color:var(--line)}
+html[data-theme="dark"] .sc-day,html[data-theme="dark"] .ss-cell,html[data-theme="dark"] .ss-stat{background:rgba(148,163,184,.10)}
+html[data-theme="dark"] .ss-medal{background:rgba(245,158,11,.10);border-color:rgba(251,191,36,.25)}
+html[data-theme="dark"] .ss-cell.on{background:rgba(245,158,11,.22);border-color:rgba(251,191,36,.4);color:#fde68a}
+
 /* ============ SHEET & TOAST ============ */
 #sheet{
   position:absolute;inset:0;background:rgba(15,23,42,.40);opacity:0;pointer-events:none;
@@ -1256,6 +1327,11 @@ html[data-theme="dark"] .toast{background:#e2e8f0;color:#0f172a}
   .hub-title{display:flex;align-items:center;justify-content:space-between;margin:16px 0 9px}
   .hub-title h2{margin:0;font-size:14.5px;font-weight:700}
   .hub-title span{font-size:11px;color:var(--muted)}
+.today-vol-row{display:flex;align-items:center;gap:8px;padding:8px 10px;margin:0 0 10px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.today-vol-row .tvr-label{font-size:10.5px;font-weight:800;color:var(--muted);white-space:nowrap}
+.today-vol-row select{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:700 12px/1.3 inherit;outline:none}
+.today-vol-row .tvr-hint{font-size:9px;color:var(--muted);white-space:nowrap}
+@media (max-width:430px){.today-vol-row{flex-wrap:wrap}.today-vol-row .tvr-hint{display:none}}
   .mode-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}
   .mode-tile{
     position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:8px;
@@ -1666,86 +1742,16 @@ html[data-theme="dark"] .toast{background:#e2e8f0;color:#0f172a}
   <div id="sheet"><div class="inner" id="sheetBody"></div></div>
   <div class="toast" id="toast"></div>
 
-  <!-- 3-Lane Word Parkour Overlay -->
+  <!-- 2.5D Word Parkour Overlay -->
+  <style>#mgShadowHost{position:absolute;inset:0}</style>
   <div id="wordGame" class="closed" role="dialog" aria-modal="true" aria-label="单词跑酷">
     <div class="mg-topbar">
       <button class="mg-back" id="mgBackBtn" type="button" aria-label="返回学习页">←</button>
       <div class="mg-title"><b>单词跑酷</b><span>实战 · 今日到期卡</span></div>
-      <div class="mg-top-best">已稳固 <b id="mgTopBest">0</b></div>
+      <div class="mg-top-best">最高分 <b id="mgTopBest">0</b></div>
     </div>
-
     <div class="game" id="wordGameView">
-      <canvas id="mgCanvas" aria-label="英文单词跑酷游戏"></canvas>
-
-      <div class="hud">
-        <div class="score-card">
-          <span class="hud-label">擦灰</span>
-          <strong id="mgScore">0</strong>
-        </div>
-        <div class="hud-right">
-          <div class="level-chip" id="mgLevel">Cognify 词库</div>
-        </div>
-      </div>
-
-      <div class="question-banner" id="mgQuestion" role="status" aria-live="polite" aria-hidden="true"></div>
-
-      <div class="touch-controls" aria-label="跑道控制">
-        <button class="move-btn" id="mgLeftBtn" type="button" aria-label="向左切换跑道">◀</button>
-        <button class="move-btn" id="mgRightBtn" type="button" aria-label="向右切换跑道">▶</button>
-      </div>
-
-      <div class="overlay" id="mgStartOverlay">
-        <div class="panel">
-          <div class="logo" aria-hidden="true">Aa</div>
-          <h1>单词跑酷</h1>
-          <p class="lead">看英文单词，选出正确的中文意思，一路向前冲！</p>
-          <div class="rules" aria-hidden="true">
-            <span>📘 英文单词</span>
-            <span>🚪 3 道门</span>
-            <span>⭐ 选对过关</span>
-          </div>
-
-          <details class="mg-bank-details" id="mgBankDetails">
-            <summary><span>题库</span><b id="mgBankSummary">Cognify 词库 · 40 词</b></summary>
-            <div class="mg-bank-body">
-              <div class="mg-bank-options">
-                <button class="mg-bank-chip on" id="mgCognifyChip" type="button" data-bank="cognify">Cognify 词库<small id="mgCognifyCount">40 词</small></button>
-                <button class="mg-bank-chip" id="mgCustomChip" type="button" data-bank="custom" disabled>我的题库<small id="mgCustomCount">0 词</small></button>
-              </div>
-              <div class="mg-bank-actions">
-                <button class="mg-mini-btn" id="mgImportBtn" type="button">导入 JSON / CSV</button>
-                <button class="mg-mini-btn" id="mgClearBankBtn" type="button" hidden>清除我的题库</button>
-              </div>
-              <p class="mg-bank-hint">CSV：word,meaning · JSON：[{"word":"apple","meaning":"苹果"}]</p>
-              <p class="mg-bank-status" id="mgBankStatus" aria-live="polite"></p>
-              <input id="mgFileInput" type="file" accept=".json,.csv,text/csv,application/json" hidden>
-            </div>
-          </details>
-
-          <button class="primary-btn" id="mgStartBtn" type="button">开始跑酷</button>
-          <p class="howto"><span class="key">←</span><span class="key">→</span> 方向键 / 左右滑动</p>
-        </div>
-      </div>
-
-      <div class="overlay hidden" id="mgOverOverlay">
-        <div class="panel">
-          <div class="over-icon" aria-hidden="true">💥</div>
-          <h2>这一局结束</h2>
-          <p class="lead">答错的词已排进今天的复习，书架上的灰不会白擦。</p>
-          <div class="final-score">
-            <span>已擦去灰尘</span>
-            <strong id="mgFinalScore">0</strong>
-          </div>
-          <div class="over-stats">
-            <div><span>答对</span><strong id="mgCorrectCount">0</strong></div>
-            <div><span>已稳固</span><strong id="mgFinalBest">0</strong></div>
-          </div>
-          <p class="answer-hint" id="mgAnswerHint"></p>
-          <button class="primary-btn" id="mgRestartBtn" type="button">重新开始</button>
-        </div>
-      </div>
-
-      <div class="sr-only" id="mgLive" aria-live="assertive"></div>
+      <div id="mgShadowHost"></div>
     </div>
   </div>
 </div>
@@ -1955,7 +1961,13 @@ function localDay(d, tz){
   }
 }
 const todayISO = () => localDay(new Date());
-const addDays = (iso,n) => { const d=new Date(iso+"T00:00:00"); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); };
+const addDays = (iso,n) => {
+  const parts = String(iso).split("-").map(Number);
+  const d = new Date(parts[0], parts[1]-1, parts[2]);
+  d.setDate(d.getDate()+n);
+  const p = x => String(x).padStart(2,"0");
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
+};
 const daysBetween = (a,b) => Math.max(0, Math.round((new Date(b+"T00:00:00")-new Date(a+"T00:00:00"))/86400000));
 
 function fresh(){
@@ -3499,6 +3511,71 @@ function streakDays(){
   while(days.has(d)){ n++; d = addDays(d,-1); }
   return n;
 }
+function pad2(n){ return String(n).padStart(2,"0"); }
+let streakCalCursor = S.today.slice(0,7);
+function openStreakCalendar(){
+  streakCalCursor = S.today.slice(0,7);
+  renderStreakCalendar();
+  $("#sheet").classList.add("on");
+}
+function shiftStreakMonth(delta){
+  const [y,m] = streakCalCursor.split("-").map(Number);
+  const d = new Date(y, m-1+delta, 1);
+  streakCalCursor = d.getFullYear()+"-"+pad2(d.getMonth()+1);
+  renderStreakCalendar();
+}
+function renderStreakCalendar(){
+  const [y,m] = streakCalCursor.split("-").map(Number);
+  const prefix = y+"-"+pad2(m);
+  const first = new Date(y, m-1, 1).getDay();
+  const days = new Date(y, m, 0).getDate();
+  const studySet = new Set(S.history.map(h=>h.at));
+  const counts = {};
+  S.history.forEach(h=>{ counts[h.at] = (counts[h.at]||0)+1; });
+  const cells = [];
+  for(let i=0;i<first;i++) cells.push('<span class="ss-cell out"></span>');
+  for(let d=1;d<=days;d++){
+    const date = prefix+"-"+pad2(d);
+    const on = studySet.has(date);
+    const today = date === S.today;
+    cells.push(`<div class="ss-cell ${on?"on":""} ${today?"today":""}" title="${date} · ${counts[date]||0} 次练习"><b>${d}</b>${on?"<i></i>":""}</div>`);
+  }
+  const monthDays = Object.keys(counts).filter(k=>k.startsWith(prefix)).length;
+  const monthAnswers = Object.keys(counts).filter(k=>k.startsWith(prefix)).reduce((a,k)=>a+counts[k],0);
+  const streak = streakDays();
+  const medalPct = Math.min(100, Math.round(monthDays/20*100));
+  $("#sheetBody").innerHTML = `
+    <div class="streak-sheet">
+      <div class="ss-head">
+        <div>
+          <div class="ss-kicker">学习记录 · STUDY LOG</div>
+          <h2>连续学习 <b>${streak}</b> 天</h2>
+          <p>每天完成任意一次练习，就会在这里留下记录。</p>
+        </div>
+        <button class="ss-close" id="ssClose" type="button" aria-label="关闭">×</button>
+      </div>
+      <div class="ss-stats">
+        <div class="ss-stat"><b>${monthDays}</b><span>本月学习天数</span></div>
+        <div class="ss-stat"><b>${monthAnswers}</b><span>本月练习次数</span></div>
+      </div>
+      <div class="ss-month">
+        <button class="ss-nav" id="ssPrev" type="button" aria-label="上个月">‹</button>
+        <b>${y} 年 ${m} 月</b>
+        <button class="ss-nav" id="ssNext" type="button" aria-label="下个月">›</button>
+      </div>
+      <div class="ss-weekdays">${["日","一","二","三","四","五","六"].map(x=>`<span>${x}</span>`).join("")}</div>
+      <div class="ss-grid">${cells.join("")}</div>
+      <div class="ss-month-summary">${monthDays ? `这个月已经学习 ${monthDays} 天 · 共 ${monthAnswers} 次练习` : "这个月还没有练习记录，今天开始吧"}</div>
+      <div class="ss-medal">
+        <div class="ss-medal-head"><span>本月学习奖牌</span><b>${monthDays}/20 天</b></div>
+        <div class="ss-bar"><i style="width:${medalPct}%"></i></div>
+      </div>
+    </div>`;
+  const close = ()=>{ $("#sheet").classList.remove("on"); };
+  const c = $("#ssClose"); if(c) c.onclick = close;
+  const prev = $("#ssPrev"); if(prev) prev.onclick = ()=>shiftStreakMonth(-1);
+  const next = $("#ssNext"); if(next) next.onclick = ()=>shiftStreakMonth(1);
+}
 
 /* ---------- UI, Audio, Speech & VFX Helpers ---------- */
 const $  = q => document.querySelector(q);
@@ -4006,6 +4083,11 @@ function vToday(){
   const stDays = streakDays();
   const focusTopic = S.lastCompileResult ? S.lastCompileResult.title : (p.dueTotal ? `先把 ${p.dueTotal} 张快忘的救回来` : `${p.newN} 张核心新词`);
 
+  const chapters = [...new Set(S.cards.map(c=>c.ch))].sort((a,b)=>a-b);
+  const selectedCh = S.lib.ch;
+  const studySet = new Set(S.history.map(h=>h.at));
+  const weekStrip = Array.from({length:7},(_,i)=>addDays(S.today,i-6));
+
   const heroTitle = allDoneToday
     ? `今天的 ${estMins} 分钟结束了`
     : `今天 ${estMins} 分钟：${focusTopic}`;
@@ -4018,9 +4100,24 @@ function vToday(){
   return `
   <div style="display:flex;align-items:center;justify-content:space-between;margin-top:2px">
     <p class="tagline" style="margin:0">${ICO.clock(12)} ${S.today}</p>
-    <span class="streak">${ICO.flame(14)} ${stDays} 天连续</span>
   </div>
   <h1>今天</h1>
+
+  <button class="streak-card" id="streakCard" type="button" aria-label="查看连续学习日历">
+    <span class="sc-flame">${ICO.flame(20)}</span>
+    <span class="sc-main">
+      <span class="sc-top"><span>连续学习</span><b>${stDays}</b><em>天</em></span>
+      <span class="sc-week">
+        ${weekStrip.map(d=>{
+          const wd = "日一二三四五六"[new Date(d+"T00:00:00").getDay()];
+          const on = studySet.has(d);
+          const today = d === S.today;
+          return `<span class="sc-day ${on?"on":""} ${today?"today":""}"><span>${wd}</span><i>${d.slice(8)}</i></span>`;
+        }).join("")}
+      </span>
+    </span>
+    <span class="sc-chev">${ICO.chevR(16)}</span>
+  </button>
 
   ${RUNTIME.corruptBackup ? `<div class="err-banner">
     <b>本地数据读不出来了（E8）</b><br>已经备份原始内容，你可以重新开始，或者先导出看看。
@@ -4109,7 +4206,16 @@ function vToday(){
     <span>词库 ${S.cards.length} 词 · 8 个分级卷</span>
   </div>
 
-  <div class="mode-grid-2">
+  <div class="today-vol-row">
+      <span class="tvr-label">训练卷册</span>
+      <select id="todayVolSelect" aria-label="选择训练卷册">
+        <option value=""${selectedCh===null?" selected":""}>全部卷</option>
+        ${chapters.map(ch=>`<option value="${ch}"${selectedCh===ch?" selected":""}>Vol.${ch} · ${esc((S.chapterNames[ch]||{}).name||"自定义第 "+ch+" 卷")}</option>`).join("")}
+      </select>
+      <span class="tvr-hint">今日开始 / 模式 / 跑酷都按这卷</span>
+    </div>
+
+    <div class="mode-grid-2">
     <button class="mode-tile mt-omni" data-start="omni" type="button">
       <div class="mt-top"><div class="mt-ico">${ICO.sparkle(18)}</div><span class="mt-badge">四维融合</span></div>
       <div><b>全技能肉鸽远征</b><small>飞牌·盲听·语法·造句连击</small></div>
@@ -4954,14 +5060,23 @@ function render(){
 
 function bind(){
   $$("[data-go]").forEach(b=>b.onclick = ()=>{ clearSessionTimers(); S.screen = b.dataset.go; save(); render(); });
+  const streakCard = $("#streakCard"); if(streakCard) streakCard.onclick = openStreakCalendar;
   $$("[data-start]").forEach(t=>{
     if(t.classList.contains("dim")) return;
     t.onclick = ()=>{
       const mode = t.dataset.start;
-      if(mode === "parkour"){ openRunner(); return; }
-      startBattle(mode);
+      const ch = S.lib.ch;
+      if(mode === "parkour"){ openRunner(ch); return; }
+      startBattle(mode, ch != null ? {ch:ch} : undefined);
     };
   });
+  const todayVol = $("#todayVolSelect");
+  if(todayVol) todayVol.onchange = ()=>{
+    S.lib.ch = todayVol.value ? parseInt(todayVol.value, 10) : null;
+    S.lib.page = 1;
+    save();
+    toast(S.lib.ch != null ? `已切换到第 ${S.lib.ch} 卷` : "已切回全部卷");
+  };
   $$("[data-book]").forEach(b=>b.onclick = ()=>openBook(b.dataset.book));
   $$("[data-play-card]").forEach(b=>b.onclick = ()=>playCard(parseInt(b.dataset.playCard, 10)));
   $$("[data-inspect-buff]").forEach(b=>b.onclick = ()=>inspectBuff(b.dataset.inspectBuff));
@@ -5699,9 +5814,12 @@ window.addEventListener("keydown", e=>{
 });
 
 window.CognifyWordBridge = {
-  getCognifyBank(){
-    const due = S.cards.filter(isDue).sort((a,b)=>cardPriority(b)-cardPriority(a));
-    return due.concat(S.cards.filter(c=>!isDue(c))).map(c=>({word:c.w, meaning:c.m}));
+  getCognifyBank(ch){
+    const chapter = ch == null || ch === "" ? null : Number(ch);
+    let pool = S.cards.slice();
+    if(chapter != null && Number.isFinite(chapter)) pool = pool.filter(c=>c.ch===chapter);
+    const due = pool.filter(isDue).sort((a,b)=>cardPriority(b)-cardPriority(a));
+    return due.concat(pool.filter(c=>!isDue(c))).map(c=>({word:c.w, meaning:c.m}));
   },
   getCustomBank(){ return S.customBank || []; },
   setCustomBank(entries){ S.customBank = Array.isArray(entries) ? entries : []; save(); return S.customBank.length; },
@@ -5725,7 +5843,7 @@ window.CognifyPracticeHook = function(results){
   if(n > 0){ const i = S.weekProgress.findIndex(x=>!x); if(i>=0) S.weekProgress[i]=true; evalRules(); save(); }
   return n;
 };
-function openRunner(){ if(window.CognifyWordGame) window.CognifyWordGame.open(); }
+function openRunner(ch){ if(window.CognifyWordGame) window.CognifyWordGame.open(ch); }
 
 $("#quickThemeBtn").onclick = toggleTheme;
 $("#gapBtn").onclick = ()=>{ clearSessionTimers(); S.screen="gaps"; save(); render(); };
@@ -5763,13 +5881,303 @@ document.documentElement.dataset.theme = S.theme || "light";
 render();
 </script>
 
-<!-- 3-Lane Word Parkour (On-Demand rAF Loop) -->
+<template id="msWordTemplate">
+<style>
+
+  :root{
+    --ink:#143b5e;
+    --muted:#5b8ba5;
+    --blue:#2f80ed;
+    --gold:#ffb21c;
+    --white:#fff;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;width:100%;height:100%;overflow:hidden}
+  body{
+    font-family:"Trebuchet MS","Arial Rounded MT Bold","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(90% 80% at 15% 0%, #e9f9ff 0%, rgba(233,249,255,0) 60%),
+      radial-gradient(90% 80% at 100% 10%, #d8f2ff 0%, rgba(216,242,255,0) 60%),
+      #dff3fb;
+    user-select:none;-webkit-user-select:none;
+    display:flex;align-items:center;justify-content:center;
+  }
+  #game{
+    position:relative;width:100%;max-width:860px;height:100dvh;max-height:920px;
+    overflow:hidden;background:#bfeaff;
+    box-shadow:0 22px 70px rgba(20,80,120,.16);
+  }
+  #cv{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none}
+  @media (min-width:900px){#game{border-radius:28px;height:min(900px,100dvh)}}
+  .hud{
+    position:absolute;z-index:10;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;
+    padding:calc(env(safe-area-inset-top,0px) + 12px) 14px 0;
+    pointer-events:none;
+  }
+  .score-card{
+    min-width:94px;padding:6px 16px 8px;background:rgba(255,255,255,.94);
+    border:3px solid #fff;border-radius:20px;box-shadow:0 7px 0 rgba(56,153,196,.16),0 10px 24px rgba(56,153,196,.14);
+  }
+  .label{display:block;margin-bottom:1px;color:#5795b3;font-size:10px;font-weight:900;letter-spacing:.16em}
+  #score{font-size:30px;line-height:1.05;font-weight:900;color:#155a86;display:inline-block;transform-origin:left center}
+  #score.pop{animation:pop .3s ease-out}
+  @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.32);color:#f4a000}100%{transform:scale(1)}}
+  .right-hud{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+  .pill{
+    padding:6px 12px;background:rgba(255,255,255,.92);border:3px solid #fff;border-radius:999px;
+    font-size:12px;font-weight:900;color:#1e6589;box-shadow:0 5px 0 rgba(56,153,196,.14);
+    display:flex;align-items:center;gap:5px;white-space:nowrap;
+  }
+  .coin-icon{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3a8 0 25%,#ffd452 30% 60%,#e29a00 65%);display:inline-block;box-shadow:0 0 0 1px #d88b00 inset}
+  .center-hud{
+    position:absolute;z-index:11;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;
+    transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none
+  }
+  .pause-btn{
+    pointer-events:auto;width:38px;height:34px;padding:0;border:3px solid #fff;border-radius:13px;
+    color:#1f6f9e;background:rgba(255,255,255,.92);box-shadow:0 5px 0 rgba(58,150,190,.16);
+    font:900 15px/1 "Trebuchet MS",sans-serif;letter-spacing:.05em;cursor:pointer;touch-action:manipulation
+  }
+  .pause-btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(58,150,190,.16)}
+  .pause-btn:focus-visible{outline:4px solid rgba(255,209,102,.95);outline-offset:3px}
+  .hearts{display:flex;align-items:center;justify-content:center;gap:3px;height:17px}
+  .heart{
+    color:#ff5c7a;font-size:17px;line-height:1;text-shadow:0 2px 0 rgba(255,255,255,.95),0 0 0 #fff;
+    transition:color .2s ease,transform .2s ease,opacity .2s ease
+  }
+  .heart.lost{color:rgba(91,139,160,.18);text-shadow:none;transform:scale(.82)}
+  #toast{
+    position:absolute;z-index:14;top:calc(env(safe-area-inset-top,0px) + 156px);left:50%;
+    max-width:calc(100% - 38px);padding:8px 18px;border:3px solid #ffd0d0;border-radius:999px;
+    background:rgba(255,255,255,.97);color:#b42318;font-size:13px;font-weight:900;text-align:center;
+    box-shadow:0 7px 20px rgba(120,30,30,.13);opacity:0;visibility:hidden;pointer-events:none;
+    transform:translate(-50%,-8px);transition:opacity .18s ease,transform .18s ease
+  }
+  #toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+  #toast.good{border-color:#9ee7c5;color:#087f5b}
+  #question{
+    position:absolute;z-index:9;top:calc(env(safe-area-inset-top,0px) + 82px);left:50%;
+    min-width:220px;max-width:calc(100% - 36px);padding:7px 26px 9px;text-align:center;
+    background:rgba(255,255,255,.97);border:4px solid #fff;border-radius:24px;
+    box-shadow:0 8px 0 rgba(57,150,191,.12),0 12px 28px rgba(35,118,157,.15);
+    font-size:clamp(28px,6vw,42px);font-weight:900;line-height:1.08;white-space:nowrap;
+    opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,-10px) scale(.94);
+    transition:opacity .2s ease,transform .2s cubic-bezier(.2,.8,.3,1.2),border-color .2s,background .2s;
+  }
+  #question.show{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}
+  #question.correct{color:#087f5b;background:#f0fff8;border-color:#6ee7b7}
+  #question.wrong{color:#c92a2a;background:#fff4f4;border-color:#fca5a5}
+  #question small{display:block;margin-top:2px;color:#679ab2;font-size:10px;font-weight:800;letter-spacing:.1em}
+  #question.correct small{color:#0b9b68}#question.wrong small{color:#b42318}
+
+  .touch{
+    position:absolute;z-index:8;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);
+    display:none;justify-content:center;gap:10px;pointer-events:none
+  }
+  .touch button{
+    width:52px;height:52px;border:3px solid #fff;border-radius:50%;background:rgba(255,255,255,.9);
+    color:#1f6f9e;font-size:20px;font-weight:900;box-shadow:0 5px 0 rgba(58,150,190,.18);
+    pointer-events:auto;touch-action:manipulation;font-family:inherit
+  }
+  .touch button:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(58,150,190,.18)}
+
+  .overlay{
+    position:absolute;z-index:20;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;
+    background:rgba(42,117,156,.22);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+    transition:opacity .25s ease,visibility .25s ease
+  }
+  .overlay.hidden{opacity:0;visibility:hidden;pointer-events:none}
+  .panel{
+    width:min(392px,100%);max-height:calc(100% - 24px);overflow-y:auto;text-align:center;
+    padding:24px 24px 20px;background:rgba(255,255,255,.98);border:4px solid #fff;border-radius:32px;
+    box-shadow:0 22px 55px rgba(31,108,148,.24),0 8px 0 rgba(103,187,220,.16);
+    transform:translateY(0) scale(1);transition:transform .34s cubic-bezier(.2,.85,.3,1.18)
+  }
+  .overlay.hidden .panel{transform:translateY(18px) scale(.94)}
+  .logo{
+    display:flex;align-items:center;justify-content:center;width:72px;height:72px;margin:0 auto 8px;
+    color:#fff;font:900 42px/1 "Trebuchet MS",sans-serif;letter-spacing:-.1em;
+    background:linear-gradient(145deg,#ffdc70,#ffb52d);border:4px solid #fff;border-radius:50%;
+    box-shadow:0 7px 0 #e39a16,0 12px 22px rgba(227,154,22,.24)
+  }
+  .panel h1{font-family:inherit;font-size:38px;font-weight:900;line-height:1.06;margin:4px 0 7px;color:#155a86;text-shadow:0 3px 0 #d7f2ff}
+  .panel h2{font-family:inherit;font-size:30px;font-weight:900;line-height:1.1;margin:2px 0 6px;color:#155a86}
+  .lead{margin:0 0 11px;color:#4d8099;font-size:14px;font-weight:700;line-height:1.55}
+  .rules{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .rules span{padding:5px 9px;border:2px solid #d2f0ff;border-radius:999px;background:#ecfaff;color:#3c7a99;font-size:11px;font-weight:800}
+  .howto{margin:10px 0 0;color:#679ab2;font-size:11.5px;font-weight:700;line-height:1.6}
+  .howto b{color:#2b7196}
+  .primary{
+    display:block;width:min(260px,100%);margin:12px auto 0;padding:13px 27px;border:0;border-radius:999px;
+    color:#fff;font:900 20px/1.15 inherit;background:linear-gradient(180deg,#55abff,#2f80ed);
+    box-shadow:0 6px 0 #1e5fb4,0 12px 24px rgba(47,128,237,.3);cursor:pointer
+  }
+  .primary:active{transform:translateY(4px);box-shadow:0 2px 0 #1e5fb4}
+  .primary:focus-visible,.touch button:focus-visible{outline:4px solid rgba(255,209,102,.95);outline-offset:3px}
+  .ghost{
+    display:block;width:min(260px,100%);margin:9px auto 0;padding:10px 20px;
+    border:2px solid #cfeafa;border-radius:999px;background:#f5fcff;color:#397b99;
+    font:800 14px/1.2 inherit;cursor:pointer
+  }
+  .ghost:active{transform:translateY(2px)}
+  .ghost:focus-visible{outline:4px solid rgba(255,209,102,.95);outline-offset:3px}
+  .final{
+    margin:14px 0 10px;padding:10px 16px 12px;background:#effaff;border:3px dashed #b9e8fb;border-radius:20px
+  }
+  .final span{display:block;color:#679ab2;font-size:11px;font-weight:900;letter-spacing:.12em}
+  .final strong{display:block;color:#155a86;font-size:50px;font-weight:900;line-height:1.05}
+  .stats{display:flex;gap:8px;margin-bottom:8px}
+  .stats div{flex:1;padding:7px 8px;background:#fffaf0;border:2px solid #ffedbc;border-radius:13px}
+  .stats span{display:block;color:#a8894a;font-size:10px;font-weight:800}
+  .stats b{display:block;color:#6b4800;font-size:18px;font-weight:900}
+  .reason{margin:4px 0 0;color:#7096a7;font-size:11.5px;font-weight:700;line-height:1.5}
+
+  @media (hover:none),(max-width:760px){.touch{display:flex}}
+  @media (max-width:430px){
+    .panel{padding:21px 18px 18px;border-radius:28px}.panel h1{font-size:34px}.logo{width:62px;height:62px;font-size:36px}
+    .primary{font:900 18px/1.15 inherit;padding:12px 24px}.touch button{width:48px;height:48px;font-size:18px}
+  }
+  @media (max-height:560px){
+    .overlay{padding:9px}.panel{padding:12px 18px 13px;border-radius:24px}.logo{width:44px;height:44px;margin-bottom:2px;font-size:28px;box-shadow:0 4px 0 #e39a16}
+    .panel h1{font-size:27px}.panel h2{font-size:24px}.lead{font-size:12px;margin-bottom:5px}.rules{display:none}.howto{margin-top:4px;font-size:10px}
+    .primary{margin-top:6px;padding:9px 20px;font-size:17px}.final{margin:6px 0;padding:6px 12px 7px}.final strong{font-size:36px}
+    .stats b{font-size:16px}.reason{font-size:10px}#question{top:calc(env(safe-area-inset-top,0px) + 65px);padding:4px 15px 6px;font-size:24px;border-width:3px}
+    #toast{top:calc(env(safe-area-inset-top,0px) + 116px);font-size:11px;padding:6px 13px}
+    .center-hud{top:calc(env(safe-area-inset-top,0px) + 6px);gap:2px}.pause-btn{width:32px;height:29px;font-size:12px;border-width:2px;border-radius:10px}.heart{font-size:14px}.hearts{height:14px}
+    .touch{bottom:calc(env(safe-area-inset-bottom,0px) + 8px)}.touch button{width:44px;height:44px;font-size:17px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+
+
+:host{display:block;position:absolute;inset:0;background:#bfeaff;font-family:"Trebuchet MS","Arial Rounded MT Bold","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#143b5e}
+#game{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;border-radius:0;box-shadow:none}
+#question.long-word{font-size:clamp(20px,4.8vw,31px);white-space:normal;line-height:1.14}
+.ms-bank{margin:8px 0 2px;background:#f2fbff;border:2px solid #d6f1fb;border-radius:14px;text-align:left;overflow:hidden}
+.ms-bank summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;color:#397b99;font-size:11px;font-weight:900}
+.ms-bank summary::-webkit-details-marker{display:none}
+.ms-bank summary::after{content:"⌄";font-size:14px;color:#6ca8bd;transition:transform .2s}
+.ms-bank[open] summary::after{transform:rotate(180deg)}
+.ms-bank summary b{font-size:11px;color:#155a86}
+.ms-bank-body{padding:0 10px 10px}
+.ms-bank-chips{display:flex;gap:6px}
+.ms-bank-chip{flex:1;min-width:0;padding:7px 8px;border:2px solid #d5edf7;border-radius:10px;background:#fff;color:#397b99;font:900 10px/1.25 inherit;cursor:pointer}
+.ms-bank-chip small{display:block;color:#86afc0;font-size:8px;font-weight:800;margin-top:1px}
+.ms-bank-chip.on{border-color:#2f80ed;background:#eaf5ff;color:#155a86}
+.ms-bank-chip:disabled{opacity:.45;cursor:not-allowed}
+.ms-bank-actions{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.ms-mini-btn{padding:5px 8px;border:2px solid #d5edf7;border-radius:8px;background:#fff;color:#397b99;font:800 9.5px/1.2 inherit;cursor:pointer}
+.ms-mini-btn:active{transform:translateY(1px)}
+.ms-bank-hint{margin:6px 0 0;color:#86afc0;font-size:8.5px;line-height:1.45;word-break:break-all}
+.ms-bank-status{margin:5px 0 0;color:#0b8a5f;font-size:9px;font-weight:800;min-height:11px}
+.ms-bank-status.error{color:#bd2b2b}
+@media (max-height:640px){.ms-bank{margin-top:4px}.ms-bank-body{padding-bottom:7px}.ms-bank-hint{display:none}}
+
+</style>
+
+<div id="game">
+  <canvas id="cv" aria-label="2.5D 数学跑酷游戏"></canvas>
+
+  <div class="hud">
+    <div class="score-card"><span class="label">得分</span><strong id="score">0</strong></div>
+    <div class="right-hud">
+      <div class="pill"><i class="coin-icon"></i><span id="coins">0</span></div>
+      <div class="pill"><span id="distance">0 m</span></div>
+    </div>
+  </div>
+
+  <div class="center-hud">
+    <button type="button" class="pause-btn" id="pauseBtn" aria-label="暂停游戏" title="暂停 (ESC)">Ⅱ</button>
+    <div class="hearts" id="hearts" aria-label="生命 3/3">
+      <span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span>
+    </div>
+  </div>
+
+  <div id="question"><span id="qtext"></span><small>选出正确的中文意思</small></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <div class="touch" aria-label="跑酷控制">
+    <button type="button" data-act="left" aria-label="向左">◀</button>
+    <button type="button" data-act="up" aria-label="跳跃">▲</button>
+    <button type="button" data-act="down" aria-label="翻滚">▼</button>
+    <button type="button" data-act="right" aria-label="向右">▶</button>
+  </div>
+
+  <div class="overlay" id="startOverlay">
+    <div class="panel">
+      <div class="logo">Aa</div>
+      <h1>单词跑酷</h1>
+      <p class="lead">看英文单词，选对中文意思；跳跃、翻滚、吃金币。你有 3 颗心。</p>
+      <div class="rules"><span>← → 换道</span><span>↑ 跳跃</span><span>↓ 翻滚</span><span>答对回 1 心</span></div>
+      <details class="ms-bank" id="msBankDetails">
+        <summary><span>题库</span><b id="msBankSummary">Cognify 词库</b></summary>
+        <div class="ms-bank-body">
+          <div class="ms-bank-chips">
+            <button class="ms-bank-chip on" id="msCognifyChip" type="button" data-bank="cognify">Cognify 词库<small id="msCognifyCount">0 词</small></button>
+            <button class="ms-bank-chip" id="msCustomChip" type="button" data-bank="custom" disabled>我的题库<small id="msCustomCount">0 词</small></button>
+          </div>
+          <div class="ms-bank-actions">
+            <button class="ms-mini-btn" id="msImportBtn" type="button">导入 JSON / CSV</button>
+            <button class="ms-mini-btn" id="msClearBankBtn" type="button" hidden>清除我的题库</button>
+          </div>
+          <p class="ms-bank-hint">CSV：word,meaning · JSON：[{"word":"apple","meaning":"苹果"}]</p>
+          <p class="ms-bank-status" id="msBankStatus" aria-live="polite"></p>
+          <input id="msFileInput" type="file" accept=".json,.csv,text/csv,application/json" hidden>
+        </div>
+      </details>
+
+      <button class="primary" id="startBtn">开始跑酷</button>
+      <p class="howto"><b>键盘</b> 方向键 / WASD &nbsp;·&nbsp; <b>ESC</b> 暂停 &nbsp;·&nbsp; <b>手机</b> 上下左右滑</p>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="overOverlay">
+    <div class="panel">
+      <div class="logo" id="overIcon">💥</div>
+      <h2 id="overTitle">这一局结束</h2>
+      <p class="lead" id="overLead">答错的词会进入复习，书架上的灰不会白擦。</p>
+      <div class="final"><span>本次得分</span><strong id="finalScore">0</strong></div>
+      <div class="stats">
+        <div><span>金币</span><b id="finalCoins">0</b></div>
+        <div><span>答对</span><b id="finalCorrect">0</b></div>
+        <div><span>最高分</span><b id="finalBest">0</b></div>
+      </div>
+      <p class="reason" id="reasonText"></p>
+      <button class="primary" id="restartBtn">重新开始</button>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="pauseOverlay">
+    <div class="panel">
+      <div class="logo">Ⅱ</div>
+      <h2>已暂停</h2>
+      <p class="lead">休息一下，回来继续跑。</p>
+      <button class="primary" id="resumeBtn">继续游戏</button>
+      <button class="ghost" id="pauseRestartBtn">重新开始</button>
+      <p class="howto">按 <b>ESC</b> 也可以继续</p>
+    </div>
+  </div>
+</div>
+
+
+</template>
+
 <script>
 
-(function(){
+(() => {
   "use strict";
 
   const host = document.getElementById("wordGame");
+  const shadowHost = document.getElementById("mgShadowHost");
+  if (!host || !shadowHost) return;
+  if (!shadowHost.shadowRoot) shadowHost.attachShadow({ mode: "open" });
+  const root = shadowHost.shadowRoot;
+  if (!root.getElementById("game")) {
+    const tpl = document.getElementById("msWordTemplate");
+    if (tpl) root.appendChild(tpl.content.cloneNode(true));
+  }
+  const byId = (id) => root.getElementById(id);
+  const topBest = document.getElementById("mgTopBest");
 
   const FALLBACK_BANK = [
     { word: "apple", meaning: "苹果" },
@@ -5780,12 +6188,8 @@ render();
   ];
 
   const bridge = window.CognifyWordBridge || {
-    getBest: function(){
-      try { return Number(localStorage.getItem("cognifyWordBest")) || 0; } catch (err) { return 0; }
-    },
-    commitBest: function(value){
-      try { localStorage.setItem("cognifyWordBest", String(value)); } catch (err) {}
-    },
+    getBest: function(){ try { return Number(localStorage.getItem("cognifyWordBest")) || 0; } catch (e) { return 0; } },
+    commitBest: function(v){ try { localStorage.setItem("cognifyWordBest", String(v)); } catch (e) {} },
     getCognifyBank: function(){ return FALLBACK_BANK.slice(); },
     getCustomBank: function(){ return []; },
     getBankSource: function(){ return "cognify"; },
@@ -5795,166 +6199,1271 @@ render();
     refresh: function(){}
   };
 
-  const canvas = document.getElementById("mgCanvas");
-  const ctx = canvas.getContext("2d");
   const TAU = Math.PI * 2;
+  const CANVAS = byId("cv");
+  const ctx = CANVAS.getContext("2d");
+  const MAX_Z = 100;
+  const HIT_Z = 2.35;
 
   const els = {
-    score: document.getElementById("mgScore"),
-    best: document.getElementById("mgTopBest"),
-    level: document.getElementById("mgLevel"),
-    question: document.getElementById("mgQuestion"),
-    startOverlay: document.getElementById("mgStartOverlay"),
-    overOverlay: document.getElementById("mgOverOverlay"),
-    startBtn: document.getElementById("mgStartBtn"),
-    restartBtn: document.getElementById("mgRestartBtn"),
-    backBtn: document.getElementById("mgBackBtn"),
-    finalScore: document.getElementById("mgFinalScore"),
-    correctCount: document.getElementById("mgCorrectCount"),
-    finalBest: document.getElementById("mgFinalBest"),
-    answerHint: document.getElementById("mgAnswerHint"),
-    leftBtn: document.getElementById("mgLeftBtn"),
-    rightBtn: document.getElementById("mgRightBtn"),
-    live: document.getElementById("mgLive"),
-    bankDetails: document.getElementById("mgBankDetails"),
-    bankSummary: document.getElementById("mgBankSummary"),
-    cognifyChip: document.getElementById("mgCognifyChip"),
-    customChip: document.getElementById("mgCustomChip"),
-    cognifyCount: document.getElementById("mgCognifyCount"),
-    customCount: document.getElementById("mgCustomCount"),
-    importBtn: document.getElementById("mgImportBtn"),
-    clearBankBtn: document.getElementById("mgClearBankBtn"),
-    fileInput: document.getElementById("mgFileInput"),
-    bankStatus: document.getElementById("mgBankStatus")
+    score: byId("score"),
+    coins: byId("coins"),
+    distance: byId("distance"),
+    question: byId("question"),
+    qtext: byId("qtext"),
+    startOverlay: byId("startOverlay"),
+    overOverlay: byId("overOverlay"),
+    startBtn: byId("startBtn"),
+    restartBtn: byId("restartBtn"),
+    overTitle: byId("overTitle"),
+    overLead: byId("overLead"),
+    overIcon: byId("overIcon"),
+    finalScore: byId("finalScore"),
+    finalCoins: byId("finalCoins"),
+    finalCorrect: byId("finalCorrect"),
+    finalBest: byId("finalBest"),
+    reason: byId("reasonText"),
+    pauseBtn: byId("pauseBtn"),
+    pauseOverlay: byId("pauseOverlay"),
+    resumeBtn: byId("resumeBtn"),
+    pauseRestartBtn: byId("pauseRestartBtn"),
+    hearts: byId("hearts"),
+    toast: byId("toast"),
+    bankDetails: byId("msBankDetails"),
+    bankSummary: byId("msBankSummary"),
+    cognifyChip: byId("msCognifyChip"),
+    customChip: byId("msCustomChip"),
+    cognifyCount: byId("msCognifyCount"),
+    customCount: byId("msCustomCount"),
+    importBtn: byId("msImportBtn"),
+    clearBankBtn: byId("msClearBankBtn"),
+    fileInput: byId("msFileInput"),
+    bankStatus: byId("msBankStatus")
   };
-
-  const COLORS = {
-    skyTop: "#ade2ff",
-    skyBottom: "#e9faff",
-    roadTop: "#ffffff",
-    roadBottom: "#f8feff",
-    roadEdge: "#7bcdec",
-    laneDash: "rgba(104, 185, 222, 0.52)"
-  };
-
-  const FONT_CJK = '"PingFang SC", "Microsoft YaHei", "Noto Sans TC", sans-serif';
 
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+  const lerp = (a, b, t) => a + (b - a) * t;
 
-  let W = 0;
-  let H = 0;
-  let DPR = 1;
-  let horizonY = 0;
-  let playerY = 0;
-  let laneSep = 100;
+  function shuffle(a) {
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function loadBest() {
+    try { return Math.max(0, Number(bridge.getBest ? bridge.getBest() : 0) || 0); } catch (e) { return 0; }
+  }
+  function saveBest(v) {
+    try { if (bridge.commitBest) bridge.commitBest(v); } catch (e) {}
+  }
+
+  let W = 1, H = 1, DPR = 1;
+  let horizonY = 0, playerY = 0, laneSep = 100;
+
+  const player = {
+    lane: 1,
+    visualLane: 1,
+    jump: 0,
+    jumpVel: 0,
+    roll: 0,
+    run: 0,
+    lean: 0
+  };
+
+  const state = {
+    mode: "start",
+    time: 0,
+    distance: 0,
+    roadOffset: 0,
+    speed: 22,
+    score: 0,
+    coins: 0,
+    lives: 3,
+    invulnerable: 0,
+    best: loadBest(),
+    gateCount: 0,
+    nextGateAt: 130,
+    spawnMeter: 0,
+    gatePending: false,
+    objects: [],
+    gate: null,
+    particles: [],
+    floaters: [],
+    shake: 0,
+    flash: 0,
+    flashColor: "255,90,90",
+    questionHold: 0,
+    overTimer: 0,
+    overShown: false,
+    reason: "obstacle",
+    lastGate: null,
+    lastWrong: null,
+    bank: [],
+    bankLabel: "Cognify 词库",
+    bankSource: "cognify",
+    scopeCh: null,
+    lastWord: "",
+    correct: 0,
+    answered: [],
+    wrong: [],
+    committed: false
+  };
+
+  const CLOUDS = [
+    { x: .10, y: .13, s: .85, v: 4.0, a: .62 },
+    { x: .56, y: .09, s: .55, v: 3.0, a: .44 },
+    { x: .86, y: .27, s: .95, v: 5.0, a: .55 },
+    { x: .35, y: .38, s: .42, v: 3.8, a: .34 }
+  ];
 
   function resize() {
-    const rect = document.getElementById("wordGameView").getBoundingClientRect();
+    const rect = CANVAS.parentElement.getBoundingClientRect();
     W = Math.max(1, rect.width);
     H = Math.max(1, rect.height);
     DPR = clamp(window.devicePixelRatio || 1, 1, 2);
-
-    canvas.width = Math.round(W * DPR);
-    canvas.height = Math.round(H * DPR);
-    canvas.style.width = W + "px";
-    canvas.style.height = H + "px";
-
-    const shortScreen = H < 560;
-    horizonY = H * (shortScreen ? 0.315 : 0.255);
-    playerY = H * (shortScreen ? 0.80 : 0.835);
-
-    const aspect = W / H;
-    if (aspect > 1.2) {
-      laneSep = Math.min(W * 0.17, (playerY - horizonY) * 0.58);
-    } else {
-      laneSep = Math.min(W * 0.245, (playerY - horizonY) * 0.46);
-    }
-    laneSep = Math.max(68, laneSep);
-
+    CANVAS.width = Math.round(W * DPR);
+    CANVAS.height = Math.round(H * DPR);
+    CANVAS.style.width = "100%";
+    CANVAS.style.height = "100%";
+    horizonY = H * 0.28;
+    playerY = H * 0.82;
+    laneSep = clamp(Math.min(W * 0.235, H * 0.22), 70, 200);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
   }
 
   function project(z) {
-    const t = Math.max(0, z) / 0.9;
-    const qx = Math.pow(t, 1.2);
-    const qy = Math.pow(t, 1.9);
+    const t = 1 - z / MAX_Z;
+    const tc = clamp(t, 0, 1.36);
+    const qx = Math.pow(tc, 1.15);
+    const qy = Math.pow(tc, 1.7);
     return {
-      t,
-      qx,
-      qy,
-      y: horizonY + (playerY + 26 - horizonY) * qy,
-      scale: 0.18 + 0.82 * qy
+      t: tc,
+      x: laneSep * qx,
+      y: horizonY + (playerY - horizonY) * qy,
+      scale: 0.14 + 0.86 * Math.pow(tc, 1.25)
     };
   }
 
-  function roadHalfAt(z) {
-    const p = project(z);
-    return laneSep * (0.045 + 1.62 * p.qx);
+  function laneCenter(lane, p) {
+    return W / 2 + (lane - 1) * p.x;
   }
 
-  function loadBest() {
-    return Math.max(0, Number(bridge.getBest ? bridge.getBest() : 0) || 0);
+  function resetToStart() {
+    state.mode = "start";
+    state.time = 0;
+    state.distance = 0;
+    state.roadOffset = 0;
+    state.speed = 22;
+    state.score = 0;
+    state.coins = 0;
+    state.lives = 3;
+    state.invulnerable = 0;
+    state.gateCount = 0;
+    state.nextGateAt = 130;
+    state.spawnMeter = 0;
+    state.gatePending = false;
+    state.objects.length = 0;
+    state.gate = null;
+    state.particles.length = 0;
+    state.floaters.length = 0;
+    state.shake = 0;
+    state.flash = 0;
+    state.questionHold = 0;
+    state.overTimer = 0;
+    state.overShown = false;
+    state.reason = "obstacle";
+    state.lastGate = null;
+    state.lastWrong = null;
+    state.lastWord = "";
+    state.correct = 0;
+    state.answered = [];
+    state.wrong = [];
+    state.committed = false;
+    player.lane = 1;
+    player.visualLane = 1;
+    player.jump = 0;
+    player.jumpVel = 0;
+    player.roll = 0;
+    player.run = 0;
+    player.lean = 0;
+    hideQuestion();
+    hideToast();
+    updateHearts();
+    els.startOverlay.classList.remove("hidden");
+    els.overOverlay.classList.add("hidden");
+    els.pauseOverlay.classList.add("hidden");
+    updateHUD();
+    updateTopBest();
   }
 
-  function saveBest(value) {
-    if (bridge.commitBest) bridge.commitBest(value);
+  function startGame() {
+    const snap = bankSnapshot();
+    state.bank = snap.entries;
+    state.bankLabel = snap.label;
+    state.bankSource = snap.source;
+    resetToStart();
+    state.mode = "playing";
+    state.lastWord = "";
+    state.correct = 0;
+    state.answered = [];
+    state.wrong = [];
+    state.committed = false;
+    els.startOverlay.classList.add("hidden");
+    els.overOverlay.classList.add("hidden");
+    els.pauseOverlay.classList.add("hidden");
+    hideQuestion();
+    updateHUD(true);
+    updateHearts();
+    updateTopBest();
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   }
 
-  const state = {
-    mode: "start",
-    time: 0,
-    runPhase: 0,
-    lane: 1,
-    visualLane: 1,
-    lean: 0,
-    score: 0,
-    correct: 0,
-    best: loadBest(),
-    bank: [],
-    bankLabel: "Cognify 词库",
-    bankSource: "cognify",
-    lastWord: "",
-    gate: null,
-    gateDelay: 1.1,
-    questionHold: 0,
-    scrollPhase: 0,
-    shake: 0,
-    flash: 0,
-    flashColor: "255, 82, 82",
-    particles: [],
-    floaters: [],
-    playerHit: 0,
-    overTimer: 0,
-    overShown: false
-  };
-
-  const CLOUDS = [
-    { x: 0.08, y: 0.23, s: 0.82, v: 5.0,  a: 0.62 },
-    { x: 0.57, y: 0.12, s: 0.58, v: 3.2,  a: 0.46 },
-    { x: 0.87, y: 0.35, s: 0.92, v: 6.2,  a: 0.58 },
-    { x: 0.35, y: 0.43, s: 0.46, v: 4.1,  a: 0.38 }
-  ];
-
-  function randInt(min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
+  function updateTopBest() {
+    if (topBest) topBest.textContent = String(state.best);
   }
 
-  function shuffle(arr) {
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [arr[i], arr[j]] = [arr[j], arr[i]];
+  function updateHUD(pop) {
+    els.score.textContent = String(state.score);
+    els.coins.textContent = String(state.coins);
+    els.distance.textContent = Math.floor(state.distance) + " m";
+    if (pop) {
+      els.score.classList.remove("pop");
+      void els.score.offsetWidth;
+      els.score.classList.add("pop");
     }
-    return arr;
   }
 
-  function escapeHtml(value) {
-    return String(value).replace(/[&<>"']/g, function(ch) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+  function updateHearts() {
+    const hs = els.hearts.children;
+    for (let i = 0; i < hs.length; i++) {
+      hs[i].classList.toggle("lost", i >= state.lives);
+    }
+    els.hearts.setAttribute("aria-label", `生命 ${state.lives}/3`);
+  }
+
+  let toastTimer = 0;
+  function showToast(text, good) {
+    clearTimeout(toastTimer);
+    els.toast.textContent = text;
+    els.toast.className = "show" + (good ? " good" : "");
+    toastTimer = setTimeout(function() { els.toast.className = ""; }, 1350);
+  }
+  function hideToast() {
+    clearTimeout(toastTimer);
+    els.toast.className = "";
+  }
+
+  function pauseGame() {
+    if (state.mode !== "playing") return;
+    state.mode = "paused";
+    hideToast();
+    els.pauseOverlay.classList.remove("hidden");
+  }
+  function resumeGame() {
+    if (state.mode !== "paused") return;
+    state.mode = "playing";
+    els.pauseOverlay.classList.add("hidden");
+  }
+  function togglePause() {
+    if (state.mode === "playing") pauseGame();
+    else if (state.mode === "paused") resumeGame();
+  }
+
+  function loseLife(reason) {
+    if (state.mode !== "playing") return true;
+    if (reason === "obstacle" && state.invulnerable > 0) return false;
+    state.lives = Math.max(0, state.lives - 1);
+    updateHearts();
+    state.shake = Math.max(state.shake, 15);
+    state.flash = .95;
+    state.flashColor = "255,82,82";
+    if (state.lives <= 0) {
+      endGame(reason);
+      return true;
+    }
+    state.invulnerable = 1.25;
+    return false;
+  }
+
+  function showQuestion(q) {
+    els.qtext.textContent = q.word;
+    els.question.classList.toggle("long-word", String(q.word).length > 13);
+    els.question.classList.remove("correct", "wrong");
+    els.question.classList.add("show");
+    els.question.setAttribute("aria-hidden", "false");
+    state.questionHold = 0;
+  }
+  function hideQuestion() {
+    els.question.classList.remove("show", "correct", "wrong", "long-word");
+    els.question.setAttribute("aria-hidden", "true");
+  }
+
+  // ------------------------------------------------------------ words
+  function makeWordGate() {
+    let bank = Array.isArray(state.bank) ? state.bank.filter(function(e) {
+      return e && e.word && e.meaning;
+    }) : [];
+    if (bank.length < 3 || new Set(bank.map(function(e) { return e.meaning; })).size < 3) {
+      bank = FALLBACK_BANK.slice();
+    }
+    const pool = bank.filter(function(e) { return e.word !== state.lastWord; });
+    const correct = (pool.length ? pool : bank)[rand(0, (pool.length ? pool : bank).length - 1)];
+    const seen = new Set([correct.meaning]);
+    const distractors = [];
+    const shuffled = shuffle(bank.slice());
+    for (let i = 0; i < shuffled.length && distractors.length < 2; i++) {
+      const meaning = shuffled[i].meaning;
+      if (!seen.has(meaning)) {
+        seen.add(meaning);
+        distractors.push(meaning);
+      }
+    }
+    while (distractors.length < 2) distractors.push("其他意思 " + (distractors.length + 1));
+    const answers = shuffle([correct.meaning].concat(distractors));
+    state.lastWord = correct.word;
+    return {
+      word: correct.word,
+      meaning: correct.meaning,
+      answers: answers,
+      correctLane: answers.indexOf(correct.meaning)
+    };
+  }
+
+  function spawnGate() {
+    state.spawnMeter = 0;
+    const q = makeWordGate();
+    state.gate = { ...q, z: MAX_Z, judged: false, fade: 0 };
+    showQuestion(q);
+  }
+
+  function judgeGate() {
+    const g = state.gate;
+    if (!g || g.judged) return;
+    g.judged = true;
+    const chosen = g.answers[player.lane];
+    const isCorrect = chosen === g.meaning;
+    if (isCorrect) {
+      g.fade = 0;
+      state.correct += 1;
+      state.answered.push({ w: g.word, ok: true });
+      const beforeLives = state.lives;
+      state.lives = Math.min(3, state.lives + 1);
+      updateHearts();
+      state.score += 30;
+      state.gateCount++;
+      state.shake = 5;
+      state.flash = .28;
+      state.flashColor = "108,231,169";
+      state.nextGateAt = state.distance + 220;
+      state.spawnMeter = 0;
+      state.questionHold = .75;
+      state.lastWrong = null;
+      const p = project(g.z);
+      const x = laneCenter(player.lane, p);
+      burst(x, p.y - 42, ["#34d399", "#ffd166", "#60a5fa", "#ffffff"], 22);
+      floatText(x, p.y - 100, "+30", "#0b9b68");
+      els.question.classList.remove("wrong");
+      els.question.classList.add("correct");
+      showToast(state.lives > beforeLives ? "答对了！+1 颗心" : "答对了！生命已满", true);
+      updateHUD(true);
+      state.gate = null;
+    } else {
+      g.result = "wrong";
+      state.wrong.push(g.word);
+      state.answered.push({ w: g.word, ok: false });
+      state.lastWrong = { word: g.word, meaning: g.meaning };
+      els.question.classList.remove("correct");
+      els.question.classList.add("wrong");
+      const ended = loseLife("wrong");
+      if (!ended) {
+        state.gate = null;
+        state.gatePending = false;
+        state.nextGateAt = state.distance + 220;
+        state.spawnMeter = 0;
+        state.questionHold = 1.15;
+        showToast("答错了，正确答案是 " + g.meaning + " · -1 颗心");
+      }
+    }
+  }
+
+  // ------------------------------------------------------------ spawning
+  // Back to the previous open-road coin logic: one lane, five evenly spaced coins.
+  function spawnCoinLine(lane, z, n) {
+    for (let i = 0; i < n; i++) {
+      state.objects.push({
+        type: "coin", lane, z: z + i * 2.3, prevZ: z + i * 2.3,
+        height: 0, needRoll: false, resolved: false
+      });
+    }
+  }
+
+  // Obstacle reward: jump arc over a low hurdle, low line under a high hurdle.
+  function spawnActionCoins(lane, z, action) {
+    const n = action === "jump" ? 5 : 4;
+    for (let i = 0; i < n; i++) {
+      const offset = (i - (n - 1) / 2) * 2.2;
+      const height = action === "jump"
+        ? .38 + Math.sin((i + 1) / (n + 1) * Math.PI) * .62
+        : 0;
+      state.objects.push({
+        type: "coin", lane, z: z + offset, prevZ: z + offset,
+        height, needRoll: action === "roll", action, resolved: false
+      });
+    }
+  }
+
+  function spawnPattern() {
+    if (state.gate) return;
+    const z = MAX_Z;
+    const lanes = shuffle([0, 1, 2]);
+    const r = Math.random();
+
+    // Empty road: the old straight five-coin line, not a three-lane S.
+    if (r < 0.16) {
+      spawnCoinLine(lanes[0], z, 5);
+      return;
+    }
+
+    // One low hurdle: coins only above it. Jump to collect.
+    if (r < 0.38) {
+      state.objects.push({ type: "low", lane: lanes[0], z, prevZ: z, resolved: false });
+      spawnActionCoins(lanes[0], z, "jump");
+      return;
+    }
+
+    // One high hurdle: coins only underneath it. Roll to collect.
+    if (r < 0.60) {
+      state.objects.push({ type: "high", lane: lanes[0], z, prevZ: z, resolved: false });
+      spawnActionCoins(lanes[0], z, "roll");
+      return;
+    }
+
+    // Dead-end block row. No coins on the block or on the safe lane.
+    if (r < 0.80) {
+      const count = Math.random() < .55 ? 1 : 2;
+      for (let i = 0; i < count; i++) {
+        state.objects.push({ type: "block", lane: lanes[i], z, prevZ: z, resolved: false });
+      }
+      return;
+    }
+
+    // Block + action obstacle: coins only on the jump/roll obstacle.
+    if (r < 0.92) {
+      state.objects.push({ type: "block", lane: lanes[0], z, prevZ: z, resolved: false });
+      const t = Math.random() < .5 ? "low" : "high";
+      state.objects.push({ type: t, lane: lanes[1], z, prevZ: z, resolved: false });
+      spawnActionCoins(lanes[1], z, t === "low" ? "jump" : "roll");
+      return;
+    }
+
+    // Two action obstacles: each action lane has its own reward.
+    // The third lane stays safe and deliberately has no free coins.
+    for (let i = 0; i < 2; i++) {
+      const t = Math.random() < .5 ? "low" : "high";
+      state.objects.push({ type: t, lane: lanes[i], z, prevZ: z, resolved: false });
+      spawnActionCoins(lanes[i], z, t === "low" ? "jump" : "roll");
+    }
+  }
+
+  function spawnGap() {
+    return Math.max(17, 28 - state.distance * .003 - state.gateCount * .5);
+  }
+
+  function hasObstaclesAhead() {
+    return state.objects.some(function(o) {
+      return o.type !== "coin" && !o.resolved && o.z > 0 && o.z < MAX_Z;
     });
   }
 
+  // ------------------------------------------------------------ update
+  function updatePlayer(dt) {
+    const diff = player.lane - player.visualLane;
+    player.visualLane += diff * (1 - Math.exp(-dt * 16));
+    if (Math.abs(diff) < .002) player.visualLane = player.lane;
+    player.lean += (diff * .9 - player.lean) * Math.min(1, dt * 10);
+    player.run += dt * 12;
+    if (player.jump > 0 || player.jumpVel !== 0) {
+      player.jumpVel -= 18 * dt;
+      player.jump += player.jumpVel * dt;
+      if (player.jump <= 0) { player.jump = 0; player.jumpVel = 0; }
+    }
+    player.roll = Math.max(0, player.roll - dt);
+  }
+
+  function updateObjects(dt) {
+    for (const o of state.objects) {
+      o.prevZ = o.z;
+      o.z -= state.speed * dt;
+      if (!o.resolved && o.prevZ > HIT_Z && o.z <= HIT_Z) {
+        if (o.type === "coin") {
+          const heightOk = o.height < .3 || player.jump > .2;
+          const rollOk = !o.needRoll || player.roll > .05;
+          if (o.lane === player.lane && heightOk && rollOk) {
+            o.resolved = true;
+            state.coins++;
+            state.score += 5;
+            const p = project(o.z);
+            const x = laneCenter(o.lane, p);
+            burst(x, p.y - 25 - o.height * 50, ["#ffd452", "#fff1a6", "#fff"], 8, 1.2);
+            floatText(x, p.y - 60, "+5", "#b57700");
+            updateHUD();
+          }
+        } else if (o.lane === player.lane) {
+          let safe = false;
+          if (o.type === "low" && player.jump > .22) safe = true;
+          if (o.type === "high" && player.roll > .05) safe = true;
+          if (o.type === "block") safe = false;
+          if (!safe) {
+            o.resolved = true;
+            if (state.invulnerable > 0) continue;
+            const p = project(o.z);
+            burst(laneCenter(o.lane, p), p.y - 28, ["#ff6b6b", "#ffd166", "#fff"], 18);
+            const ended = loseLife("obstacle");
+            if (ended) return;
+            showToast("撞到了！-1 颗心");
+          } else {
+            o.resolved = true;
+          }
+        }
+      }
+    }
+    state.objects = state.objects.filter(function(o) {
+      return o.z > 0 && !(o.type === "coin" && o.resolved);
+    });
+  }
+
+  function update(dt) {
+    if (state.mode === "paused") return;
+    state.time += dt;
+    if (state.mode === "playing") {
+      state.speed = 22 + Math.min(16, state.distance * .012 + state.gateCount * .55);
+      state.distance += state.speed * dt;
+      state.roadOffset += state.speed * dt;
+      state.invulnerable = Math.max(0, state.invulnerable - dt);
+      updatePlayer(dt);
+
+      if (!state.gate) {
+        if (!state.gatePending && state.distance >= state.nextGateAt) {
+          // Stop spawning. Let every obstacle between the player and the
+          // question gate pass first, so the gate has a clean approach.
+          state.gatePending = true;
+          state.spawnMeter = 0;
+        }
+
+        if (state.gatePending) {
+          if (!hasObstaclesAhead()) {
+            state.gatePending = false;
+            spawnGate();
+          }
+        } else {
+          state.spawnMeter += state.speed * dt;
+          if (state.spawnMeter >= spawnGap()) {
+            state.spawnMeter = 0;
+            spawnPattern();
+          }
+        }
+      }
+
+      if (state.gate) {
+        state.gate.z -= state.speed * dt;
+        if (!state.gate.judged && state.gate.z <= HIT_Z) judgeGate();
+        if (state.gate && state.gate.z < -3) state.gate = null;
+      }
+
+      updateObjects(dt);
+      if (state.mode !== "playing") {
+        // game over inside updateObjects; effects still update below
+      } else {
+        updateHUD();
+      }
+
+      if (state.questionHold > 0) {
+        state.questionHold -= dt;
+        if (state.questionHold <= 0 && state.mode === "playing") hideQuestion();
+      }
+    } else if (state.mode === "start") {
+      state.roadOffset += 7 * dt;
+      player.run += dt * 6;
+    } else if (state.mode === "over") {
+      state.overTimer -= dt;
+      if (state.overTimer <= 0 && !state.overShown) showOver();
+    }
+
+    for (const p of state.particles) {
+      p.life -= dt;
+      p.vy += p.gravity * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.rot += p.spin * dt;
+    }
+    state.particles = state.particles.filter(p => p.life > 0);
+    for (const f of state.floaters) {
+      f.life -= dt * .9;
+      f.y -= dt * 46;
+    }
+    state.floaters = state.floaters.filter(f => f.life > 0);
+    state.shake *= Math.exp(-7 * dt);
+    state.flash = Math.max(0, state.flash - dt * 1.6);
+  }
+
+  // ------------------------------------------------------------ game over
+  function endGame(reason) {
+    if (state.mode !== "playing") return;
+    state.mode = "over";
+    state.lives = 0;
+    state.reason = reason;
+    state.overTimer = .72;
+    state.overShown = false;
+    state.shake = 17;
+    state.flash = 1;
+    state.flashColor = "255,82,82";
+    hideToast();
+    els.pauseOverlay.classList.add("hidden");
+    updateHearts();
+    if (!state.committed) {
+      state.committed = true;
+      try {
+        if (window.CognifyPracticeHook) window.CognifyPracticeHook(state.answered || []);
+      } catch (err) {}
+    }
+    if (state.score > state.best) {
+      state.best = state.score;
+      saveBest(state.best);
+    }
+    updateTopBest();
+    els.overTitle.textContent = "这一局结束";
+    if (reason === "wrong") {
+      els.overLead.textContent = "答错了，3 颗心用完了；答错的词会进入今天的复习。";
+      els.overIcon.textContent = "✖";
+    } else {
+      els.overLead.textContent = "撞到障碍了，3 颗心用完了；答错的词会进入今天的复习。";
+      els.overIcon.textContent = "💥";
+    }
+    updateHUD();
+  }
+
+  function showOver() {
+    state.overShown = true;
+    els.finalScore.textContent = String(state.score);
+    els.finalCoins.textContent = String(state.coins);
+    els.finalCorrect.textContent = String(state.correct);
+    els.finalBest.textContent = String(state.best);
+    if (state.lastWrong) {
+      els.reason.textContent = "正确答案：" + state.lastWrong.word + " = " + state.lastWrong.meaning;
+    } else {
+      els.reason.textContent = "提示：低栏要跳，高栏要滚，路障要换道。";
+    }
+    els.overOverlay.classList.remove("hidden");
+    setTimeout(() => {
+      try { els.restartBtn.focus({ preventScroll: true }); } catch (e) {}
+    }, 100);
+  }
+
+  // ------------------------------------------------------------ actions
+  function moveLane(d) {
+    if (state.mode !== "playing") return;
+    player.lane = clamp(player.lane + d, 0, 2);
+  }
+  function jump() {
+    if (state.mode !== "playing") return;
+    if (player.jump > .01) return;
+    player.roll = 0;
+    player.jumpVel = 6.4;
+    player.jump = .001;
+  }
+  function roll() {
+    if (state.mode !== "playing") return;
+    player.roll = .62;
+    if (player.jump > .01) player.jumpVel = -10;
+  }
+
+  function act(name) {
+    if (name === "left") moveLane(-1);
+    else if (name === "right") moveLane(1);
+    else if (name === "up") jump();
+    else if (name === "down") roll();
+  }
+
+  // ------------------------------------------------------------ effects
+  function burst(x, y, colors, count, scale) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * TAU;
+      const sp = 60 + Math.random() * 190;
+      state.particles.push({
+        x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 80,
+        gravity: 500, life: .5 + Math.random() * .6, max: 1.1,
+        size: (3 + Math.random() * 5) * (scale || 1),
+        color: colors[rand(0, colors.length - 1)],
+        rot: Math.random() * TAU, spin: (Math.random() - .5) * 14,
+        circle: Math.random() < .35
+      });
+    }
+  }
+  function floatText(x, y, text, color) {
+    state.floaters.push({ x, y, text, color, life: 1, max: 1, size: 26 });
+  }
+
+  // ------------------------------------------------------------ drawing
+  function drawSky() {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "#a9e2ff");
+    g.addColorStop(.58, "#d5f3ff");
+    g.addColorStop(1, "#f2fcff");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    const sunX = W * .82, sunY = Math.max(58, horizonY * .58), sunR = clamp(Math.min(W, H) * .08, 26, 62);
+    const glow = ctx.createRadialGradient(sunX, sunY, 1, sunX, sunY, sunR * 2.7);
+    glow.addColorStop(0, "rgba(255,245,160,.78)");
+    glow.addColorStop(.5, "rgba(255,241,170,.22)");
+    glow.addColorStop(1, "rgba(255,241,170,0)");
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(sunX, sunY, sunR * 2.7, 0, TAU); ctx.fill();
+    ctx.fillStyle = "rgba(255,247,180,.9)";
+    ctx.beginPath(); ctx.arc(sunX, sunY, sunR, 0, TAU); ctx.fill();
+
+    for (const c of CLOUDS) {
+      const span = W + 280;
+      const x = ((c.x * span + state.time * c.v) % span) - 140;
+      const y = 22 + c.y * Math.max(40, horizonY - 35);
+      drawCloud(x, y, c.s, c.a);
+    }
+
+    ctx.save();
+    ctx.fillStyle = "rgba(154,228,219,.38)";
+    ctx.beginPath();
+    ctx.moveTo(0, horizonY + 5);
+    ctx.bezierCurveTo(W * .13, horizonY - 50, W * .3, horizonY + 8, W * .5, horizonY - 18);
+    ctx.bezierCurveTo(W * .7, horizonY - 46, W * .86, horizonY + 8, W, horizonY - 15);
+    ctx.lineTo(W, horizonY + 35); ctx.lineTo(0, horizonY + 35); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "rgba(196,242,237,.58)";
+    ctx.beginPath();
+    ctx.moveTo(0, horizonY + 8);
+    ctx.bezierCurveTo(W * .17, horizonY - 20, W * .35, horizonY + 13, W * .58, horizonY - 9);
+    ctx.bezierCurveTo(W * .78, horizonY - 26, W * .92, horizonY + 12, W, horizonY);
+    ctx.lineTo(W, horizonY + 35); ctx.lineTo(0, horizonY + 35); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawCloud(x, y, s, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = "#fff";
+    ctx.beginPath();
+    ctx.arc(x, y, 22 * s, 0, TAU);
+    ctx.arc(x + 27 * s, y - 11 * s, 30 * s, 0, TAU);
+    ctx.arc(x + 60 * s, y - 1 * s, 21 * s, 0, TAU);
+    ctx.arc(x + 32 * s, y + 11 * s, 23 * s, 0, TAU);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function roadHalf(z) {
+    const t = clamp(1 - z / MAX_Z, 0, 1.4);
+    return laneSep * (0.04 + 1.62 * Math.pow(t, 1.15));
+  }
+
+  function drawRoad() {
+    const cx = W / 2;
+    const left = [], right = [];
+    for (let z = -28; z <= 100; z += 4) {
+      const p = project(z);
+      const h = roadHalf(z);
+      left.push([cx - h, p.y]);
+      right.push([cx + h, p.y]);
+    }
+
+    ctx.save();
+    ctx.shadowColor = "rgba(35,137,178,.18)";
+    ctx.shadowBlur = 22;
+    ctx.shadowOffsetY = 9;
+    ctx.beginPath();
+    ctx.moveTo(left[0][0], left[0][1]);
+    for (let i = 1; i < left.length; i++) ctx.lineTo(left[i][0], left[i][1]);
+    for (let i = right.length - 1; i >= 0; i--) ctx.lineTo(right[i][0], right[i][1]);
+    ctx.closePath();
+    const roadGrad = ctx.createLinearGradient(0, horizonY, 0, H);
+    roadGrad.addColorStop(0, "#ffffff");
+    roadGrad.addColorStop(.7, "#fbffff");
+    roadGrad.addColorStop(1, "#eefbff");
+    ctx.fillStyle = roadGrad;
+    ctx.fill();
+    ctx.restore();
+
+    // side rails
+    for (const side of [left, right]) {
+      ctx.beginPath();
+      ctx.moveTo(side[0][0], side[0][1]);
+      for (let i = 1; i < side.length; i++) ctx.lineTo(side[i][0], side[i][1]);
+      ctx.strokeStyle = "rgba(57,154,193,.20)";
+      ctx.lineWidth = 14;
+      ctx.stroke();
+      ctx.strokeStyle = "#8ddff6";
+      ctx.lineWidth = 7;
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,.9)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // moving cross bands
+    for (let i = 0; i < 12; i++) {
+      let z = ((i * 8 - state.roadOffset * .7) % 96 + 96) % 96;
+      const p1 = project(z);
+      const p2 = project(z + 2.4);
+      const h1 = roadHalf(z), h2 = roadHalf(z + 2.4);
+      ctx.beginPath();
+      ctx.moveTo(cx - h1, p1.y);
+      ctx.lineTo(cx + h1, p1.y);
+      ctx.lineTo(cx + h2, p2.y);
+      ctx.lineTo(cx - h2, p2.y);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(176,228,246,.18)";
+      ctx.fill();
+    }
+
+    // lane dashes
+    for (const side of [-.5, .5]) {
+      for (let i = 0; i < 15; i++) {
+        const z = ((i * 7 - state.roadOffset * 1.1) % 96 + 96) % 96;
+        const z1 = z + 2.5;
+        const p0 = project(z), p1 = project(z1);
+        const x0 = cx + side * p0.x;
+        const x1 = cx + side * p1.x;
+        ctx.beginPath();
+        ctx.moveTo(x0, p0.y);
+        ctx.lineTo(x1, p1.y);
+        ctx.strokeStyle = "rgba(92,181,221,.52)";
+        ctx.lineWidth = Math.max(1, 1 + 3.2 * p0.t);
+        ctx.stroke();
+      }
+    }
+
+    // roadside posts
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 9; i++) {
+        const z = ((i * 10 - state.roadOffset * .8) % 90 + 90) % 90;
+        if (z < 1) continue;
+        const p = project(z);
+        const x = cx + side * roadHalf(z);
+        const h = 3 + 18 * p.t;
+        const w = Math.max(1.4, 1 + 3.8 * p.t);
+        ctx.fillStyle = "rgba(38,122,158,.32)";
+        roundRect(x - w / 2, p.y - h, w, h, w / 2); ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,.82)";
+        roundRect(x - w * .27, p.y - h * .95, w * .54, Math.max(1, h * .16), w * .2); ctx.fill();
+      }
+    }
+
+    // side grass strips / trees
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 5; i++) {
+        const z = ((i * 20 - state.roadOffset * .5) % 100 + 100) % 100;
+        if (z < 8) continue;
+        const p = project(z);
+        const x = cx + side * (roadHalf(z) + laneSep * .55 * p.t);
+        drawTree(x, p.y, p.t, .7 + .3 * p.t);
+      }
+    }
+  }
+
+  function drawTree(x, baseY, t, s) {
+    const h = 25 * s + 58 * s * t;
+    if (h < 4) return;
+    ctx.save();
+    ctx.fillStyle = "rgba(66,146,122,.35)";
+    roundRect(x - 2 * s, baseY - h * .58, 4 * s, h * .58, 2 * s); ctx.fill();
+    ctx.fillStyle = "rgba(89,189,147,.55)";
+    ctx.beginPath();
+    ctx.arc(x, baseY - h * .68, 12 * s + 16 * s * t, 0, TAU);
+    ctx.arc(x - 11 * s * t, baseY - h * .52, 8 * s + 10 * s * t, 0, TAU);
+    ctx.arc(x + 12 * s * t, baseY - h * .53, 8 * s + 10 * s * t, 0, TAU);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawCoin(o) {
+    if (o.resolved) return;
+    const p = project(o.z);
+    if (p.y < horizonY || p.y > H + 40) return;
+    const x = laneCenter(o.lane, p);
+    const y = p.y - 22 * p.scale - (o.height || 0) * 70 * p.scale;
+    const r = Math.max(2.5, 11 * p.scale);
+    ctx.save();
+    ctx.fillStyle = "rgba(35,115,150,.16)";
+    ctx.beginPath(); ctx.ellipse(x, p.y + 2, r * 1.2, r * .35, 0, 0, TAU); ctx.fill();
+    const spin = Math.sin(state.time * 7 + o.z * .1);
+    ctx.translate(x, y);
+    ctx.scale(Math.max(.2, Math.abs(spin)), 1);
+    const g = ctx.createLinearGradient(0, -r, 0, r);
+    g.addColorStop(0, "#fff4a8"); g.addColorStop(.45, "#ffd34e"); g.addColorStop(1, "#e39a00");
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fill();
+    ctx.strokeStyle = "#d58a00"; ctx.lineWidth = Math.max(1, r * .12); ctx.stroke();
+    ctx.strokeStyle = "rgba(255,255,255,.8)"; ctx.lineWidth = Math.max(1, r * .12);
+    ctx.beginPath(); ctx.arc(-r * .18, -r * .18, r * .48, 0, TAU); ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawObstacle(o) {
+    const p = project(o.z);
+    if (p.y < horizonY || p.y > H + 80) return;
+    const cx = laneCenter(o.lane, p);
+    const scale = p.scale;
+    const w = laneSep * .68 * scale;
+    const base = p.y;
+
+    ctx.save();
+    ctx.fillStyle = "rgba(25,105,140,.17)";
+    ctx.beginPath(); ctx.ellipse(cx, base + 2, w * .6, Math.max(2, w * .12), 0, 0, TAU); ctx.fill();
+
+    if (o.type === "low") {
+      const h = Math.max(2, 20 * scale);
+      const barH = Math.max(2, 8 * scale);
+      ctx.fillStyle = "#46515a";
+      roundRect(cx - w * .52, base - h - barH * .4, Math.max(1.5, w * .07), h + barH * .4, 2); ctx.fill();
+      roundRect(cx + w * .45, base - h - barH * .4, Math.max(1.5, w * .07), h + barH * .4, 2); ctx.fill();
+      ctx.fillStyle = "#ffcf3e";
+      roundRect(cx - w * .56, base - h, w * 1.12, barH, barH * .35); ctx.fill();
+      ctx.save();
+      ctx.beginPath(); ctx.rect(cx - w * .56, base - h, w * 1.12, barH); ctx.clip();
+      ctx.strokeStyle = "#25333a"; ctx.lineWidth = Math.max(1, barH * .42);
+      for (let i = -3; i < 8; i++) {
+        ctx.beginPath(); ctx.moveTo(cx - w * .56 + i * barH * .9, base - h + barH);
+        ctx.lineTo(cx - w * .56 + i * barH * .9 + barH, base - h); ctx.stroke();
+      }
+      ctx.restore();
+      if (scale > .45) {
+        ctx.fillStyle = "#fff"; ctx.font = `900 ${Math.max(7, 9 * scale)}px "Trebuchet MS",sans-serif`;
+        ctx.textAlign = "center"; ctx.fillText("JUMP", cx, base - h - barH * .9);
+      }
+    } else if (o.type === "high") {
+      const h = Math.max(5, 58 * scale);
+      const barH = Math.max(3, 13 * scale);
+      ctx.fillStyle = "#54606a";
+      roundRect(cx - w * .55, base - h, Math.max(2, w * .08), h, 2); ctx.fill();
+      roundRect(cx + w * .47, base - h, Math.max(2, w * .08), h, 2); ctx.fill();
+      ctx.fillStyle = "#ef5d5d";
+      roundRect(cx - w * .65, base - h, w * 1.3, barH, barH * .3); ctx.fill();
+      ctx.fillStyle = "#fff";
+      if (scale > .38) {
+        ctx.font = `900 ${Math.max(7, 10 * scale)}px "Trebuchet MS",sans-serif`;
+        ctx.textAlign = "center";
+        ctx.fillText("ROLL", cx, base - h + barH * .74);
+      }
+    } else {
+      const h = Math.max(10, 54 * scale);
+      const d = w * .16;
+      ctx.fillStyle = "#8b3b2f";
+      ctx.beginPath();
+      ctx.moveTo(cx - w * .5, base); ctx.lineTo(cx + w * .5, base);
+      ctx.lineTo(cx + w * .5 - d, base - h); ctx.lineTo(cx - w * .5 + d, base - h);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#bd5b42";
+      ctx.beginPath();
+      ctx.moveTo(cx - w * .5 + d, base - h);
+      ctx.lineTo(cx + w * .5 - d, base - h);
+      ctx.lineTo(cx + w * .55, base - h - d * .5);
+      ctx.lineTo(cx - w * .55, base - h - d * .5);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "#6c2b22"; ctx.lineWidth = Math.max(1, w * .025);
+      for (let i = 1; i < 3; i++) {
+        const yy = base - h * i / 3;
+        ctx.beginPath(); ctx.moveTo(cx - w * .5 + d * i / 3, yy); ctx.lineTo(cx + w * .5 - d * i / 3, yy); ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawGate(g) {
+    const p = project(g.z);
+    if (p.y < horizonY - 20 || p.y > H + 100) return;
+    const width = Math.min(laneSep * .9, H * .23) * p.scale;
+    const height = width * 1.22;
+    const appear = clamp((g.z - 1) / 8, 0, 1);
+    if (appear <= .01) return;
+    for (let lane = 0; lane < 3; lane++) {
+      const cx = laneCenter(lane, p);
+      const selected = g.judged && lane === player.lane;
+      const isWrong = selected && g.result === "wrong";
+      const isCorrect = g.judged && lane === g.correctLane;
+      drawAnswerDoor(cx, p.y, width, height, String(g.answers[lane]), g, lane, appear, isWrong, isCorrect);
+    }
+  }
+
+  function drawAnswerDoor(cx, baseY, w, h, text, g, lane, alpha, wrong, correct) {
+    if (w < 2) return;
+    const x = cx - w / 2, y = baseY - h;
+    const post = Math.max(1.2, w * .055);
+    const beam = Math.max(1.4, h * .085);
+    const frame = wrong ? "#e65353" : correct ? "#25b879" : "#58c2e8";
+    const dark = wrong ? "#8e2626" : correct ? "#0b6c46" : "#286f8e";
+    const signX = x + post * 1.4, signY = y + beam * 1.2;
+    const signW = w - post * 2.8, signH = h - beam * 1.2 - h * .09;
+    if (signW < 2) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = "rgba(30,118,155,.15)";
+    ctx.beginPath(); ctx.ellipse(cx, baseY, w * .58, Math.max(2, w * .09), 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = dark;
+    roundRect(x + w * .03, y + h * .025, w, beam, beam * .4); ctx.fill();
+    roundRect(x + w * .03, y + h * .025, post, h, post * .4); ctx.fill();
+    roundRect(x + w * .97 - post, y + h * .025, post, h, post * .4); ctx.fill();
+    roundRect(signX, signY, signW, signH, Math.max(2, signW * .08));
+    const sg = ctx.createLinearGradient(0, signY, 0, signY + signH);
+    if (wrong) { sg.addColorStop(0, "#fff1f1"); sg.addColorStop(1, "#ffb9b9"); }
+    else if (correct) { sg.addColorStop(0, "#effff7"); sg.addColorStop(1, "#a7f2cc"); }
+    else { sg.addColorStop(0, "rgba(243,254,255,.98)"); sg.addColorStop(1, "rgba(148,231,250,.96)"); }
+    ctx.fillStyle = sg; ctx.fill();
+    ctx.strokeStyle = wrong ? "#f05b5b" : correct ? "#48d695" : "#c4f5ff";
+    ctx.lineWidth = Math.max(1, w * .018); ctx.stroke();
+    ctx.fillStyle = wrong ? "#a11f1f" : correct ? "#075c3c" : "#0b3e5e";
+    let fs = Math.max(8, Math.min(signH * .62, signW * .6));
+    ctx.font = `900 ${fs}px "Trebuchet MS","Arial Rounded MT Bold",sans-serif`;
+    while (ctx.measureText(text).width > signW * .84 && fs > 7) {
+      fs -= 1; ctx.font = `900 ${fs}px "Trebuchet MS","Arial Rounded MT Bold",sans-serif`;
+    }
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(text, cx, signY + signH * .53);
+    ctx.fillStyle = frame;
+    roundRect(x, y, w, beam, beam * .4); ctx.fill();
+    roundRect(x, y, post, h, post * .4); ctx.fill();
+    roundRect(x + w - post, y, post, h, post * .4); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.72)";
+    ctx.lineWidth = Math.max(.8, beam * .14);
+    ctx.beginPath(); ctx.moveTo(x + post * 1.5, y + beam * .28); ctx.lineTo(x + w - post * 1.5, y + beam * .28); ctx.stroke();
+    if (correct) {
+      ctx.fillStyle = "#ffe875";
+      ctx.font = `900 ${Math.max(10, w * .22)}px "Trebuchet MS",sans-serif`;
+      ctx.fillText("✓", cx, y - h * .03);
+    }
+    ctx.restore();
+  }
+
+  function drawPlayer() {
+    const b = clamp(Math.min(laneSep * .38, H * .052), 14, 32);
+    const px = W / 2 + (player.visualLane - 1) * laneSep;
+    const jumpPx = player.jump * H * .12;
+    const rolling = player.roll > .05;
+    const run = player.run;
+    const swing = state.mode === "playing" || state.mode === "start" ? Math.sin(run) : 0;
+    const bob = state.mode === "playing" ? Math.abs(Math.sin(run)) * b * .08 : 0;
+    const tilt = player.lean * .12;
+    const feetY = playerY - jumpPx - bob;
+
+    // shadow
+    ctx.save();
+    ctx.fillStyle = `rgba(37,119,155,${.2 - player.jump * .08})`;
+    ctx.beginPath();
+    ctx.ellipse(px, playerY + b * .04, b * (1.15 - player.jump * .2), b * .3 * (1 - player.jump * .15), 0, 0, TAU);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(px, feetY);
+    ctx.rotate(tilt);
+    if (state.invulnerable > 0 && Math.floor(state.time * 18) % 2 === 0) ctx.globalAlpha = .42;
+    if (rolling) {
+      ctx.translate(0, -b * .8);
+      ctx.scale(1.08, .48);
+      ctx.translate(0, b * .8);
+    }
+
+    // legs
+    drawLeg(-b * .28, -swing, b, "#1c53a8");
+    drawLeg(b * .28, swing, b, "#2a6bd2");
+
+    // back arm
+    drawArm(-b * .52, -swing, b, "#2a6acb");
+
+    const bodyGrad = ctx.createLinearGradient(0, -b * 2.3, 0, -b * .8);
+    bodyGrad.addColorStop(0, "#57a8ff"); bodyGrad.addColorStop(1, "#2f7be6");
+    ctx.fillStyle = bodyGrad;
+    roundRect(-b * .64, -b * 2.28, b * 1.28, b * 1.42, b * .44); ctx.fill();
+    ctx.strokeStyle = "#2468c8"; ctx.lineWidth = Math.max(1, b * .045); ctx.stroke();
+
+    // hood
+    ctx.fillStyle = "#286bcb";
+    ctx.beginPath(); ctx.ellipse(0, -b * 2.22, b * .54, b * .26, 0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.4)"; ctx.lineWidth = Math.max(1, b * .03); ctx.stroke();
+    ctx.strokeStyle = "rgba(255,255,255,.8)"; ctx.lineWidth = Math.max(1, b * .028);
+    ctx.beginPath();
+    ctx.moveTo(-b * .17, -b * 2.16); ctx.quadraticCurveTo(-b * .23, -b * 1.95, -b * .15, -b * 1.87);
+    ctx.moveTo(b * .17, -b * 2.16); ctx.quadraticCurveTo(b * .23, -b * 1.95, b * .15, -b * 1.87); ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,.92)";
+    ctx.font = `900 ${Math.max(7, b * .32)}px "Trebuchet MS",sans-serif`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("M", 0, -b * 1.52);
+
+    drawArm(b * .52, swing, b, "#3b8af2");
+
+    // neck / hair / cap
+    ctx.fillStyle = "#f1bea0"; ctx.fillRect(-b * .13, -b * 2.43, b * .26, b * .17);
+    ctx.fillStyle = "#4a3328";
+    ctx.beginPath(); ctx.arc(0, -b * 2.92, b * .78, 0, TAU); ctx.fill();
+    ctx.fillStyle = "#ffd9b8";
+    ctx.beginPath(); ctx.arc(-b * .76, -b * 2.95, b * .13, 0, TAU); ctx.arc(b * .76, -b * 2.95, b * .13, 0, TAU); ctx.fill();
+    ctx.fillStyle = "#1f63c6";
+    ctx.beginPath();
+    ctx.arc(0, -b * 3.0, b * .81, Math.PI, Math.PI * 2);
+    ctx.lineTo(b * .81, -b * 2.95); ctx.lineTo(-b * .81, -b * 2.95); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#154f9f";
+    roundRect(-b * .71, -b * 3.04, b * 1.42, b * .12, b * .06); ctx.fill();
+    ctx.fillStyle = "#ffd15c";
+    ctx.beginPath(); ctx.arc(0, -b * 3.82, b * .065, 0, TAU); ctx.fill();
+
+    if (state.mode === "over" && state.time) {
+      for (let i = 0; i < 3; i++) {
+        const a = state.time * 5 + i * TAU / 3;
+        ctx.fillStyle = "rgba(255,214,82,.95)";
+        ctx.beginPath(); ctx.arc(Math.cos(a) * b, -b * 3.55 + Math.sin(a) * b * .22, b * .09, 0, TAU); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawLeg(x, swing, b, color) {
+    const footX = x + swing * b * .36;
+    ctx.strokeStyle = color; ctx.lineWidth = b * .32;
+    ctx.beginPath(); ctx.moveTo(x, -b * 1.14); ctx.quadraticCurveTo(x + swing * b * .14, -b * .58, footX, -b * .04); ctx.stroke();
+    ctx.fillStyle = "#ffd15c";
+    ctx.beginPath(); ctx.ellipse(footX, -b * .02, b * .28, b * .14, 0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = "#dca01a"; ctx.lineWidth = Math.max(1, b * .03); ctx.stroke();
+  }
+  function drawArm(x, swing, b, color) {
+    const hx = x + swing * b * .3, hy = -b * 1.24;
+    ctx.strokeStyle = color; ctx.lineWidth = b * .24;
+    ctx.beginPath(); ctx.moveTo(x, -b * 2.02); ctx.quadraticCurveTo(x + swing * b * .2, -b * 1.62, hx, hy); ctx.stroke();
+    ctx.fillStyle = "#ffd9b8";
+    ctx.beginPath(); ctx.arc(hx, hy, b * .12, 0, TAU); ctx.fill();
+  }
+
+  function drawParticles() {
+    for (const p of state.particles) {
+      const a = clamp(p.life / p.max, 0, 1);
+      ctx.save(); ctx.globalAlpha = a; ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      if (p.circle) { ctx.beginPath(); ctx.arc(0, 0, p.size * .5, 0, TAU); ctx.fill(); }
+      else ctx.fillRect(-p.size * .5, -p.size * .35, p.size, p.size * .7);
+      ctx.restore();
+    }
+  }
+  function drawFloaters() {
+    for (const f of state.floaters) {
+      ctx.save(); ctx.globalAlpha = clamp(f.life / f.max, 0, 1);
+      ctx.font = `900 ${f.size}px "Trebuchet MS",sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.lineWidth = 4; ctx.strokeStyle = "rgba(255,255,255,.95)"; ctx.strokeText(f.text, f.x, f.y);
+      ctx.fillStyle = f.color; ctx.fillText(f.text, f.x, f.y); ctx.restore();
+    }
+  }
+
+  function roundRect(x, y, w, h, r) {
+    const rr = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+
+  function render() {
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    const sx = (Math.random() * 2 - 1) * state.shake;
+    const sy = (Math.random() * 2 - 1) * state.shake;
+    ctx.save();
+    ctx.translate(sx, sy);
+    drawSky();
+    drawRoad();
+
+    const drawables = state.objects.slice();
+    if (state.gate) drawables.push({ type: "gate", gate: state.gate, z: state.gate.z });
+    drawables.sort((a, b) => b.z - a.z);
+    for (const d of drawables) {
+      if (d.type === "gate") drawGate(d.gate);
+      else if (d.type === "coin") drawCoin(d);
+      else drawObstacle(d);
+    }
+
+    drawPlayer();
+    drawParticles();
+    drawFloaters();
+    ctx.restore();
+
+    if (state.flash > .002) {
+      ctx.save();
+      ctx.globalAlpha = clamp(state.flash * .4, 0, .4);
+      ctx.fillStyle = `rgb(${state.flashColor})`;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+    const top = ctx.createLinearGradient(0, 0, 0, Math.min(140, H * .2));
+    top.addColorStop(0, "rgba(200,239,255,.32)");
+    top.addColorStop(1, "rgba(200,239,255,0)");
+    ctx.fillStyle = top; ctx.fillRect(0, 0, W, Math.min(140, H * .2));
+  }
+
+  // ------------------------------------------------------------ input
+  window.addEventListener("keydown", (e) => {
+    if (host.classList.contains("closed")) return;
+    if (e.repeat) return;
+    if (e.key === "Escape" || e.key === "Esc") {
+      e.preventDefault();
+      if (state.mode === "playing" || state.mode === "paused") togglePause();
+      else closeGame();
+      return;
+    }
+    const k = e.key;
+    if (k === "ArrowLeft" || k === "a" || k === "A") { e.preventDefault(); act("left"); }
+    else if (k === "ArrowRight" || k === "d" || k === "D") { e.preventDefault(); act("right"); }
+    else if (k === "ArrowUp" || k === "w" || k === "W" || k === " ") { e.preventDefault(); act("up"); }
+    else if (k === "ArrowDown" || k === "s" || k === "S") { e.preventDefault(); act("down"); }
+  });
+
+  let ptr = null;
+  CANVAS.addEventListener("pointerdown", (e) => {
+    if (state.mode !== "playing") return;
+    ptr = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    try { CANVAS.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  }, { passive: false });
+  CANVAS.addEventListener("pointerup", (e) => {
+    if (!ptr || ptr.id !== e.pointerId) return;
+    const dx = e.clientX - ptr.x, dy = e.clientY - ptr.y;
+    ptr = null;
+    const th = clamp(W * .055, 20, 52);
+    if (Math.abs(dx) > th && Math.abs(dx) > Math.abs(dy) * 1.1) act(dx > 0 ? "right" : "left");
+    else if (Math.abs(dy) > th && Math.abs(dy) > Math.abs(dx) * 1.1) act(dy < 0 ? "up" : "down");
+    e.preventDefault();
+  }, { passive: false });
+  CANVAS.addEventListener("pointercancel", () => { ptr = null; });
+
+  root.querySelectorAll(".touch button").forEach(btn => {
+    btn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      act(btn.dataset.act);
+    });
+  });
+
+  els.startBtn.addEventListener("click", startGame);
+  els.restartBtn.addEventListener("click", startGame);
+  els.pauseBtn.addEventListener("click", togglePause);
+  els.resumeBtn.addEventListener("click", resumeGame);
+  els.pauseRestartBtn.addEventListener("click", startGame);
+
+  window.addEventListener("resize", () => {
+    resize();
+  });
+  window.addEventListener("orientationchange", () => setTimeout(resize, 150));
+
+
+  // ------------------------------------------------------------ bank
   function normaliseBank(entries) {
     const out = [];
     const seen = new Set();
@@ -5972,27 +7481,21 @@ render();
   }
 
   function uniqueMeaningCount(entries) {
-    const set = new Set();
-    entries.forEach(function(e) { set.add(e.meaning); });
-    return set.size;
+    return new Set(entries.map(function(e) { return e.meaning; })).size;
   }
 
   function getCognifyBank() {
-    return normaliseBank(bridge.getCognifyBank ? bridge.getCognifyBank() : FALLBACK_BANK);
+    return normaliseBank(bridge.getCognifyBank ? bridge.getCognifyBank(state.scopeCh) : FALLBACK_BANK);
   }
-
   function getCustomBank() {
     return normaliseBank(bridge.getCustomBank ? bridge.getCustomBank() : []);
   }
-
   function getBankSource() {
     return bridge.getBankSource && bridge.getBankSource() === "custom" ? "custom" : "cognify";
   }
-
   function effectiveBankSource(custom) {
     return getBankSource() === "custom" && custom.length >= 3 && uniqueMeaningCount(custom) >= 3 ? "custom" : "cognify";
   }
-
   function bankSnapshot() {
     const custom = getCustomBank();
     if (effectiveBankSource(custom) === "custom") {
@@ -6000,9 +7503,9 @@ render();
     }
     const cognify = getCognifyBank();
     const entries = cognify.length >= 3 && uniqueMeaningCount(cognify) >= 3 ? cognify : FALLBACK_BANK;
-    return { entries: entries, label: "Cognify 词库", source: "cognify", count: entries.length };
+    const label = state.scopeCh != null ? "Cognify 第 " + state.scopeCh + " 卷" : "Cognify 词库";
+    return { entries: entries, label: label, source: "cognify", count: entries.length };
   }
-
   function updateBankUI() {
     const custom = getCustomBank();
     const cognify = getCognifyBank();
@@ -6014,22 +7517,16 @@ render();
     els.customChip.disabled = custom.length < 3 || uniqueMeaningCount(custom) < 3;
     els.clearBankBtn.hidden = custom.length === 0;
     els.importBtn.textContent = custom.length ? "重新导入" : "导入 JSON / CSV";
-    els.bankSummary.textContent = (source === "custom" ? "我的题库" : "Cognify 词库") + " · " + (source === "custom" ? custom.length : cognify.length) + " 词";
+    const scopeLabel = state.scopeCh != null ? "Cognify 第 " + state.scopeCh + " 卷" : "Cognify 词库";
+    els.bankSummary.textContent = (source === "custom" ? "我的题库" : scopeLabel) + " · " + (source === "custom" ? custom.length : cognify.length) + " 词";
   }
-
   function setBankStatus(text, kind) {
     els.bankStatus.textContent = text || "";
-    els.bankStatus.classList.toggle("ok", kind === "ok");
     els.bankStatus.classList.toggle("error", kind === "error");
   }
-
   function parseDelimitedRows(text) {
     const firstLine = String(text).split(/\r?\n/, 1)[0] || "";
-    const counts = [
-      [",", (firstLine.match(/,/g) || []).length],
-      ["\t", (firstLine.match(/\t/g) || []).length],
-      [";", (firstLine.match(/;/g) || []).length]
-    ];
+    const counts = [[",", (firstLine.match(/,/g) || []).length], ["\t", (firstLine.match(/\t/g) || []).length], [";", (firstLine.match(/;/g) || []).length]];
     counts.sort(function(a, b) { return b[1] - a[1]; });
     const delimiter = counts[0][1] > 0 ? counts[0][0] : ",";
     const rows = [];
@@ -6038,32 +7535,21 @@ render();
       const ch = text[i];
       if (quoted) {
         if (ch === '"') {
-          if (text[i + 1] === '"') { field += '"'; i++; }
-          else quoted = false;
-        } else {
-          field += ch;
-        }
-      } else if (ch === '"') {
-        quoted = true;
-      } else if (ch === delimiter) {
-        row.push(field); field = "";
-      } else if (ch === "\n") {
-        row.push(field); rows.push(row); row = []; field = "";
-      } else if (ch !== "\r") {
-        field += ch;
-      }
+          if (text[i + 1] === '"') { field += '"'; i++; } else quoted = false;
+        } else field += ch;
+      } else if (ch === '"') quoted = true;
+      else if (ch === delimiter) { row.push(field); field = ""; }
+      else if (ch === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+      else if (ch !== "\r") field += ch;
     }
     if (field || row.length) { row.push(field); rows.push(row); }
     return rows.filter(function(r) { return r.some(function(c) { return String(c).trim(); }); });
   }
-
   function isBankHeader(row) {
     const a = String(row[0] || "").trim().toLowerCase();
     const b = String(row[1] || "").trim().toLowerCase();
-    return /^(word|english|en|term|prompt|question|单词|英文|词汇)$/.test(a) &&
-           /^(meaning|zh|cn|chinese|translation|answer|definition|中文|意思|解释|翻译)$/.test(b);
+    return /^(word|english|en|term|prompt|question|单词|英文|词汇)$/.test(a) && /^(meaning|zh|cn|chinese|translation|answer|definition|中文|意思|解释|翻译)$/.test(b);
   }
-
   function jsonBankEntries(data) {
     let items = null;
     if (Array.isArray(data)) items = data;
@@ -6086,7 +7572,6 @@ render();
       return null;
     });
   }
-
   function parseImportedBank(text, fileName) {
     const trimmed = String(text || "").replace(/^\uFEFF/, "").trim();
     if (!trimmed) throw new Error("文件是空的");
@@ -6106,1106 +7591,47 @@ render();
     if (uniqueMeaningCount(clean) < 3) throw new Error("中文意思至少要有 3 个不同选项");
     return clean;
   }
-
-  async function importBankFile(file) {
+  function importBankFile(file) {
     if (!file) return;
-    if (file.size > 1.5 * 1024 * 1024) {
-      setBankStatus("文件太大（上限 1.5MB）", "error");
-      els.fileInput.value = "";
-      return;
-    }
+    if (file.size > 1.5 * 1024 * 1024) { setBankStatus("文件太大（上限 1.5MB）", "error"); els.fileInput.value = ""; return; }
     setBankStatus("正在读取题库…", "");
-    try {
-      let text;
-      if (typeof file.text === "function") {
-        text = await file.text();
-      } else {
-        text = await new Promise(function(resolve, reject) {
-          const reader = new FileReader();
-          reader.onload = function() { resolve(String(reader.result || "")); };
-          reader.onerror = function() { reject(new Error("读取文件失败")); };
-          reader.readAsText(file);
-        });
-      }
-      const entries = parseImportedBank(text, file.name);
-      const count = bridge.setCustomBank ? bridge.setCustomBank(entries) : 0;
-      if (bridge.setBankSource) bridge.setBankSource("custom");
-      updateBankUI();
-      els.bankDetails.open = true;
-      setBankStatus("已导入 " + count + " 个单词。下一局使用「我的题库」。", "ok");
-    } catch (err) {
-      setBankStatus(err && err.message ? err.message : "导入失败，请检查文件格式。", "error");
-      els.bankDetails.open = true;
-    } finally {
-      els.fileInput.value = "";
-    }
-  }
-
-  function createQuestion(bank) {
-    const entries = bank && bank.length ? bank : FALLBACK_BANK;
-    let entry = entries[randInt(0, entries.length - 1)];
-    for (let i = 0; i < 10 && entries.length > 1; i++) {
-      if (entry.word !== state.lastWord) break;
-      entry = entries[randInt(0, entries.length - 1)];
-    }
-    state.lastWord = entry.word;
-
-    const options = [entry.meaning];
-    const pool = shuffle(entries.filter(function(e) {
-      return e.word !== entry.word && e.meaning !== entry.meaning;
-    }));
-    for (let i = 0; i < pool.length && options.length < 3; i++) {
-      if (options.indexOf(pool[i].meaning) < 0) options.push(pool[i].meaning);
-    }
-    let guard = 0;
-    while (options.length < 3 && guard < 30) {
-      guard++;
-      const fallback = FALLBACK_BANK[randInt(0, FALLBACK_BANK.length - 1)].meaning;
-      if (options.indexOf(fallback) < 0) options.push(fallback);
-    }
-
-    const answers = shuffle(options.slice(0, 3));
-    return {
-      word: entry.word,
-      meaning: entry.meaning,
-      answers: answers,
-      correctLane: answers.indexOf(entry.meaning)
+    const reader = new FileReader();
+    reader.onload = function() {
+      try {
+        const entries = parseImportedBank(String(reader.result || ""), file.name);
+        if (bridge.setCustomBank) bridge.setCustomBank(entries);
+        if (bridge.setBankSource) bridge.setBankSource("custom");
+        updateBankUI();
+        setBankStatus("已导入 " + entries.length + " 个词，下一局使用我的题库。", "ok");
+      } catch (err) {
+        setBankStatus(err.message || "导入失败", "error");
+      } finally { els.fileInput.value = ""; }
     };
+    reader.onerror = function() { setBankStatus("读取失败", "error"); els.fileInput.value = ""; };
+    reader.readAsText(file, "utf-8");
   }
 
-  function announce(text) {
-    els.live.textContent = "";
-    window.setTimeout(() => {
-      els.live.textContent = text;
-    }, 30);
-  }
-
-  function updateHUD(pop) {
-    els.score.textContent = String(state.score);
-    els.best.textContent = String(Math.max(state.best, state.score));
-    els.level.textContent = state.bankLabel || "Cognify 词库";
-    els.level.title = els.level.textContent;
-
-    if (pop) {
-      els.score.classList.remove("pop");
-      void els.score.offsetWidth;
-      els.score.classList.add("pop");
-    }
-  }
-
-  function showQuestion(question) {
-    const word = String(question.word);
-    els.question.innerHTML =
-      `<span class="mg-word">${escapeHtml(word)}</span>` +
-      `<span class="mg-prompt-sub">选出正确的中文意思</span>`;
-    els.question.classList.toggle("long-word", Array.from(word).length > 14);
-    els.question.classList.remove("correct", "wrong");
-    els.question.classList.add("show");
-    els.question.setAttribute("aria-hidden", "false");
-    els.question.setAttribute("aria-label", "英文单词 " + word + "，请选出正确的中文意思");
-  }
-
-  function hideQuestion() {
-    els.question.classList.remove("show", "correct", "wrong", "long-word");
-    els.question.setAttribute("aria-hidden", "true");
-    els.question.removeAttribute("aria-label");
-  }
-
-  function resetToStart() {
-    state.mode = "start";
-    state.lane = 1;
-    state.visualLane = 1;
-    state.lean = 0;
-    state.score = 0;
-    state.correct = 0;
-    state.wrong = [];
-    state.answered = [];
-    state.gates = 0;
-    state.gate = null;
-    state.gateDelay = 1.1;
-    state.questionHold = 0;
-    state.scrollPhase = 0;
-    state.shake = 0;
-    state.flash = 0;
-    state.particles.length = 0;
-    state.floaters.length = 0;
-    state.playerHit = 0;
-    state.overTimer = 0;
-    state.overShown = false;
-    state.best = loadBest();
-
-    hideQuestion();
-    els.overOverlay.classList.add("hidden");
-    els.startOverlay.classList.remove("hidden");
-    els.answerHint.textContent = "";
-    updateHUD();
-  }
-
-  function startGame() {
-    const snapshot = bankSnapshot();
-    state.bank = snapshot.entries;
-    state.bankLabel = snapshot.label;
-    state.bankSource = snapshot.source;
-    state.lastWord = "";
-    state.mode = "playing";
-    state.lane = 1;
-    state.visualLane = 1;
-    state.lean = 0;
-    state.score = 0;
-    state.correct = 0;
-    state.wrong = [];
-    state.answered = [];
-    state.gates = 0;
-    state.gate = null;
-    state.gateDelay = 1.05;
-    state.questionHold = 0;
-    state.scrollPhase = 0;
-    state.shake = 0;
-    state.flash = 0;
-    state.particles.length = 0;
-    state.floaters.length = 0;
-    state.playerHit = 0;
-    state.overTimer = 0;
-    state.overShown = false;
-
-    hideQuestion();
-    updateHUD(true);
-    els.startOverlay.classList.add("hidden");
-    els.overOverlay.classList.add("hidden");
-    els.answerHint.textContent = "";
-
-    if (document.activeElement && typeof document.activeElement.blur === "function") {
-      document.activeElement.blur();
-    }
-    announce("游戏开始。当前题库：" + state.bankLabel + "。用左右方向键或滑动切换跑道。");
-  }
-
-  function finishRun() {
-    try {
-      if (window.CognifyPracticeHook) window.CognifyPracticeHook(state.answered || []);
-    } catch (err) {}
-    state.mode = "over";
-    state.overTimer = 0.7;
-    state.overShown = false;
-    state.playerHit = 1;
-    state.shake = 17;
-    state.flash = 1;
-    state.flashColor = "255, 82, 82";
-
-    if (state.score > state.best) {
-      state.best = state.score;
-      saveBest(state.best);
-    }
-    updateHUD();
-    announce("游戏结束，得分 " + state.score + " 分。");
-  }
-
-  function showOverScreen() {
-    state.overShown = true;
-    els.finalScore.textContent = String(state.score);
-    els.correctCount.textContent = String(state.correct);
-    els.finalBest.textContent = String(state.best);
-
-    let scheduled = 0;
-    try {
-      scheduled = window.CognifyReviewHook ? window.CognifyReviewHook(state.wrong || []) : 0;
-    } catch (err) {
-      scheduled = 0;
-    }
-
-    if (state.gate) {
-      els.answerHint.textContent = `正确答案：${state.gate.word} = ${state.gate.meaning}`;
-    } else {
-      els.answerHint.textContent = "";
-    }
-    if (scheduled > 0) {
-      els.answerHint.textContent += ` · 已把答错的 ${scheduled} 个词排进今天的复习`;
-    }
-
-    els.overOverlay.classList.remove("hidden");
-    window.setTimeout(() => {
-      try { els.restartBtn.focus({ preventScroll: true }); } catch (err) {}
-    }, 120);
-  }
-
-  function spawnGate() {
-    const question = createQuestion(state.bank);
-    state.gate = {
-      ...question,
-      z: 0,
-      speed: 0.16 + Math.min(0.03, state.correct * 0.0025),
-      judged: false,
-      result: null,
-      fade: 0
-    };
-    state.questionHold = 0;
-    showQuestion(state.gate);
-  }
-
-  function judgeGate() {
-    const gate = state.gate;
-    if (!gate || gate.judged) return;
-
-    gate.judged = true;
-    const chosenAnswer = gate.answers[state.lane];
-    const isCorrect = chosenAnswer === gate.meaning;
-    const p = project(gate.z);
-    const laneX = W / 2 + (state.lane - 1) * laneSep;
-    const gateW = Math.min(laneSep * 0.94, H * 0.25, 215) * Math.min(1, p.scale * 1.22);
-    const hitY = p.y - Math.min(64, gateW * 0.48);
-
-    if (isCorrect) {
-      gate.result = "correct";
-      gate.fade = 0;
-      state.score += 10;
-      state.correct += 1;
-      state.answered.push({w: gate.word, ok: true});
-      state.gates = (state.gates||0) + 1;
-      if (state.score > state.best) {
-        state.best = state.score;
-        saveBest(state.best);
-      }
-      state.shake = 6;
-      state.flash = 0.38;
-      state.flashColor = "108, 231, 169";
-      state.questionHold = 0.86;
-
-      burst(laneX, hitY, ["#34d399", "#ffd166", "#60a5fa", "#f472b6", "#ffffff"], 26, gateW);
-      state.floaters.push({
-        x: laneX,
-        y: hitY - Math.min(70, H * 0.08),
-        text: "+10",
-        color: "#0b9b68",
-        life: 1,
-        maxLife: 1,
-        size: clamp(gateW * 0.5, 25, 46)
-      });
-
-      els.question.classList.remove("wrong");
-      els.question.classList.add("correct");
-      updateHUD(true);
-      announce("答对了，加十分。目前得分 " + state.score + " 分。");
-    } else {
-      gate.result = "wrong";
-      gate.fade = 0;
-      state.wrong.push(gate.word);
-      state.answered.push({w: gate.word, ok: false});
-      state.gates = (state.gates||0) + 1;
-      state.questionHold = 0;
-      burst(laneX, hitY, ["#ff6b6b", "#ffd166", "#ffffff", "#ff9f43"], 28, gateW);
-      els.question.classList.remove("correct");
-      els.question.classList.add("wrong");
-      state.questionHold = 0.8;
-      announce("答错了。" + gate.word + " 的正确意思是「" + gate.meaning + "」。游戏结束。");
-    }
-  }
-
-  function moveLane(direction) {
-    if (state.mode !== "playing") return;
-    const next = clamp(state.lane + direction, 0, 2);
-    if (next === state.lane) return;
-    state.lane = next;
-  }
-
-  function burst(x, y, colors, count, doorWidth) {
-    const spread = clamp(doorWidth * 0.65, 22, 90);
-    for (let i = 0; i < count; i++) {
-      const angle = Math.random() * TAU;
-      const speed = 85 + Math.random() * 240;
-      state.particles.push({
-        x: x + (Math.random() - 0.5) * spread,
-        y: y + (Math.random() - 0.5) * spread * 0.7,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 150,
-        gravity: 720,
-        life: 0.55 + Math.random() * 0.6,
-        maxLife: 1.15,
-        size: 3 + Math.random() * 6,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        rotation: Math.random() * TAU,
-        spin: (Math.random() - 0.5) * 15,
-        shape: Math.random() < 0.3 ? "circle" : "rect"
-      });
-    }
-  }
-
-  function update(dt) {
-    state.time += dt;
-    state.runPhase += dt * (state.mode === "playing" ? 11.5 : state.mode === "over" ? 2.5 : 5.5);
-
-    const diff = state.lane - state.visualLane;
-    state.lean += (diff * 0.9 - state.lean) * Math.min(1, dt * 10);
-    state.visualLane += diff * (1 - Math.exp(-dt * 16));
-    if (Math.abs(diff) < 0.001) state.visualLane = state.lane;
-
-    if (state.mode === "playing") {
-      state.scrollPhase = (state.scrollPhase + dt * 0.235) % 1;
-
-      if (state.gate) {
-        const gate = state.gate;
-        if (!gate.judged) {
-          gate.z += gate.speed * dt;
-          if (gate.z >= 0.9) judgeGate();
-        } else if (gate.result === "correct") {
-          gate.fade += dt * 4.2;
-          gate.z += dt * 0.15;
-          if (gate.fade >= 1) {
-            state.gate = null;
-            if ((state.gates || 0) >= 10) { finishRun(); }
-            else { state.gateDelay = 0.72; }
-          }
-        } else if (gate.result === "wrong") {
-          gate.fade = (gate.fade || 0) + dt * 3.6;
-          if (gate.fade >= 1) {
-            state.gate = null;
-            if ((state.gates || 0) >= 10) { finishRun(); }
-            else { state.gateDelay = 0.95; }
-          }
-        }
-      } else {
-        state.gateDelay -= dt;
-        if (state.gateDelay <= 0) spawnGate();
-      }
-
-      if (state.questionHold > 0) {
-        state.questionHold -= dt;
-        if (state.questionHold <= 0) hideQuestion();
-      }
-    } else if (state.mode === "start") {
-      state.scrollPhase = (state.scrollPhase + dt * 0.045) % 1;
-    } else if (state.mode === "over") {
-      state.overTimer -= dt;
-      state.playerHit = Math.max(0, state.playerHit - dt * 1.7);
-      if (state.overTimer <= 0 && !state.overShown) showOverScreen();
-    }
-
-    for (const p of state.particles) {
-      p.life -= dt;
-      p.vy += p.gravity * dt;
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
-      p.rotation += p.spin * dt;
-    }
-    state.particles = state.particles.filter((p) => p.life > 0);
-
-    for (const f of state.floaters) {
-      f.life -= dt * 0.95;
-      f.y -= dt * 54;
-    }
-    state.floaters = state.floaters.filter((f) => f.life > 0);
-
-    state.shake *= Math.exp(-7.2 * dt);
-    state.flash = Math.max(0, state.flash - dt * 1.55);
-  }
-
-  function roundRectPath(x, y, w, h, r) {
-    const rr = Math.min(r, w / 2, h / 2);
-    ctx.beginPath();
-    ctx.moveTo(x + rr, y);
-    ctx.arcTo(x + w, y, x + w, y + h, rr);
-    ctx.arcTo(x + w, y + h, x, y + h, rr);
-    ctx.arcTo(x, y + h, x, y, rr);
-    ctx.arcTo(x, y, x + w, y, rr);
-    ctx.closePath();
-  }
-
-  function doorPath(x, y, w, h) {
-    const shoulder = y + h * 0.4;
-    ctx.beginPath();
-    ctx.moveTo(x, h + y);
-    ctx.lineTo(x, shoulder);
-    ctx.bezierCurveTo(x, y + h * 0.12, x + w * 0.16, y, x + w * 0.5, y);
-    ctx.bezierCurveTo(x + w * 0.84, y, x + w, y + h * 0.12, x + w, shoulder);
-    ctx.lineTo(x + w, y + h);
-    ctx.closePath();
-  }
-
-  function drawCloud(x, y, scale, alpha) {
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    ctx.fillStyle = "#ffffff";
-    ctx.beginPath();
-    ctx.arc(x, y, 24 * scale, 0, TAU);
-    ctx.arc(x + 28 * scale, y - 12 * scale, 32 * scale, 0, TAU);
-    ctx.arc(x + 64 * scale, y - 1 * scale, 23 * scale, 0, TAU);
-    ctx.arc(x + 34 * scale, y + 12 * scale, 25 * scale, 0, TAU);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function drawStar(x, y, radius, color) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    for (let i = 0; i < 8; i++) {
-      const r = i % 2 === 0 ? radius : radius * 0.36;
-      const angle = -Math.PI / 2 + i * Math.PI / 4;
-      const px = Math.cos(angle) * r;
-      const py = Math.sin(angle) * r;
-      if (i === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    }
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function drawSky() {
-    const grad = ctx.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0, COLORS.skyTop);
-    grad.addColorStop(0.55, "#cdefff");
-    grad.addColorStop(1, COLORS.skyBottom);
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, H);
-
-    const sunX = W * 0.82;
-    const sunY = Math.max(58, horizonY * 0.52);
-    const sunR = clamp(Math.min(W, H) * 0.1, 29, 70);
-
-    const glow = ctx.createRadialGradient(sunX, sunY, sunR * 0.2, sunX, sunY, sunR * 2.8);
-    glow.addColorStop(0, "rgba(255, 246, 174, 0.72)");
-    glow.addColorStop(0.45, "rgba(255, 242, 164, 0.24)");
-    glow.addColorStop(1, "rgba(255, 242, 164, 0)");
-    ctx.fillStyle = glow;
-    ctx.beginPath();
-    ctx.arc(sunX, sunY, sunR * 2.8, 0, TAU);
-    ctx.fill();
-
-    ctx.fillStyle = "rgba(255, 249, 195, 0.82)";
-    ctx.beginPath();
-    ctx.arc(sunX, sunY, sunR, 0, TAU);
-    ctx.fill();
-
-    for (const c of CLOUDS) {
-      const span = W + 300;
-      const x = ((c.x * span + state.time * c.v) % span) - 150;
-      const y = 24 + c.y * Math.max(40, horizonY - 38);
-      drawCloud(x, y, c.s, c.a);
-    }
-
-    ctx.save();
-    ctx.fillStyle = "rgba(154, 228, 219, 0.42)";
-    ctx.beginPath();
-    ctx.moveTo(0, horizonY + 4);
-    ctx.bezierCurveTo(W * 0.12, horizonY - 46, W * 0.3, horizonY + 8, W * 0.48, horizonY - 22);
-    ctx.bezierCurveTo(W * 0.66, horizonY - 52, W * 0.82, horizonY + 4, W, horizonY - 20);
-    ctx.lineTo(W, horizonY + 40);
-    ctx.lineTo(0, horizonY + 40);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle = "rgba(195, 241, 236, 0.55)";
-    ctx.beginPath();
-    ctx.moveTo(0, horizonY + 7);
-    ctx.bezierCurveTo(W * 0.17, horizonY - 18, W * 0.33, horizonY + 13, W * 0.58, horizonY - 8);
-    ctx.bezierCurveTo(W * 0.76, horizonY - 26, W * 0.9, horizonY + 12, W, horizonY + 1);
-    ctx.lineTo(W, horizonY + 40);
-    ctx.lineTo(0, horizonY + 40);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function drawRoad() {
-    const cx = W / 2;
-    const zMax = 1.03;
-    const steps = 30;
-    const left = [];
-    const right = [];
-
-    for (let i = 0; i <= steps; i++) {
-      const z = (i / steps) * zMax;
-      const p = project(z);
-      const half = roadHalfAt(z);
-      left.push([cx - half, p.y]);
-      right.push([cx + half, p.y]);
-    }
-
-    ctx.save();
-    ctx.shadowColor = "rgba(40, 145, 185, 0.18)";
-    ctx.shadowBlur = 24;
-    ctx.shadowOffsetY = 9;
-
-    ctx.beginPath();
-    ctx.moveTo(left[0][0], left[0][1]);
-    for (let i = 1; i < left.length; i++) ctx.lineTo(left[i][0], left[i][1]);
-    for (let i = right.length - 1; i >= 0; i--) ctx.lineTo(right[i][0], right[i][1]);
-    ctx.closePath();
-
-    const roadGrad = ctx.createLinearGradient(0, horizonY, 0, H);
-    roadGrad.addColorStop(0, COLORS.roadTop);
-    roadGrad.addColorStop(0.7, "#ffffff");
-    roadGrad.addColorStop(1, COLORS.roadBottom);
-    ctx.fillStyle = roadGrad;
-    ctx.fill();
-    ctx.restore();
-
-    for (const side of [left, right]) {
-      ctx.beginPath();
-      ctx.moveTo(side[0][0], side[0][1]);
-      for (let i = 1; i < side.length; i++) ctx.lineTo(side[i][0], side[i][1]);
-      ctx.strokeStyle = COLORS.roadEdge;
-      ctx.lineWidth = 5;
-      ctx.stroke();
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
-      ctx.lineWidth = 1.8;
-      ctx.stroke();
-    }
-
-    const bands = 7;
-    for (let i = 0; i < bands; i++) {
-      const z = (i / bands + state.scrollPhase) % 1;
-      const z1 = Math.min(z + 0.013, 1.02);
-      const p0 = project(z);
-      const p1 = project(z1);
-      const h0 = roadHalfAt(z);
-      const h1 = roadHalfAt(z1);
-
-      ctx.beginPath();
-      ctx.moveTo(cx - h0, p0.y);
-      ctx.lineTo(cx + h0, p0.y);
-      ctx.lineTo(cx + h1, p1.y);
-      ctx.lineTo(cx - h1, p1.y);
-      ctx.closePath();
-      ctx.fillStyle = "rgba(174, 226, 246, 0.25)";
-      ctx.fill();
-    }
-
-    const dashPhase = state.scrollPhase * 1.45;
-    for (const side of [-0.5, 0.5]) {
-      for (let i = 0; i < 12; i++) {
-        let z = ((i / 12 + dashPhase) % 1) * 0.985;
-        if (z > 0.98) z = 0;
-        const z1 = Math.min(z + 0.038, 1.01);
-        const p0 = project(z);
-        const p1 = project(z1);
-        const x0 = cx + side * laneSep * p0.qx;
-        const x1 = cx + side * laneSep * p1.qx;
-
-        ctx.beginPath();
-        ctx.moveTo(x0, p0.y);
-        ctx.lineTo(x1, p1.y);
-        ctx.strokeStyle = COLORS.laneDash;
-        ctx.lineWidth = Math.max(1, 1 + 3.2 * p0.qy);
-        ctx.stroke();
-      }
-    }
-
-    // raised 3D side rails
-    for (const side of [left, right]) {
-      ctx.beginPath();
-      ctx.moveTo(side[0][0], side[0][1]);
-      for (let i = 1; i < side.length; i++) ctx.lineTo(side[i][0], side[i][1]);
-      ctx.strokeStyle = "rgba(48, 153, 192, 0.22)";
-      ctx.lineWidth = 15;
-      ctx.stroke();
-      ctx.strokeStyle = "#9ce7fc";
-      ctx.lineWidth = 7;
-      ctx.stroke();
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
-      ctx.lineWidth = 2.2;
-      ctx.stroke();
-    }
-
-    // moving marker posts make the depth readable
-    for (const side of [-1, 1]) {
-      for (let i = 0; i < 8; i++) {
-        const z = ((i / 8 + state.scrollPhase * 0.9) % 1) * 0.985;
-        if (z < 0.045) continue;
-        const p = project(z);
-        const half = roadHalfAt(z);
-        const x = cx + side * half;
-        const postH = 3 + 18 * p.qy;
-        const postW = Math.max(1.4, 1 + 3.8 * p.qy);
-        ctx.fillStyle = "rgba(31, 119, 157, 0.35)";
-        roundRectPath(x - postW / 2, p.y - postH, postW, postH, postW / 2);
-        ctx.fill();
-        ctx.fillStyle = "rgba(220, 250, 255, 0.9)";
-        roundRectPath(x - postW * 0.28, p.y - postH * 0.96, postW * 0.56, Math.max(1, postH * 0.16), postW * 0.2);
-        ctx.fill();
-        if (p.qy > 0.48) {
-          ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
-          ctx.beginPath();
-          ctx.arc(x, p.y - postH * 0.98, Math.max(1, postW * 0.5), 0, TAU);
-          ctx.fill();
-        }
-      }
-    }
-
-    const sheen = ctx.createLinearGradient(0, horizonY, 0, H);
-    sheen.addColorStop(0, "rgba(255, 255, 255, 0)");
-    sheen.addColorStop(0.7, "rgba(255, 255, 255, 0.34)");
-    sheen.addColorStop(1, "rgba(255, 255, 255, 0)");
-    ctx.fillStyle = sheen;
-    ctx.beginPath();
-    ctx.moveTo(cx - laneSep * 0.16, horizonY);
-    ctx.lineTo(cx + laneSep * 0.16, horizonY);
-    ctx.lineTo(cx + laneSep * 1.35, H);
-    ctx.lineTo(cx - laneSep * 1.35, H);
-    ctx.closePath();
-    ctx.fill();
-  }
-
-  function wrapCanvasLines(text, maxWidth) {
-    const chars = Array.from(String(text));
-    const lines = [];
-    let line = "";
-    for (const ch of chars) {
-      const test = line + ch;
-      if (line && ctx.measureText(test).width > maxWidth) {
-        lines.push(line);
-        line = ch;
-      } else {
-        line = test;
-      }
-    }
-    if (line) lines.push(line);
-    return lines;
-  }
-
-  function drawGateText(text, cx, cy, maxWidth, maxHeight, color) {
-    if (maxWidth < 8 || maxHeight < 8) return;
-    let fontSize = Math.max(7, Math.floor(maxHeight * 0.5));
-    let lines = [];
-    for (; fontSize >= 6; fontSize--) {
-      ctx.font = `900 ${fontSize}px ${FONT_CJK}`;
-      lines = wrapCanvasLines(text, maxWidth);
-      if (lines.length <= 3 && lines.length * fontSize * 1.12 <= maxHeight) break;
-    }
-    if (!lines.length) return;
-    if (lines.length > 3) {
-      lines = lines.slice(0, 3);
-      lines[2] = lines[2].slice(0, Math.max(1, lines[2].length - 1)) + "…";
-    }
-    if (lines.length === 2) {
-      const chars = Array.from(String(text));
-      const half = Math.ceil(chars.length / 2);
-      const balanced = [chars.slice(0, half).join(""), chars.slice(half).join("")];
-      if (balanced[0] && balanced[1] &&
-          ctx.measureText(balanced[0]).width <= maxWidth &&
-          ctx.measureText(balanced[1]).width <= maxWidth) {
-        lines = balanced;
-      }
-    }
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillStyle = color;
-    const lineH = fontSize * 1.12;
-    const startY = cy - (lines.length - 1) * lineH / 2;
-    for (let i = 0; i < lines.length; i++) {
-      ctx.fillText(lines[i], cx, startY + i * lineH);
-    }
-  }
-
-  function drawDoor(cx, baseY, width, height, text, gate, laneIndex, alpha) {
-    if (width < 2 || height < 2 || alpha <= 0.01) return;
-
-    const selected = gate.judged && laneIndex === state.lane;
-    const revealCorrect = gate.judged && gate.result === "wrong" && laneIndex === gate.correctLane;
-    const correct = (selected && gate.result === "correct") || revealCorrect;
-    const wrong = selected && gate.result === "wrong";
-    const x = cx - width / 2;
-    const y = baseY - height;
-    const postW = Math.max(1.2, width * 0.055);
-    const beamH = Math.max(1.4, height * 0.09);
-    const depth = Math.max(1, width * 0.032);
-    const signX = x + postW * 1.35;
-    const signY = y + beamH * 1.2;
-    const signW = width - postW * 2.7;
-    const signH = height - beamH * 1.2 - height * 0.08;
-    if (signW < 2 || signH < 2) return;
-
-    const frame = wrong ? "#e65454" : correct ? "#1eaa6c" : "#57c1e8";
-    const frameHi = wrong ? "#ffc1c1" : correct ? "#a9f3ce" : "#d5f8ff";
-    const frameDark = wrong ? "#8f2727" : correct ? "#0b6d46" : "#256f8f";
-
-    ctx.save();
-    ctx.globalAlpha = alpha;
-
-    // soft light pad on the track
-    const pad = ctx.createRadialGradient(cx, baseY, 0, cx, baseY, width * 0.72);
-    pad.addColorStop(0, wrong ? "rgba(255,110,110,.32)" : correct ? "rgba(88,230,160,.32)" : "rgba(97,204,239,.28)");
-    pad.addColorStop(1, "rgba(97,204,239,0)");
-    ctx.fillStyle = pad;
-    ctx.beginPath();
-    ctx.ellipse(cx, baseY, width * 0.68, Math.max(2, width * 0.12), 0, 0, TAU);
-    ctx.fill();
-
-    // rear frame gives the gate visible depth
-    ctx.fillStyle = frameDark;
-    roundRectPath(x + depth, y + depth, postW, height, postW * 0.45);
-    ctx.fill();
-    roundRectPath(x + width - postW + depth, y + depth, postW, height, postW * 0.45);
-    ctx.fill();
-    roundRectPath(x + depth, y + depth, width, beamH, beamH * 0.4);
-    ctx.fill();
-
-    // translucent answer panel
-    roundRectPath(signX, signY, signW, signH, Math.max(2, signW * 0.07));
-    const signGrad = ctx.createLinearGradient(0, signY, 0, signY + signH);
-    if (wrong) {
-      signGrad.addColorStop(0, "#fff2f2");
-      signGrad.addColorStop(1, "#ffbaba");
-    } else if (correct) {
-      signGrad.addColorStop(0, "#effff7");
-      signGrad.addColorStop(1, "#aaf2ce");
-    } else {
-      signGrad.addColorStop(0, "rgba(240, 254, 255, 0.97)");
-      signGrad.addColorStop(1, "rgba(150, 232, 251, 0.95)");
-    }
-    ctx.fillStyle = signGrad;
-    ctx.fill();
-    ctx.strokeStyle = frameHi;
-    ctx.lineWidth = Math.max(1, width * 0.018);
-    ctx.stroke();
-
-    if (width > 26) {
-      ctx.beginPath();
-      ctx.moveTo(signX + signW * 0.08, signY + signH * 0.18);
-      ctx.lineTo(signX + signW * 0.92, signY + signH * 0.18);
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.72)";
-      ctx.lineWidth = Math.max(1, signH * 0.07);
-      ctx.stroke();
-    }
-
-    drawGateText(
-      text,
-      cx,
-      signY + signH * 0.53,
-      signW * 0.86,
-      signH * 0.76,
-      wrong ? "#a11f1f" : correct ? "#075c3c" : "#0c3d5b"
-    );
-
-    // front frame
-    ctx.fillStyle = frame;
-    ctx.strokeStyle = frameHi;
-    ctx.lineWidth = Math.max(0.8, width * 0.012);
-    roundRectPath(x, y, postW, height, postW * 0.45);
-    ctx.fill();
-    ctx.stroke();
-    roundRectPath(x + width - postW, y, postW, height, postW * 0.45);
-    ctx.fill();
-    ctx.stroke();
-    roundRectPath(x, y, width, beamH, beamH * 0.45);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.7)";
-    ctx.lineWidth = Math.max(0.8, beamH * 0.14);
-    ctx.beginPath();
-    ctx.moveTo(x + postW * 1.4, y + beamH * 0.26);
-    ctx.lineTo(x + width - postW * 1.4, y + beamH * 0.26);
-    ctx.stroke();
-
-    if (width > 20) {
-      ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
-      roundRectPath(x + postW, baseY - Math.max(1, height * 0.035), width - postW * 2, Math.max(1, height * 0.035), 1);
-      ctx.fill();
-    }
-
-    if (width > 38) {
-      ctx.fillStyle = frameHi;
-      ctx.beginPath();
-      ctx.arc(x + postW * 0.5, y + beamH * 0.3, Math.max(1, width * 0.014), 0, TAU);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(x + width - postW * 0.5, y + beamH * 0.3, Math.max(1, width * 0.014), 0, TAU);
-      ctx.fill();
-    }
-
-    if (selected) {
-      roundRectPath(x, y, width, height, Math.max(2, width * 0.02));
-      ctx.strokeStyle = wrong ? "rgba(230, 60, 60, 0.9)" : "rgba(26, 180, 110, 0.9)";
-      ctx.lineWidth = Math.max(1, width * 0.025);
-      ctx.stroke();
-    }
-
-    if (correct) {
-      const sparkle = clamp(1 - gate.fade, 0, 1);
-      drawStar(cx, y - height * 0.1, Math.max(2, width * 0.12 * sparkle), "rgba(255, 236, 117, 0.95)");
-    }
-
-    ctx.restore();
-  }
-
-  function drawGate(gate) {
-    if (!gate) return;
-    const z = gate.z;
-    if (z < 0) return;
-
-    const p = project(z);
-    const appear = clamp((z - 0.012) / 0.13, 0, 1);
-    let alpha = appear;
-    if (gate.judged && gate.result === "correct") {
-      alpha *= clamp(1 - gate.fade, 0, 1);
-    }
-    if (alpha <= 0.01) return;
-
-    const baseWidth = Math.min(laneSep * 0.94, H * 0.25, 215) * Math.min(1, p.scale * 1.22);
-    const baseHeight = baseWidth * 0.84;
-    if (baseWidth < 2) return;
-
-    for (let lane = 0; lane < 3; lane++) {
-      const cx = W / 2 + (lane - 1) * laneSep * p.qx;
-      const bounce = gate.judged ? 0 : Math.sin(state.time * 4.4 + lane * 1.7) * baseHeight * 0.012;
-      drawDoor(cx, p.y + bounce, baseWidth, baseHeight, gate.answers[lane], gate, lane, alpha);
-    }
-  }
-
-  function drawRunnerLeg(hipX, swing, b, color) {
-    const footX = hipX + swing * b * 0.35;
-    const footY = -b * 0.04;
-    ctx.strokeStyle = color;
-    ctx.lineWidth = b * 0.33;
-    ctx.beginPath();
-    ctx.moveTo(hipX, -b * 1.15);
-    ctx.quadraticCurveTo(hipX + swing * b * 0.16, -b * 0.58, footX, footY);
-    ctx.stroke();
-
-    ctx.fillStyle = "#ffd15c";
-    ctx.beginPath();
-    ctx.ellipse(footX, footY + b * 0.06, b * 0.28, b * 0.14, 0, 0, TAU);
-    ctx.fill();
-    ctx.strokeStyle = "#dca01a";
-    ctx.lineWidth = Math.max(1, b * 0.03);
-    ctx.stroke();
-  }
-
-  function drawRunnerArm(shoulderX, swing, b, color) {
-    const handX = shoulderX + swing * b * 0.32;
-    const handY = -b * 1.24;
-    ctx.strokeStyle = color;
-    ctx.lineWidth = b * 0.24;
-    ctx.beginPath();
-    ctx.moveTo(shoulderX, -b * 2.04);
-    ctx.quadraticCurveTo(shoulderX + swing * b * 0.22, -b * 1.64, handX, handY);
-    ctx.stroke();
-
-    ctx.fillStyle = "#ffd9b8";
-    ctx.beginPath();
-    ctx.arc(handX, handY, b * 0.13, 0, TAU);
-    ctx.fill();
-  }
-
-  function drawPlayer() {
-    const b = clamp(Math.min(laneSep * 0.37, H * 0.055), 15, 34);
-    const px = W / 2 + (state.visualLane - 1) * laneSep;
-    const isOver = state.mode === "over";
-    const running = state.mode === "playing" || state.mode === "start";
-    const bob = running ? Math.abs(Math.sin(state.runPhase)) * b * 0.09 : 0;
-    const swing = running ? Math.sin(state.runPhase) : 0;
-    const tilt = state.lean * 0.11 + (isOver ? Math.sin(state.time * 22) * 0.12 * state.playerHit : 0);
-
-    ctx.save();
-    ctx.fillStyle = "rgba(37, 119, 155, 0.2)";
-    ctx.beginPath();
-    ctx.ellipse(px, playerY + b * 0.04, b * 1.15, b * 0.3, 0, 0, TAU);
-    ctx.fill();
-    ctx.restore();
-
-    ctx.save();
-    ctx.translate(px, playerY - bob);
-    ctx.rotate(tilt);
-
-    drawRunnerLeg(-b * 0.28, -swing, b, "#1c53a8");
-    drawRunnerLeg(b * 0.28, swing, b, "#2a6bd2");
-    drawRunnerArm(-b * 0.52, -swing, b, "#2a6acb");
-
-    const bodyGrad = ctx.createLinearGradient(0, -b * 2.3, 0, -b * 0.85);
-    bodyGrad.addColorStop(0, "#57a8ff");
-    bodyGrad.addColorStop(1, "#2f7be6");
-    ctx.fillStyle = bodyGrad;
-    roundRectPath(-b * 0.64, -b * 2.3, b * 1.28, b * 1.45, b * 0.45);
-    ctx.fill();
-    ctx.strokeStyle = "#2468c8";
-    ctx.lineWidth = Math.max(1, b * 0.045);
-    ctx.stroke();
-
-    // hood on the back
-    ctx.fillStyle = "#286bcb";
-    ctx.beginPath();
-    ctx.ellipse(0, -b * 2.23, b * 0.55, b * 0.28, 0, 0, TAU);
-    ctx.fill();
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.42)";
-    ctx.lineWidth = Math.max(1, b * 0.035);
-    ctx.stroke();
-
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.8)";
-    ctx.lineWidth = Math.max(1, b * 0.032);
-    ctx.beginPath();
-    ctx.moveTo(-b * 0.18, -b * 2.18);
-    ctx.quadraticCurveTo(-b * 0.24, -b * 1.96, -b * 0.16, -b * 1.88);
-    ctx.moveTo(b * 0.18, -b * 2.18);
-    ctx.quadraticCurveTo(b * 0.24, -b * 1.96, b * 0.16, -b * 1.88);
-    ctx.stroke();
-
-    // small Cognify mark on the hoodie
-    ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
-    ctx.font = `900 ${Math.max(7, b * 0.34)}px "Trebuchet MS", Arial, sans-serif`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("C", 0, -b * 1.55);
-
-    drawRunnerArm(b * 0.52, swing, b, "#3b8af2");
-
-    // neck / head
-    ctx.fillStyle = "#f1bea0";
-    ctx.fillRect(-b * 0.13, -b * 2.44, b * 0.26, b * 0.18);
-
-    ctx.fillStyle = "#4a3328";
-    ctx.beginPath();
-    ctx.arc(0, -b * 2.93, b * 0.78, 0, TAU);
-    ctx.fill();
-
-    ctx.fillStyle = "#ffd9b8";
-    ctx.beginPath();
-    ctx.arc(-b * 0.76, -b * 2.96, b * 0.13, 0, TAU);
-    ctx.arc(b * 0.76, -b * 2.96, b * 0.13, 0, TAU);
-    ctx.fill();
-
-    // blue cap from behind
-    ctx.fillStyle = "#1f63c6";
-    ctx.beginPath();
-    ctx.arc(0, -b * 3.0, b * 0.81, Math.PI, Math.PI * 2);
-    ctx.lineTo(b * 0.81, -b * 2.95);
-    ctx.lineTo(-b * 0.81, -b * 2.95);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle = "#154f9f";
-    roundRectPath(-b * 0.72, -b * 3.04, b * 1.44, b * 0.13, b * 0.06);
-    ctx.fill();
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.65)";
-    ctx.lineWidth = Math.max(1, b * 0.028);
-    ctx.beginPath();
-    ctx.moveTo(-b * 0.28, -b * 3.19);
-    ctx.lineTo(b * 0.28, -b * 3.19);
-    ctx.stroke();
-
-    ctx.fillStyle = "#ffd15c";
-    ctx.beginPath();
-    ctx.arc(0, -b * 3.82, b * 0.07, 0, TAU);
-    ctx.fill();
-
-    if (isOver && state.playerHit > 0.15) {
-      for (let i = 0; i < 3; i++) {
-        const angle = state.time * 5 + i * (TAU / 3);
-        drawStar(
-          Math.cos(angle) * b * 1.0,
-          -b * 3.7 + Math.sin(angle) * b * 0.22,
-          b * 0.13 * state.playerHit,
-          "rgba(255, 214, 82, 0.95)"
-        );
-      }
-    }
-
-    ctx.restore();
-  }
-
-  function drawFog() {
-    const top = horizonY - 40;
-    const bottom = horizonY + Math.min(150, H * 0.22);
-    const grad = ctx.createLinearGradient(0, top, 0, bottom);
-    grad.addColorStop(0, "rgba(238, 251, 255, 0)");
-    grad.addColorStop(0.5, "rgba(238, 251, 255, 0.55)");
-    grad.addColorStop(1, "rgba(238, 251, 255, 0)");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, top, W, bottom - top);
-  }
-
-  function drawParticles() {
-    for (const p of state.particles) {
-      const alpha = clamp(p.life / p.maxLife, 0, 1);
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rotation);
-      ctx.fillStyle = p.color;
-      if (p.shape === "circle") {
-        ctx.beginPath();
-        ctx.arc(0, 0, p.size * 0.5, 0, TAU);
-        ctx.fill();
-      } else {
-        ctx.fillRect(-p.size * 0.5, -p.size * 0.35, p.size, p.size * 0.7);
-      }
-      ctx.restore();
-    }
-  }
-
-  function drawFloaters() {
-    for (const f of state.floaters) {
-      const alpha = clamp(f.life / f.maxLife, 0, 1);
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.font = `900 ${f.size}px "Trebuchet MS", "Arial Rounded MT Bold", Arial, sans-serif`;
-      ctx.lineWidth = Math.max(3, f.size * 0.16);
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.95)";
-      ctx.strokeText(f.text, f.x, f.y);
-      ctx.fillStyle = f.color;
-      ctx.fillText(f.text, f.x, f.y);
-      ctx.restore();
-    }
-  }
-
-  function render() {
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-
-    const sx = (Math.random() * 2 - 1) * state.shake;
-    const sy = (Math.random() * 2 - 1) * state.shake;
-    const camBob = (state.mode === "playing" || state.mode === "start") ? Math.sin(state.runPhase * 0.55) * 1.4 : 0;
-
-    ctx.save();
-    ctx.translate(sx, sy + camBob);
-
-    drawSky();
-    drawRoad();
-    drawGate(state.gate);
-    drawFog();
-    drawPlayer();
-    drawParticles();
-    drawFloaters();
-
-    ctx.restore();
-
-    if (state.flash > 0.002) {
-      ctx.save();
-      ctx.globalAlpha = clamp(state.flash * 0.42, 0, 0.42);
-      ctx.fillStyle = `rgb(${state.flashColor})`;
-      ctx.fillRect(0, 0, W, H);
-      ctx.restore();
-    }
-
-    const topShade = ctx.createLinearGradient(0, 0, 0, Math.min(150, H * 0.2));
-    topShade.addColorStop(0, "rgba(195, 237, 255, 0.34)");
-    topShade.addColorStop(1, "rgba(195, 237, 255, 0)");
-    ctx.fillStyle = topShade;
-    ctx.fillRect(0, 0, W, Math.min(150, H * 0.2));
-  }
-
-  function openGame() {
+  function openGame(scopeCh) {
+    state.scopeCh = scopeCh == null || scopeCh === "" ? null : Number(scopeCh);
     host.classList.remove("closed");
     updateBankUI();
     setBankStatus("", "");
     els.bankDetails.open = false;
     const snapshot = bankSnapshot();
+    state.bank = snapshot.entries;
     state.bankLabel = snapshot.label;
     state.bankSource = snapshot.source;
     state.best = loadBest();
     resetToStart();
+    updateTopBest();
     resize();
     startLoop();
     window.requestAnimationFrame(resize);
-    window.setTimeout(() => {
+    window.setTimeout(function() {
       if (host.classList.contains("closed")) return;
       try { els.startBtn.focus({ preventScroll: true }); } catch (err) {}
     }, 120);
   }
-
   function closeGame() {
     stopLoop();
     resetToStart();
@@ -7213,39 +7639,28 @@ render();
     if (bridge.refresh) bridge.refresh();
   }
 
-  els.backBtn.addEventListener("click", closeGame);
   els.startBtn.addEventListener("click", startGame);
   els.restartBtn.addEventListener("click", startGame);
-  els.leftBtn.addEventListener("click", () => moveLane(-1));
-  els.rightBtn.addEventListener("click", () => moveLane(1));
+  els.pauseBtn.addEventListener("click", togglePause);
+  els.resumeBtn.addEventListener("click", resumeGame);
+  els.pauseRestartBtn.addEventListener("click", startGame);
+  const backBtn = document.getElementById("mgBackBtn");
+  if (backBtn) backBtn.addEventListener("click", closeGame);
 
   els.cognifyChip.addEventListener("click", function() {
     if (bridge.setBankSource) bridge.setBankSource("cognify");
     updateBankUI();
     setBankStatus("下一局使用 Cognify 词库。", "ok");
   });
-
   els.customChip.addEventListener("click", function() {
     const custom = getCustomBank();
-    if (custom.length < 3 || uniqueMeaningCount(custom) < 3) {
-      setBankStatus("请先导入至少 3 个含不同中文意思的单词。", "error");
-      return;
-    }
+    if (custom.length < 3 || uniqueMeaningCount(custom) < 3) { setBankStatus("请先导入至少 3 个含不同中文意思的单词。", "error"); return; }
     if (bridge.setBankSource) bridge.setBankSource("custom");
     updateBankUI();
     setBankStatus("下一局使用「我的题库」。", "ok");
   });
-
-  els.importBtn.addEventListener("click", function() {
-    els.fileInput.value = "";
-    els.fileInput.click();
-  });
-
-  els.fileInput.addEventListener("change", function() {
-    const file = this.files && this.files[0];
-    if (file) importBankFile(file);
-  });
-
+  els.importBtn.addEventListener("click", function() { els.fileInput.value = ""; els.fileInput.click(); });
+  els.fileInput.addEventListener("change", function() { const f = this.files && this.files[0]; if (f) importBankFile(f); });
   els.clearBankBtn.addEventListener("click", function() {
     if (!getCustomBank().length) return;
     if (bridge.clearCustomBank) bridge.clearCustomBank();
@@ -7253,101 +7668,32 @@ render();
     setBankStatus("已清除我的题库，下一局使用 Cognify 词库。", "ok");
   });
 
-  window.addEventListener("keydown", (event) => {
-    if (host.classList.contains("closed")) return;
-    if (event.key === "Escape") {
-      event.preventDefault();
-      closeGame();
-      return;
-    }
-    if (event.repeat) return;
-    const key = event.key;
-    if (key === "ArrowLeft" || key === "a" || key === "A") {
-      event.preventDefault();
-      moveLane(-1);
-    } else if (key === "ArrowRight" || key === "d" || key === "D") {
-      event.preventDefault();
-      moveLane(1);
-    }
-  });
-
-  let pointerStart = null;
-
-  canvas.addEventListener("pointerdown", (event) => {
-    if (state.mode !== "playing") return;
-    pointerStart = {
-      id: event.pointerId,
-      x: event.clientX,
-      y: event.clientY
-    };
-    try { canvas.setPointerCapture(event.pointerId); } catch (err) {}
-    event.preventDefault();
-  }, { passive: false });
-
-  canvas.addEventListener("pointerup", (event) => {
-    if (!pointerStart || pointerStart.id !== event.pointerId) return;
-
-    const dx = event.clientX - pointerStart.x;
-    const dy = event.clientY - pointerStart.y;
-    pointerStart = null;
-
-    const threshold = clamp(W * 0.055, 20, 54);
-    if (Math.abs(dx) > threshold && Math.abs(dx) > Math.abs(dy) * 1.15) {
-      moveLane(dx > 0 ? 1 : -1);
-    }
-    event.preventDefault();
-  }, { passive: false });
-
-  canvas.addEventListener("pointercancel", () => {
-    pointerStart = null;
-  });
-
-  let resizeFrame = 0;
-  window.addEventListener("resize", () => {
-    if (resizeFrame) window.cancelAnimationFrame(resizeFrame);
-    resizeFrame = window.requestAnimationFrame(() => {
-      resizeFrame = 0;
-      if (!host.classList.contains("closed")) resize();
-    });
-  });
-
-  window.addEventListener("orientationchange", () => {
-    window.setTimeout(() => {
-      if (!host.classList.contains("closed")) resize();
-    }, 160);
-  });
-
-  let lastFrame = performance.now();
+  let last = performance.now();
   let rafId = 0;
-
   function frame(now) {
     if (host.classList.contains("closed")) { rafId = 0; return; }
-    const dt = Math.min(0.05, Math.max(0, (now - lastFrame) / 1000));
-    lastFrame = now;
+    const dt = Math.min(.05, Math.max(0, (now - last) / 1000));
+    last = now;
     update(dt);
     render();
     rafId = window.requestAnimationFrame(frame);
   }
   function startLoop() {
     if (rafId) return;
-    lastFrame = performance.now();
+    last = performance.now();
     rafId = window.requestAnimationFrame(frame);
   }
   function stopLoop() {
     if (rafId) { window.cancelAnimationFrame(rafId); rafId = 0; }
   }
 
-  resize();
-  updateHUD();
+  window.CognifyWordGame = { open: openGame, close: closeGame };
   updateBankUI();
-  setBankStatus("", "");
+  updateTopBest();
+  updateHearts();
+  updateHUD();
 
-  window.CognifyWordGame = {
-    open: openGame,
-    close: closeGame
-  };
 })();
-
 </script>
 </body>
 </html>
