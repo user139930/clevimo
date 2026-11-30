@@ -1,6 +1,6 @@
 <img src="frontend/public/icons/logo.png" alt="Cognify" width="120" align="right" />
 
-# Cognify — v1 skeleton
+# Cognify — prototype v2.5
 
 Cognify compiles a study goal into a daily plan and keeps that plan alive when
 the learner falls behind. This repository is the first working slice of that
@@ -165,3 +165,19 @@ names the tables use, so the change is contained to that one class.
 It is not a finished app. There is no authentication, no uploads, no model
 calls, and no front end beyond the HTML prototype. Those are Release 2 items
 in the initial report, and the schema already reserves room for them.
+
+## Prototype version
+
+`frontend/prototype/cognify-prototype.html` — **v2.5** (single-file build, latest).
+Live installable build: <https://user139930.github.io/cognify/>
+
+Older reference copies (do not extend these):
+
+| File | Version | Note |
+|---|---|---|
+| `frontend/prototype/cognify-prototype.html` | v2.5 | current — extend this one |
+| `gh-pages` branch | v2.5 | deployed build with manifest + service worker |
+
+The database schema lives in `db/schema.sql` (ten tables), and the API in
+`backend/app/main.py`. To add a feature that needs persistence, add the table to
+`schema.sql` and the endpoint to `main.py`, then call it from the prototype.

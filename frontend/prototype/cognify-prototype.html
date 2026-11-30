@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Cognify v1.8 · Honest REAL/SIMULATED Runtime + Remote Compiler + Replan Log</title>
+<title>Cognify v2.5 · 可检验闭环与实证评估版</title>
 <style>
 :root{
   --ink:#16202c; --ink2:#3d4a5a; --muted:#6f7d8f;
@@ -1179,13 +1179,457 @@ html[data-theme="dark"] .toast{background:#e2e8f0;color:#0f172a}
   .more-modes{border:1px solid var(--line);border-radius:var(--r);padding:10px 13px;background:var(--card);margin-bottom:12px}
   .more-modes summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--ink);list-style:none;display:flex;align-items:center;justify-content:space-between}
 
+
+  /* === v2.1 Actionable Agent, Slim Today Capsule, Result Card & Undo === */
+  .slim-capsule{
+    width:100%;display:flex;align-items:center;gap:10px;padding:11px 14px;
+    border-radius:999px;background:var(--card-strong);border:1.5px solid color-mix(in srgb,var(--accent) 26%,var(--line));
+    box-shadow:var(--shadow-sm);cursor:pointer;text-align:left;color:var(--ink);
+    margin-bottom:10px;transition:transform .14s,border-color .15s;font-family:inherit;
+  }
+  .slim-capsule:hover{border-color:var(--accent)}
+  .slim-capsule:active{transform:scale(.985)}
+  .sc-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;background:var(--accent)}
+  .sc-dot.warn{background:var(--warn);box-shadow:0 0 0 3px var(--warn-soft)}
+  .sc-dot.ok{background:var(--good);box-shadow:0 0 0 3px var(--good-soft)}
+  .sc-txt{flex:1;min-width:0;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sc-tag{font-size:10.5px;font-weight:700;color:var(--accent);flex-shrink:0}
+
+  .ag-status-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:9px 12px;border-radius:12px;background:var(--card-strong);
+    border:1px solid var(--line);margin-bottom:10px;font-size:11.5px;color:var(--muted);
+  }
+  .ag-action-list{
+    background:var(--card-strong);border:1px solid var(--line);border-radius:16px;
+    overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:12px;
+  }
+  .ag-row{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:12px 14px;border-bottom:1px solid var(--line);
+  }
+  .ag-row:last-child{border-bottom:none}
+  .ag-row-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+  .ag-num{
+    width:24px;height:24px;border-radius:8px;background:var(--accent-soft);color:var(--accent);
+    display:grid;place-items:center;font-size:12px;font-weight:800;flex-shrink:0;
+  }
+  .ag-row-title{font-size:13.5px;font-weight:700;color:var(--ink)}
+  .ag-row-sub{font-size:11px;color:var(--muted);margin-top:2px}
+  .ag-run-btn{
+    padding:7px 13px;border-radius:10px;border:0;background:var(--accent);color:#fff;
+    font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0;font-family:inherit;
+    transition:transform .12s,opacity .15s;
+  }
+  .ag-run-btn:active{transform:scale(.95)}
+  .ag-run-btn.ghost{background:var(--accent-soft);color:var(--accent)}
+
+  .ag-result-card{
+    border-radius:15px;padding:13px 14px;margin-bottom:12px;
+    background:linear-gradient(135deg,rgba(21,128,61,.08),var(--card-strong));
+    border:1.5px solid rgba(21,128,61,.35);box-shadow:var(--shadow-sm);
+    animation:fadeIn .18s ease-out both;
+  }
+  .ag-result-card.fallback{
+    background:linear-gradient(135deg,rgba(180,83,9,.10),var(--card-strong));
+    border-color:rgba(180,83,9,.45);
+  }
+  .ag-result-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:13.5px;font-weight:800;color:var(--good)}
+  .ag-result-card.fallback .ag-result-head{color:var(--warn)}
+  .ag-result-body{font-size:12.5px;line-height:1.55;color:var(--ink);margin-bottom:8px}
+  .ag-result-meta{font-size:11px;color:var(--muted);margin-bottom:9px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .ag-result-foot{display:flex;align-items:center;gap:8px}
+  .undo-btn{
+    padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card-strong);
+    color:var(--ink);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;
+  }
+  .undo-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .fail-toggle{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:9px 11px;border-radius:11px;background:rgba(185,28,28,.07);
+    border:1px dashed rgba(185,28,28,.35);margin-bottom:10px;font-size:12px;
+  }
+
+
+  /* === v2.2 Visual Polish, Smooth Hub Grid & Full Dark Mode Harmony === */
+  main{padding:10px 16px 108px}
+  .hub-title{display:flex;align-items:center;justify-content:space-between;margin:16px 0 9px}
+  .hub-title h2{margin:0;font-size:14.5px;font-weight:700}
+  .hub-title span{font-size:11px;color:var(--muted)}
+  .mode-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}
+  .mode-tile{
+    position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:8px;
+    padding:13px 12px;border-radius:16px;text-align:left;cursor:pointer;font-family:inherit;
+    background:var(--card-strong);border:1px solid var(--line);color:var(--ink);
+    box-shadow:var(--shadow-sm);transition:transform .14s ease,box-shadow .15s ease,border-color .15s ease;
+    overflow:hidden;
+  }
+  .mode-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+  .mode-tile:active{transform:scale(.975)}
+  .mode-tile.mt-omni{background:linear-gradient(145deg,#1e1b4b,#312e81 55%,#0f766e);color:#fff;border-color:rgba(167,139,250,.4)}
+  .mode-tile.mt-rogue{background:linear-gradient(145deg,#172840,#1e3a63 60%,#2563eb);color:#fff;border-color:rgba(96,165,250,.38)}
+  .mode-tile.mt-comp{background:linear-gradient(145deg,#0f172a,#1e3a8a);color:#fff;border-color:rgba(56,189,248,.35)}
+  .mode-tile.mt-omni small,.mode-tile.mt-rogue small,.mode-tile.mt-comp small{color:rgba(226,238,255,.82)}
+  .mt-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .mt-ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.16);color:#fff}
+  .mode-tile:not(.mt-omni):not(.mt-rogue):not(.mt-comp) .mt-ico{background:var(--warn-soft);color:var(--warn)}
+  .mt-badge{font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:99px;background:rgba(255,255,255,.18);color:#fde68a}
+  .mode-tile:not(.mt-omni):not(.mt-rogue):not(.mt-comp) .mt-badge{background:var(--accent-soft);color:var(--accent)}
+  .mode-tile b{display:block;font-size:13.5px;font-weight:800;line-height:1.25}
+  .mode-tile small{display:block;font-size:11px;color:var(--muted);line-height:1.35;margin-top:2px}
+
+  .quick-strip{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .quick-mini{
+    display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:13px;
+    background:var(--card-strong);border:1px solid var(--line);color:var(--ink);
+    cursor:pointer;text-align:left;font-family:inherit;box-shadow:var(--shadow-sm);
+    transition:transform .13s,border-color .14s;
+  }
+  .quick-mini:hover{border-color:var(--accent)}
+  .quick-mini:active{transform:scale(.98)}
+  .quick-mini.dim{opacity:.48;cursor:default}
+  .quick-mini b{display:block;font-size:12.5px}
+  .quick-mini small{display:block;font-size:10.5px;color:var(--muted)}
+
+  /* Fix --card / --bg / --r alias consistency across light & dark themes */
+  :root{--card:var(--card-strong);--bg:#f4f2ec;--r:16px}
+  html[data-theme="dark"]{--card:#1e2938;--bg:#131c28}
+  html[data-theme="dark"] .hero-brief{background:linear-gradient(135deg,rgba(59,130,246,.16),#1e2938);border-color:rgba(96,165,250,.28)}
+  html[data-theme="dark"] .slim-capsule,html[data-theme="dark"] .ag-status-bar,html[data-theme="dark"] .ag-action-list,html[data-theme="dark"] .readonly-drawer{background:#1e2938;border-color:rgba(255,255,255,.10)}
+  html[data-theme="dark"] .dsr-box,html[data-theme="dark"] .agent-flow,html[data-theme="dark"] .trace-item,html[data-theme="dark"] .chap-preview,html[data-theme="dark"] .preset-btn,html[data-theme="dark"] .min-cap{background:#15202e;border-color:rgba(255,255,255,.10);color:var(--ink)}
+  html[data-theme="dark"] .ag-result-card{background:linear-gradient(135deg,rgba(74,222,128,.12),#1e2938);border-color:rgba(74,222,128,.35)}
+  html[data-theme="dark"] .ag-result-card.fallback{background:linear-gradient(135deg,rgba(251,191,36,.12),#1e2938);border-color:rgba(251,191,36,.38)}
+  html[data-theme="dark"] .undo-btn,html[data-theme="dark"] .radio-opt{background:#15202e;border-color:rgba(255,255,255,.12);color:var(--ink)}
+  html[data-theme="dark"] .mode-tile:not(.mt-omni):not(.mt-rogue):not(.mt-comp){background:#1e2938;border-color:rgba(255,255,255,.10)}
+
+
+  /* =========================================================================
+     v2.4 UNIFIED LIGHT / DARK THEME CALIBRATION
+     Pure Light Mode (zero dark slabs, unified crisp white cards, cool neutral canvas)
+     Pure Dark Mode (zero light bleed, uniform obsidian-slate surfaces, crisp high-contrast ink)
+     Zero changes to layout geometry or battle card positions.
+     ========================================================================= */
+  :root{
+    --ink:#0f172a; --ink2:#334155; --muted:#64748b;
+    --line:rgba(15,23,42,.09);
+    --bg:#f3f5f9; --card:#ffffff; --card-bg:#ffffff; --card-strong:#ffffff;
+    --accent:#2563eb; --accent-2:#3b82f6; --accent-soft:rgba(37,99,235,.10);
+    --good:#15803d; --good-soft:#f0fdf4;
+    --warn:#b45309; --warn-soft:#fffbeb;
+    --bad:#b91c1c; --bad-soft:#fef2f2;
+    --rare:#6d28d9; --legend:#d97706;
+    --shadow:0 6px 20px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.04);
+    --shadow-sm:0 2px 8px rgba(15,23,42,.04);
+  }
+  body{
+    background:radial-gradient(120% 90% at 12% 0%,#f8fafc 0%,rgba(248,250,252,0) 58%),
+      radial-gradient(110% 80% at 100% 8%,#eef4ff 0%,rgba(238,244,255,0) 60%),
+      #f1f4f9;
+  }
+  #app{background:#f8fafc;border-color:rgba(15,23,42,.08)}
+  header{background:rgba(255,255,255,.92);border-bottom:1px solid var(--line)}
+  nav{background:rgba(255,255,255,.96);border:1px solid rgba(15,23,42,.09);box-shadow:0 10px 26px rgba(15,23,42,.10)}
+  .card{background:var(--card-strong);border:1px solid var(--line);box-shadow:var(--shadow)}
+
+  /* Hero Brief — crisp unified white with soft cobalt top wash */
+  .hero-brief{
+    background:linear-gradient(180deg,#f4f8ff 0%,#ffffff 62%);
+    border:1px solid rgba(37,99,235,.18);
+    box-shadow:var(--shadow);
+  }
+
+  /* Today 2x2 Mode Tiles — ALL 4 share the exact same crisp white surface in Light Mode */
+  .mode-tile,
+  .mode-tile.mt-omni,
+  .mode-tile.mt-rogue,
+  .mode-tile.mt-comp{
+    background:#ffffff;
+    color:var(--ink);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow-sm);
+  }
+  .mode-tile.mt-omni small,
+  .mode-tile.mt-rogue small,
+  .mode-tile.mt-comp small{color:var(--muted)}
+  .mode-tile:hover{border-color:rgba(37,99,235,.38);box-shadow:var(--shadow)}
+
+  /* Cohesive pastel icon + matching pill per tile in Light Mode */
+  .mode-tile.mt-omni .mt-ico{background:#eef2ff;color:#4f46e5}
+  .mode-tile.mt-omni .mt-badge{background:#eef2ff;color:#4338ca}
+  .mode-tile.mt-rogue .mt-ico{background:#eff6ff;color:#2563eb}
+  .mode-tile.mt-rogue .mt-badge{background:#eff6ff;color:#1d4ed8}
+  .mode-tile:not(.mt-omni):not(.mt-rogue):not(.mt-comp) .mt-ico{background:#fffbeb;color:#d97706}
+  .mode-tile:not(.mt-omni):not(.mt-rogue):not(.mt-comp) .mt-badge{background:#fffbeb;color:#b45309}
+  .mode-tile.mt-comp .mt-ico{background:#f0fdfa;color:#0d9488}
+  .mode-tile.mt-comp .mt-badge{background:#f0fdfa;color:#0f766e}
+
+  /* Coffee Bar & Banners — clean, crisp, zero muddy tones in Light Mode */
+  .coffee-bar{
+    background:#ffffff;
+    border:1px solid rgba(217,119,6,.24);
+    color:#78350f;
+    box-shadow:var(--shadow-sm);
+  }
+  .coffee-btn{background:#f8fafc;color:#334155;border:1px solid var(--line)}
+  .coffee-btn-warn{background:#fffbeb;color:#b45309;border-color:rgba(217,119,6,.32)}
+  .banner.win{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+  .banner.lose{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+  .banner.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+  .streak{background:#fffbeb;border:1px solid #fde68a;color:#b45309}
+
+  /* Featured / Omni / Moat Cards — Light Mode native */
+  .task.featured,.task.omni,.moat-card{
+    background:#ffffff;color:var(--ink);
+    border:1px solid rgba(37,99,235,.22);box-shadow:var(--shadow);
+  }
+  .task.featured .txt span,.task.omni .txt span,.moat-card > div > span{color:var(--muted)}
+  .task.featured .chev,.task.omni .chev{color:var(--muted)}
+  .moat-ico{background:#eff6ff;color:var(--accent)}
+
+  /* Battle Stage — Pure Light Mode native (keeps exact card layout untouched) */
+  .enemy-stage{
+    background:linear-gradient(180deg,#f0f6ff 0%,#ffffff 100%);
+    color:var(--ink);
+    border:1px solid rgba(37,99,235,.20);
+    box-shadow:var(--shadow);
+  }
+  .enemy-name{color:var(--ink)}
+  .enemy-passive{background:#eff6ff;color:#1d4ed8}
+  .estatus{background:#f1f5f9;color:#475569}
+  .estatus.burn{background:#ffedd5;color:#c2410c}
+  .estatus.sunder{background:#f3e8ff;color:#7e22ce}
+  .estatus.aegis{background:#e0f2fe;color:#0369a1}
+  .boss-avatar{
+    background:radial-gradient(circle at 35% 30%,#ffffff,#eef4ff);
+    border:2px solid rgba(37,99,235,.22);
+    box-shadow:0 8px 20px rgba(37,99,235,.12);
+  }
+  .combo-badge b{color:#d97706;text-shadow:none}
+  .combo-badge span{color:var(--muted)}
+  .boss-hp-bar{background:rgba(15,23,42,.09);border-color:rgba(15,23,42,.08)}
+  .boss-hp-trail{background:rgba(249,115,22,.32)}
+  .boss-hp-meta{color:var(--muted)}
+  .word-prompt{background:#f8fafc;border:1px solid var(--line)}
+  .word-prompt .en{color:var(--ink);text-shadow:none}
+  .word-prompt .sub{color:var(--muted)}
+  .speak-btn{background:#ffffff;color:var(--ink2);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+  .omni-prompt-txt{font-size:14px;font-weight:700;color:var(--ink);line-height:1.45}
+  .omni-write-sub{font-size:13px;color:var(--ink2);margin-bottom:6px}
+  .blind-badge{background:#fffbeb;color:#b45309;border-color:#fde68a}
+  .blind-badge.off{background:#f1f5f9;color:var(--muted);border-color:var(--line)}
+  .blind-badge.bb-gram{background:#eef2ff;color:#4338ca;border-color:#c7d2fe}
+  .blind-badge.bb-write{background:#fffbeb;color:#b45309;border-color:#fde68a}
+
+  /* Grammar / Listening / Writing Stages — Pure Light Mode native */
+  .gram-card{
+    background:linear-gradient(180deg,#f5f3ff 0%,#ffffff 100%);
+    color:var(--ink);border:1px solid rgba(124,58,237,.22);box-shadow:var(--shadow);
+  }
+  .gram-badge{background:#ede9fe;color:#5b21b6}
+  .gram-zh{color:var(--muted)}
+
+  .listen-stage{
+    background:linear-gradient(180deg,#f0fdfa 0%,#ffffff 100%);
+    color:var(--ink);border:1px solid rgba(13,148,136,.22);box-shadow:var(--shadow);
+  }
+  .listen-scene-meta{font-size:11px;font-weight:700;color:#0f766e;letter-spacing:.08em}
+  .wave-bars i{background:#0d9488}
+  .speed-pill{background:#ffffff;color:#0f766e;border:1px solid rgba(13,148,136,.28)}
+  .speed-pill.on{background:#0d9488;border-color:#0d9488;color:#ffffff}
+  .transcript-box{background:#f8fafc;color:var(--ink2);border:1px solid var(--line)}
+
+  .power-meter{
+    background:#f8fafc;color:var(--ink);
+    border:1px solid rgba(37,99,235,.18);
+  }
+  .power-meter b{color:#d97706}
+  .mini-boss-bar{background:#f1f5f9;color:var(--ink2)}
+  .mini-hp{background:rgba(15,23,42,.10)}
+
+  /* =========================================================================
+     PURE DARK MODE — Unified Obsidian-Slate Palette & Full Contrast Audit
+     ========================================================================= */
+  html[data-theme="dark"]{
+    --ink:#f1f5f9; --ink2:#cbd5e1; --muted:#94a3b8;
+    --line:rgba(148,163,184,.15);
+    --bg:#101826; --card:#182234; --card-bg:#182234; --card-strong:#182234;
+    --accent:#60a5fa; --accent-2:#93c5fd; --accent-soft:rgba(96,165,250,.16);
+    --good:#4ade80; --good-soft:rgba(34,197,94,.14);
+    --warn:#fbbf24; --warn-soft:rgba(245,158,11,.15);
+    --bad:#f87171; --bad-soft:rgba(239,68,68,.15);
+    --rare:#a78bfa; --legend:#fbbf24;
+    --shadow:0 10px 26px rgba(0,0,0,.38); --shadow-sm:0 4px 12px rgba(0,0,0,.26);
+  }
+  html[data-theme="dark"] body{background:#0b111b}
+  html[data-theme="dark"] #app{background:#101826;border-color:rgba(148,163,184,.12)}
+  html[data-theme="dark"] header{background:rgba(16,24,38,.95);border-bottom-color:rgba(148,163,184,.14)}
+  html[data-theme="dark"] nav{background:rgba(16,24,38,.96);border-color:rgba(148,163,184,.14);box-shadow:0 12px 28px rgba(0,0,0,.45)}
+  html[data-theme="dark"] .card,
+  html[data-theme="dark"] .task,
+  html[data-theme="dark"] .vol-card,
+  html[data-theme="dark"] .word-row,
+  html[data-theme="dark"] .stat-tile,
+  html[data-theme="dark"] .skill-btn,
+  html[data-theme="dark"] .quick-mini,
+  html[data-theme="dark"] .iconbtn,
+  html[data-theme="dark"] .extract-btn,
+  html[data-theme="dark"] .search-box,
+  html[data-theme="dark"] .fpill:not(.on),
+  html[data-theme="dark"] .pg-pill:not(.on),
+  html[data-theme="dark"] .opt-card,
+  html[data-theme="dark"] .neg-opt,
+  html[data-theme="dark"] .cloze-opt,
+  html[data-theme="dark"] .tile,
+  html[data-theme="dark"] .txt-input,
+  html[data-theme="dark"] .num-input,
+  html[data-theme="dark"] .write-box,
+  html[data-theme="dark"] #sheet .inner,
+  html[data-theme="dark"] .draft-box{
+    background:#182234;border-color:rgba(148,163,184,.15);color:var(--ink);
+  }
+  html[data-theme="dark"] .hero-brief{
+    background:linear-gradient(180deg,rgba(59,130,246,.16) 0%,#182234 72%);
+    border-color:rgba(96,165,250,.28);
+  }
+
+  /* Today 2x2 Mode Tiles in Dark Mode — ALL 4 share the exact same dark card surface */
+  html[data-theme="dark"] .mode-tile,
+  html[data-theme="dark"] .mode-tile.mt-omni,
+  html[data-theme="dark"] .mode-tile.mt-rogue,
+  html[data-theme="dark"] .mode-tile.mt-comp{
+    background:#182234;
+    color:#f1f5f9;
+    border-color:rgba(148,163,184,.16);
+    box-shadow:var(--shadow-sm);
+  }
+  html[data-theme="dark"] .mode-tile:hover{border-color:rgba(96,165,250,.48)}
+  html[data-theme="dark"] .mode-tile small{color:#94a3b8}
+  html[data-theme="dark"] .mode-tile.mt-omni .mt-ico{background:rgba(129,140,248,.18);color:#a5b4fc}
+  html[data-theme="dark"] .mode-tile.mt-omni .mt-badge{background:rgba(129,140,248,.18);color:#c7d2fe}
+  html[data-theme="dark"] .mode-tile.mt-rogue .mt-ico{background:rgba(96,165,250,.18);color:#93c5fd}
+  html[data-theme="dark"] .mode-tile.mt-rogue .mt-badge{background:rgba(96,165,250,.18);color:#bfdbfe}
+  html[data-theme="dark"] .mode-tile:not(.mt-omni):not(.mt-rogue):not(.mt-comp) .mt-ico{background:rgba(251,191,36,.16);color:#fcd34d}
+  html[data-theme="dark"] .mode-tile:not(.mt-omni):not(.mt-rogue):not(.mt-comp) .mt-badge{background:rgba(251,191,36,.16);color:#fde68a}
+  html[data-theme="dark"] .mode-tile.mt-comp .mt-ico{background:rgba(45,212,191,.16);color:#5eead4}
+  html[data-theme="dark"] .mode-tile.mt-comp .mt-badge{background:rgba(45,212,191,.16);color:#99f6e4}
+
+  /* Dark Mode Battle / Grammar / Listening / Writing Stages */
+  html[data-theme="dark"] .enemy-stage{
+    background:linear-gradient(180deg,#1b2a44 0%,#141e30 100%);
+    color:#f1f5f9;border-color:rgba(96,165,250,.28);box-shadow:0 12px 30px rgba(0,0,0,.42);
+  }
+  html[data-theme="dark"] .enemy-name{color:#f1f5f9}
+  html[data-theme="dark"] .enemy-passive{background:rgba(96,165,250,.20);color:#93c5fd}
+  html[data-theme="dark"] .estatus{background:rgba(255,255,255,.10);color:#fde68a}
+  html[data-theme="dark"] .estatus.burn{background:rgba(234,88,12,.30);color:#fed7aa}
+  html[data-theme="dark"] .estatus.sunder{background:rgba(168,85,247,.30);color:#e9d5ff}
+  html[data-theme="dark"] .estatus.aegis{background:rgba(56,189,248,.26);color:#bae6fd}
+  html[data-theme="dark"] .boss-avatar{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.14),rgba(255,255,255,.03));border-color:rgba(148,163,184,.24)}
+  html[data-theme="dark"] .combo-badge b{color:#fbbf24}
+  html[data-theme="dark"] .boss-hp-bar{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.14)}
+  html[data-theme="dark"] .boss-hp-trail{background:rgba(255,255,255,.55)}
+  html[data-theme="dark"] .boss-hp-meta{color:#cbd5e1}
+  html[data-theme="dark"] .word-prompt{background:rgba(15,23,42,.48);border-color:rgba(148,163,184,.18)}
+  html[data-theme="dark"] .word-prompt .en{color:#ffffff}
+  html[data-theme="dark"] .word-prompt .sub{color:#cbd5e1}
+  html[data-theme="dark"] .speak-btn{background:rgba(255,255,255,.10);color:#f1f5f9;border-color:rgba(255,255,255,.20)}
+  html[data-theme="dark"] .omni-prompt-txt{color:#f8fafc}
+  html[data-theme="dark"] .omni-write-sub{color:#cbd5e1}
+  html[data-theme="dark"] .blind-badge{background:rgba(251,191,36,.18);color:#fde68a;border-color:rgba(251,191,36,.38)}
+  html[data-theme="dark"] .blind-badge.off{background:rgba(148,163,184,.14);color:#94a3b8;border-color:rgba(148,163,184,.20)}
+  html[data-theme="dark"] .blind-badge.bb-gram{background:rgba(167,139,250,.20);color:#ddd6fe;border-color:rgba(167,139,250,.40)}
+  html[data-theme="dark"] .blind-badge.bb-write{background:rgba(251,191,36,.20);color:#fde68a;border-color:rgba(251,191,36,.42)}
+
+  html[data-theme="dark"] .gram-card{
+    background:linear-gradient(180deg,#231f4a 0%,#182234 100%);
+    color:#f1f5f9;border-color:rgba(167,139,250,.28);
+  }
+  html[data-theme="dark"] .gram-badge{background:rgba(167,139,250,.22);color:#ddd6fe}
+  html[data-theme="dark"] .gram-zh{color:#cbd5e1}
+
+  html[data-theme="dark"] .listen-stage{
+    background:linear-gradient(180deg,#123036 0%,#182234 100%);
+    color:#f1f5f9;border-color:rgba(45,212,191,.28);
+  }
+  html[data-theme="dark"] .listen-scene-meta{color:#5eead4}
+  html[data-theme="dark"] .wave-bars i{background:#5eead4}
+  html[data-theme="dark"] .speed-pill{background:rgba(255,255,255,.08);color:#99f6e4;border-color:rgba(94,234,212,.28)}
+  html[data-theme="dark"] .speed-pill.on{background:#14b8a6;border-color:#5eead4;color:#ffffff}
+  html[data-theme="dark"] .transcript-box{background:rgba(0,0,0,.28);color:#e2e8f0;border-color:rgba(148,163,184,.16)}
+
+  html[data-theme="dark"] .power-meter{
+    background:#182234;color:#f1f5f9;border-color:rgba(96,165,250,.25);
+  }
+  html[data-theme="dark"] .power-meter b{color:#fbbf24}
+  html[data-theme="dark"] .mini-boss-bar{background:rgba(0,0,0,.28);color:#cbd5e1}
+  html[data-theme="dark"] .mini-hp{background:rgba(255,255,255,.14)}
+
+  /* Dark Mode Contrast Fixes for Banners, Badges, Tracks, Bars & Secondary Controls */
+  html[data-theme="dark"] .banner.win{background:rgba(34,197,94,.14);border-color:rgba(74,222,128,.30);color:#86efac}
+  html[data-theme="dark"] .banner.lose{background:rgba(239,68,68,.14);border-color:rgba(248,113,113,.30);color:#fca5a5}
+  html[data-theme="dark"] .banner.warn{background:rgba(245,158,11,.14);border-color:rgba(251,191,36,.32);color:#fde68a}
+  html[data-theme="dark"] .streak{background:rgba(245,158,11,.15);border-color:rgba(251,191,36,.32);color:#fcd34d}
+  html[data-theme="dark"] .coffee-bar{background:#182234;border-color:rgba(251,191,36,.28);color:#fde68a}
+  html[data-theme="dark"] .coffee-btn{background:#101826;color:#e2e8f0;border-color:rgba(148,163,184,.24)}
+  html[data-theme="dark"] .coffee-btn-warn{background:rgba(245,158,11,.18);color:#fde68a;border-color:rgba(251,191,36,.36)}
+  html[data-theme="dark"] .mode-badge.real{background:rgba(16,185,129,.18);color:#6ee7b7;border-color:rgba(52,211,153,.45)}
+  html[data-theme="dark"] .mode-badge.sim{background:rgba(148,163,184,.14);color:#cbd5e1;border-color:rgba(148,163,184,.32)}
+  html[data-theme="dark"] .mode-badge.mock{background:rgba(245,158,11,.18);color:#fcd34d;border-color:rgba(251,191,36,.42)}
+  html[data-theme="dark"] .src-pill.REAL{background:rgba(16,185,129,.20);color:#6ee7b7}
+  html[data-theme="dark"] .src-pill.LOCAL{background:rgba(96,165,250,.18);color:#93c5fd}
+  html[data-theme="dark"] .src-pill.MOCK{background:rgba(245,158,11,.20);color:#fcd34d}
+  html[data-theme="dark"] .ring svg circle:first-child{stroke:rgba(148,163,184,.20)}
+  html[data-theme="dark"] .track,
+  html[data-theme="dark"] .vol-bar,
+  html[data-theme="dark"] .cov-bar,
+  html[data-theme="dark"] .rubric-bar,
+  html[data-theme="dark"] .dots i{background:rgba(148,163,184,.18)}
+  html[data-theme="dark"] .track .mk{background:rgba(148,163,184,.35)}
+  html[data-theme="dark"] .medals .m{border-color:rgba(148,163,184,.24)}
+  html[data-theme="dark"] code{background:rgba(148,163,184,.16);color:#e2e8f0}
+  html[data-theme="dark"] .task .ico{background:rgba(96,165,250,.16);color:#93c5fd}
+  html[data-theme="dark"] .task .ico.g2{background:rgba(74,222,128,.16);color:#86efac}
+  html[data-theme="dark"] .task .ico.g3{background:rgba(251,191,36,.16);color:#fcd34d}
+  html[data-theme="dark"] .task.featured,
+  html[data-theme="dark"] .task.omni,
+  html[data-theme="dark"] .moat-card{background:#182234;border-color:rgba(96,165,250,.30);color:#f1f5f9}
+  html[data-theme="dark"] .moat-ico{background:rgba(96,165,250,.18);color:#93c5fd}
+  html[data-theme="dark"] .t-common .draft-tag{background:rgba(96,165,250,.22);color:#bfdbfe}
+  html[data-theme="dark"] .t-rare .draft-tag{background:rgba(167,139,250,.22);color:#ddd6fe}
+  html[data-theme="dark"] .t-legend .draft-tag{background:rgba(251,191,36,.22);color:#fde68a}
+  html[data-theme="dark"] .btn.ghost{background:#182234;color:#f1f5f9;border-color:rgba(148,163,184,.20)}
+  html[data-theme="dark"] .skill-btn .sb-ico.gr{background:rgba(167,139,250,.18);color:#c4b5fd}
+  html[data-theme="dark"] .skill-btn .sb-ico.li{background:rgba(45,212,191,.18);color:#5eead4}
+  html[data-theme="dark"] .skill-btn .sb-ico.wr{background:rgba(251,191,36,.18);color:#fcd34d}
+  html[data-theme="dark"] #wordGame .mg-topbar{background:rgba(16,24,38,.96);border-bottom-color:rgba(148,163,184,.16)}
+
+  /* === v2.5 Content Quality Audit, Evaluation Metrics & Keyboard Focus === */
+  :focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+  .qa-row{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:8px 10px;border-radius:11px;border:1px solid var(--line);
+    background:var(--bg);margin-bottom:6px;font-size:12px;
+  }
+  .qa-btns{display:flex;gap:4px;flex-shrink:0}
+  .qa-btn{
+    border:1px solid var(--line);background:var(--card-strong);color:var(--ink2);
+    border-radius:8px;padding:4px 8px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;
+  }
+  .qa-btn.on-ok{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+  .qa-btn.on-bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+  .qa-btn.on-edit{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .pdpo-box{
+    font-size:11px;line-height:1.55;color:var(--muted);padding:9px 11px;
+    border-radius:11px;background:var(--bg);border:1px solid var(--line);margin-top:9px;
+  }
+
 </style>
 </head>
 <body>
 <div id="app">
   <header>
     <img class="logo-mark" alt="" src="data:image/png;base64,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">
-    <div class="brand">Cognify<small>HONEST RUNTIME + COMPILER · v1.8</small></div>
+    <div class="brand">Cognify<small>v2.5 · 实证闭环评估版</small></div>
     <div class="grow"></div>
     <button class="iconbtn agent-btn-hdr" id="agentQuickBtn" title="Cognify AI Agent 控制台" aria-label="AI 导师" type="button"></button>
     <button class="iconbtn" id="dbQuickBtn" title="PostgreSQL 十表数据库" aria-label="数据库" type="button"></button>
@@ -1359,12 +1803,7 @@ const ICO = {
    COGNIFY v1.2 CORE STATE & DATA
    ============================================================ */
 const KEY = "cognify.v5";
-const CHAPTER_META = {
-  1: { name:"日常交流卷", color:"#2563eb" },
-  2: { name:"学术研究卷", color:"#7c3aed" },
-  3: { name:"职场商务卷", color:"#0d9488" },
-  4: { name:"思辨论述卷", color:"#d97706" }
-};
+const CHAPTER_META = {"1": {"name": "日常基础卷 · CEFR A2–B1", "color": "#2563eb"}, "2": {"name": "学术核心卷 · IELTS 6.5", "color": "#7c3aed"}, "3": {"name": "职场商务卷 · BEC / Work", "color": "#0d9488"}, "4": {"name": "思辨论述卷 · CEFR B2–C1", "color": "#d97706"}, "5": {"name": "雅思高分卷 · IELTS 7.5+", "color": "#db2777"}, "6": {"name": "托福科普卷 · TOEFL", "color": "#0284c7"}, "7": {"name": "软工与AI卷 · SE / FYP", "color": "#4f46e5"}, "8": {"name": "高阶进阶卷 · C1–C2 / GRE", "color": "#b45309"}};
 
 /* ============ v1.4 MULTI-SKILL BANKS (Grammar / Listening / Writing) ============ */
 const GRAMMAR_BANK = [
@@ -1450,20 +1889,7 @@ const WRITING_PROMPTS = [
     model:"I checked my schedule with a colleague, and I would like to move our appointment to Thursday afternoon." }
 ];
 
-const WORDS = [
-  ["appointment","预约；约会",1],["reservation","预订",1],["equipment","设备",1],["argument","争论；论点",1],
-  ["treatment","治疗；对待",1],["schedule","日程表",1],["receipt","收据",1],["luggage","行李",1],
-  ["neighbour","邻居",1],["weather","天气",1],
-  ["hypothesis","假设",2],["evidence","证据",2],["analysis","分析",2],["consequence","后果",2],
-  ["procedure","程序；步骤",2],["criterion","标准",2],["phenomenon","现象",2],["variable","变量",2],
-  ["framework","框架",2],["significance","重要性",2],
-  ["negotiation","谈判",3],["deadline","截止期限",3],["colleague","同事",3],["revenue","收入",3],
-  ["proposal","提案",3],["contract","合同",3],["budget","预算",3],["strategy","策略",3],
-  ["objective","目标",3],["resource","资源",3],
-  ["tendency","倾向",4],["assumption","假定",4],["attitude","态度",4],["capacity","容量；能力",4],
-  ["contrast","对比",4],["emphasis","强调",4],["principle","原则",4],["priority","优先次序",4],
-  ["reputation","声誉",4],["transition","过渡",4]
-];
+const WORDS = [["appointment", "预约；约会", 1], ["reservation", "预订", 1], ["equipment", "设备", 1], ["argument", "争论；论点", 1], ["treatment", "治疗；对待", 1], ["schedule", "日程表", 1], ["receipt", "收据", 1], ["luggage", "行李", 1], ["neighbour", "邻居", 1], ["weather", "天气", 1], ["commute", "通勤", 1], ["grocery", "杂货；食品店", 1], ["ingredient", "原料；成分", 1], ["beverage", "饮料", 1], ["accommodation", "住宿", 1], ["itinerary", "行程安排", 1], ["departure", "出发；离开", 1], ["destination", "目的地", 1], ["pedestrian", "行人", 1], ["intersection", "十字路口", 1], ["appliance", "家用电器", 1], ["maintenance", "维护；保养", 1], ["warranty", "保修单", 1], ["refund", "退款", 1], ["discount", "折扣", 1], ["voucher", "代金券", 1], ["subscription", "订阅", 1], ["membership", "会员资格", 1], ["symptom", "症状", 1], ["prescription", "处方", 1], ["allergy", "过敏", 1], ["nutrition", "营养", 1], ["exercise", "锻炼；练习", 1], ["routine", "日常习惯", 1], ["hobby", "业余爱好", 1], ["ceremony", "仪式；典礼", 1], ["festival", "节日", 1], ["souvenir", "纪念品", 1], ["courtesy", "礼貌；谦恭", 1], ["gratitude", "感激之情", 1], ["hypothesis", "假设", 2], ["evidence", "证据", 2], ["analysis", "分析", 2], ["consequence", "后果", 2], ["procedure", "程序；步骤", 2], ["criterion", "标准", 2], ["phenomenon", "现象", 2], ["variable", "变量", 2], ["framework", "框架", 2], ["significance", "重要性", 2], ["methodology", "方法论", 2], ["empirical", "实证的；经验的", 2], ["correlation", "相关性", 2], ["causation", "因果关系", 2], ["deviation", "偏差", 2], ["sample", "样本", 2], ["distribution", "分布", 2], ["parameter", "参数", 2], ["validity", "有效性", 2], ["reliability", "可靠性", 2], ["citation", "引用", 2], ["abstract", "摘要", 2], ["bibliography", "参考文献", 2], ["dissertation", "学位论文", 2], ["curriculum", "课程体系", 2], ["pedagogy", "教学法", 2], ["cognition", "认知", 2], ["perception", "感知；看法", 2], ["retention", "记忆留存", 2], ["comprehension", "理解力", 2], ["inference", "推理；推断", 2], ["deduction", "演绎法", 2], ["synthesis", "综合；合成", 2], ["evaluation", "评估", 2], ["benchmark", "基准", 2], ["threshold", "阈值；门槛", 2], ["magnitude", "量级；重要度", 2], ["proportion", "比例", 2], ["trajectory", "轨迹；趋势", 2], ["paradigm", "范式", 2], ["negotiation", "谈判", 3], ["deadline", "截止期限", 3], ["colleague", "同事", 3], ["revenue", "收入；营收", 3], ["proposal", "提案", 3], ["contract", "合同", 3], ["budget", "预算", 3], ["strategy", "策略", 3], ["objective", "目标", 3], ["resource", "资源", 3], ["stakeholder", "利益相关方", 3], ["deliverable", "交付物", 3], ["milestone", "里程碑", 3], ["alignment", "对齐；达成一致", 3], ["escalation", "风险升级上报", 3], ["bottleneck", "瓶颈", 3], ["overhead", "经常性开支", 3], ["turnover", "营业额；人员流动率", 3], ["invoice", "发票", 3], ["compliance", "合规性", 3], ["procurement", "采购", 3], ["logistics", "物流", 3], ["inventory", "库存", 3], ["forecast", "预测", 3], ["dividend", "股息；红利", 3], ["equity", "股权；公平", 3], ["merger", "合并", 3], ["acquisition", "收购", 3], ["subsidiary", "子公司", 3], ["franchise", "特许经营权", 3], ["audit", "审计", 3], ["appraisal", "绩效评估", 3], ["delegation", "授权；代表团", 3], ["consensus", "共识", 3], ["agenda", "议程", 3], ["minutes", "会议纪要", 3], ["briefing", "简报会", 3], ["onboarding", "入职引导", 3], ["outsource", "外包", 3], ["synergy", "协同效应", 3], ["tendency", "倾向", 4], ["assumption", "假定", 4], ["attitude", "态度", 4], ["capacity", "容量；能力", 4], ["contrast", "对比", 4], ["emphasis", "强调", 4], ["principle", "原则", 4], ["priority", "优先次序", 4], ["reputation", "声誉", 4], ["transition", "过渡", 4], ["ambiguity", "模糊性", 4], ["paradox", "悖论", 4], ["dilemma", "两难困境", 4], ["controversy", "争议", 4], ["bias", "偏见；偏差", 4], ["prejudice", "成见", 4], ["perspective", "视角", 4], ["rationale", "根本原因；原理", 4], ["premise", "前提", 4], ["fallacy", "谬误", 4], ["counterargument", "反论点", 4], ["rebuttal", "反驳", 4], ["justification", "正当理由", 4], ["implication", "含义；潜在影响", 4], ["nuance", "细微差别", 4], ["coherence", "连贯性", 4], ["concise", "简洁的", 4], ["eloquent", "雄辩的", 4], ["persuasive", "有说服力的", 4], ["subjective", "主观的", 4], ["pragmatic", "务实的", 4], ["skeptical", "持怀疑态度的", 4], ["plausible", "貌似合理的", 4], ["inevitable", "不可避免的", 4], ["feasible", "可行的", 4], ["viable", "切实可行的", 4], ["coherent", "条理清晰的", 4], ["comprehensive", "全面的", 4], ["intrinsic", "内在的；本质的", 4], ["mitigate", "缓解；减轻", 5], ["exacerbate", "加剧；恶化", 5], ["alleviate", "缓和；减轻", 5], ["curb", "抑制；控制", 5], ["foster", "促进；培养", 5], ["cultivate", "培养；耕作", 5], ["undermine", "削弱；破坏", 5], ["deteriorate", "恶化；退化", 5], ["proliferate", "激增；扩散", 5], ["fluctuate", "波动", 5], ["stagnate", "停滞", 5], ["accelerate", "加速", 5], ["sustainable", "可持续的", 5], ["renewable", "可再生的", 5], ["urbanization", "城市化", 5], ["infrastructure", "基础设施", 5], ["demographic", "人口统计的", 5], ["disparity", "差距；悬殊", 5], ["inequality", "不平等", 5], ["welfare", "福利", 5], ["legislation", "立法；法规", 5], ["subsidy", "补贴", 5], ["incentive", "激励措施", 5], ["deterrent", "威慑因素", 5], ["accountability", "问责制；责任", 5], ["transparency", "透明度", 5], ["autonomy", "自主权", 5], ["sovereignty", "主权", 5], ["globalization", "全球化", 5], ["assimilation", "同化；吸收", 5], ["heritage", "遗产；传统", 5], ["conservation", "保护；节约", 5], ["emission", "排放物", 5], ["depletion", "消耗；枯竭", 5], ["contamination", "污染", 5], ["biodiversity", "生物多样性", 5], ["resilience", "韧性；恢复力", 5], ["adaptation", "适应", 5], ["unprecedented", "史无前例的", 5], ["paramount", "至关重要的", 5], ["photosynthesis", "光合作用", 6], ["metabolism", "新陈代谢", 6], ["mutation", "突变", 6], ["evolution", "进化", 6], ["ecosystem", "生态系统", 6], ["habitat", "栖息地", 6], ["predator", "捕食者", 6], ["symbiosis", "共生关系", 6], ["sediment", "沉积物", 6], ["erosion", "侵蚀", 6], ["tectonic", "构造的；地壳的", 6], ["glacier", "冰川", 6], ["atmosphere", "大气层", 6], ["precipitation", "降水", 6], ["evaporation", "蒸发", 6], ["condensation", "凝结", 6], ["gravity", "重力", 6], ["velocity", "速度", 6], ["momentum", "动量；势头", 6], ["friction", "摩擦力", 6], ["spectrum", "光谱；范围", 6], ["wavelength", "波长", 6], ["isotope", "同位素", 6], ["catalyst", "催化剂", 6], ["molecule", "分子", 6], ["organism", "生物体", 6], ["excavation", "考古发掘", 6], ["artifact", "人工制品；文物", 6], ["civilization", "文明", 6], ["chronology", "年代学", 6], ["manuscript", "手稿", 6], ["renaissance", "文艺复兴", 6], ["architecture", "建筑风格", 6], ["symphony", "交响曲", 6], ["aesthetic", "美学的", 6], ["patronage", "赞助；资助", 6], ["astronomy", "天文学", 6], ["orbit", "轨道", 6], ["eclipse", "日食/月食", 6], ["nebula", "星云", 6], ["algorithm", "算法", 7], ["idempotent", "幂等的", 7], ["deterministic", "确定性的", 7], ["heuristic", "启发式算法", 7], ["latency", "延迟", 7], ["throughput", "吞吐量", 7], ["scalability", "可扩展性", 7], ["availability", "可用性", 7], ["redundancy", "冗余备份", 7], ["concurrency", "并发性", 7], ["asynchronous", "异步的", 7], ["serialization", "序列化", 7], ["encryption", "加密", 7], ["authentication", "身份认证", 7], ["authorization", "权限授权", 7], ["vulnerability", "安全漏洞", 7], ["sanitization", "输入净化", 7], ["injection", "注入攻击", 7], ["telemetry", "遥测数据", 7], ["observability", "可观测性", 7], ["repository", "代码仓库", 7], ["deployment", "部署", 7], ["container", "容器", 7], ["microservice", "微服务", 7], ["middleware", "中间件", 7], ["endpoint", "接口端点", 7], ["schema", "数据结构模式", 7], ["migration", "数据库迁移", 7], ["normalization", "规范化", 7], ["indexing", "索引优化", 7], ["caching", "缓存", 7], ["degradation", "优雅降级", 7], ["fallback", "兜底方案", 7], ["refactoring", "代码重构", 7], ["abstraction", "抽象层", 7], ["hallucination", "模型幻觉", 7], ["prompting", "提示词工程", 7], ["retrievability", "可提取率", 7], ["ubiquitous", "无处不在的", 8], ["ephemeral", "短暂的", 8], ["meticulous", "一丝不苟的", 8], ["pragmatism", "实用主义", 8], ["ambivalent", "矛盾心理的", 8], ["eloquence", "雄辩；口才", 8], ["lucid", "清晰易懂的", 8], ["succinct", "简明扼要的", 8], ["cogent", "令人信服的", 8], ["tenacious", "顽强的", 8], ["resilient", "迅速复原的", 8], ["candid", "坦率的", 8], ["astute", "敏锐精明的", 8], ["discerning", "有洞察力的", 8], ["erudite", "博学的", 8], ["fastidious", "挑剔严谨的", 8], ["magnanimous", "宽宏大量的", 8], ["altruistic", "利他的", 8], ["benevolent", "仁慈的", 8], ["conscientious", "认真尽责的", 8], ["diligent", "勤勉的", 8], ["assiduous", "刻苦专心的", 8], ["voracious", "贪婪求知的", 8], ["prolific", "多产的", 8], ["innovative", "创新的", 8], ["ingenious", "巧妙的", 8], ["culminate", "达到顶点", 8], ["corroborate", "证实；佐证", 8], ["substantiate", "用证据证实", 8], ["vindicate", "证明无辜/正确", 8], ["extrapolate", "推断；外推", 8], ["juxtapose", "并列对比", 8], ["reconcile", "调和；和解", 8], ["ameliorate", "改善；改良", 8], ["bolster", "加强；支撑", 8], ["galvanize", "激励；刺激", 8], ["precipitate", "促成；加速发生", 8], ["circumvent", "规避；绕过", 8], ["scrutinize", "仔细审查", 8], ["impartial", "公正不偏的", 4], ["cathedral", "大教堂", 6], ["buoyant", "有恢复力的；乐观的", 8], ["impetus", "推动力", 8]];
 
 /* 12 Stackable Calm-Focus Roguelite Buffs (No Countdown Pressure!) */
 const BUFF_POOL = [
@@ -1514,7 +1940,21 @@ const BOSSES = [
   { name:"无尽词域主宰", passive:"无尽缩放", color:"#fde047", icon:"trophy" }
 ];
 
-const todayISO = () => { const d=new Date(),p=n=>String(n).padStart(2,"0"); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`; };
+const deviceTZ = () => { try{ return Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Hong_Kong"; }catch(_){ return "Asia/Hong_Kong"; } };
+const tzOffsetMinutes = (d=new Date()) => -d.getTimezoneOffset();
+function localDay(d, tz){
+  const dt = d instanceof Date ? d : new Date();
+  let zone = tz;
+  if(!zone){ try{ zone = S && S.timezone; }catch(_){} }
+  zone = zone || deviceTZ();
+  try{
+    return new Intl.DateTimeFormat("en-CA", { timeZone: zone, year:"numeric", month:"2-digit", day:"2-digit" }).format(dt);
+  }catch(_){
+    const p = n => String(n).padStart(2,"0");
+    return `${dt.getFullYear()}-${p(dt.getMonth()+1)}-${p(dt.getDate())}`;
+  }
+}
+const todayISO = () => localDay(new Date());
 const addDays = (iso,n) => { const d=new Date(iso+"T00:00:00"); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); };
 const daysBetween = (a,b) => Math.max(0, Math.round((new Date(b+"T00:00:00")-new Date(a+"T00:00:00"))/86400000));
 
@@ -1554,7 +1994,16 @@ function fresh(){
       { id:"tr1", agent:"Auditor", tool:"plan()", source:"LOCAL", table:"llm_telemetry_logs", status:"OK", detail:"rule:dsr-scheduler-v1 · 本地 DSR 排程零 LLM 调用", sciMwh:0.01, ts:new Date().toISOString(), at:todayISO() }
     ],
     coachBrief:null,
-    susSessions:[]
+    lastAgentResult:null,
+    lastAgentRunAt:null,
+    agentUndoStack:[],
+    susSessions:[],
+    timezone:deviceTZ(),
+    tzOffsetMin:tzOffsetMinutes(),
+    lastOpenDay:localDay(new Date()),
+    participantId:"P-" + Math.random().toString(36).slice(2,6).toUpperCase(),
+    events:[],
+    qualityAudits:[]
   };
 }
 let S = fresh();
@@ -1569,7 +2018,8 @@ const RUNTIME = {
   corruptBackup: null,
   quotaError: false,
   compilerSlow: false,
-  selectedReplan: "defer"
+  selectedReplan: "defer",
+  simulateFail: false
 };
 const COMPILER_CFG = {
   endpoint: "https://openrouter.ai/api/v1/chat/completions",
@@ -1665,14 +2115,14 @@ const CognifyPG = {
       this.TABLES.forEach(t=>{
         const store = tx.objectStore(t.name);
         store.clear();
-        (snap[t.name] || []).slice(-120).forEach(row => store.put(row));
+        (snap[t.name] || []).slice(-500).forEach(row => store.put(row));
       });
     }catch(e){}
   },
   exportPostgresSQL(){
     const snap = this.getTablesSnapshot();
     const q = v => v == null ? "NULL" : typeof v === "number" ? String(v) : typeof v === "boolean" ? (v?"TRUE":"FALSE") : "'" + String(v).replace(/'/g,"''") + "'";
-    let sql = `-- Cognify PostgreSQL 16 Production Schema & Live Snapshot (10 Tables: 8 R1 + 2 R2)\n-- Generated by Cognify v1.8 on ${S.today}\n\n`;
+    let sql = `-- Cognify PostgreSQL 16 Production Schema & Live Snapshot (10 Tables: 8 R1 + 2 R2)\n-- Generated by Cognify v2.2 on ${S.today}\n\n`;
     sql += `CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, nickname TEXT, timezone TEXT, pilot_arm TEXT, created_at DATE);\n`;
     sql += `CREATE TABLE IF NOT EXISTS goals (id TEXT PRIMARY KEY, user_id TEXT REFERENCES users(id), title TEXT, deadline_days INT, daily_budget_min INT, target_words INT, status TEXT);\n`;
     sql += `CREATE TABLE IF NOT EXISTS nodes (id TEXT PRIMARY KEY, goal_id TEXT REFERENCES goals(id), chapter_order INT, title TEXT, est_minutes INT);\n`;
@@ -1872,6 +2322,69 @@ function logAgentTrace(agent, tool, table, status, detail, sciMwh, source){
   if(S.agentTraces.length > 30) S.agentTraces = S.agentTraces.slice(0, 30);
 }
 
+/* --- P0 ② Event Logger (open / start / finish / abandon / replan) & P1 ④ Cross-Day Guard --- */
+function logEvent(type, payload){
+  if(!Array.isArray(S.events)) S.events = [];
+  S.events.push({
+    t: Date.now(),
+    iso: new Date().toISOString(),
+    day: S.today || localDay(),
+    type,
+    payload: payload || {}
+  });
+  if(S.events.length > 2000) S.events = S.events.slice(-2000);
+}
+function evalEventMetrics(){
+  const ev = Array.isArray(S.events) ? S.events : [];
+  const openDays = new Set(ev.filter(e=>e.type==="open").map(e=>e.day)).size;
+  const starts = ev.filter(e=>e.type==="start").length;
+  const finishes = ev.filter(e=>e.type==="finish").length;
+  const abandons = ev.filter(e=>e.type==="abandon");
+  const abandonRate = starts ? Math.round((abandons.length / starts) * 100) : 0;
+  const avgAbandonQ = abandons.length
+    ? (abandons.reduce((a,e)=>a + Number((e.payload && e.payload.questionIndex) || 0), 0) / abandons.length).toFixed(1)
+    : "—";
+  const replans = ev.filter(e=>e.type==="replan");
+  const replanAccepted = replans.filter(e=>e.payload && e.payload.accepted !== false).length;
+  const replanRate = replans.length ? Math.round((replanAccepted / replans.length) * 100) : null;
+  const qa = Array.isArray(S.qualityAudits) ? S.qualityAudits : [];
+  const qaChecked = qa.length;
+  const qaWrong = qa.filter(x=>x.verdict==="wrong" || x.verdict==="edited").length;
+  const qaErrRate = qaChecked ? ((qaWrong / qaChecked) * 100).toFixed(1) : null;
+  return { openDays, starts, finishes, abandonCount:abandons.length, abandonRate, avgAbandonQ, replanTotal:replans.length, replanRate, qaChecked, qaWrong, qaErrRate };
+}
+function checkCrossDayOnBoot(simulatedDay){
+  const zone = deviceTZ();
+  S.timezone = zone;
+  S.tzOffsetMin = tzOffsetMinutes();
+  const curDay = simulatedDay || localDay(new Date(), zone);
+  const prevDay = S.lastOpenDay || S.today || curDay;
+  const gap = daysBetween(prevDay, curDay);
+  if(curDay !== prevDay){
+    S.today = curDay;
+    S.lastOpenDay = curDay;
+    if(S.todayDeferred && S.todayDeferred < curDay) S.todayDeferred = "";
+    if(gap >= 2){
+      S.missedDays = (S.missedDays || 0) + gap;
+      const dusty = Math.max(3, S.cards.filter(c=>c.seen && R(c) < 0.80).length);
+      const oldTargetDate = addDays(curDay, Math.max(1, S.goal.days));
+      const newTargetDate = addDays(oldTargetDate, S.missedDays);
+      const newMins = Math.min(30, Math.max(S.goal.minutes + 3, Math.ceil((dusty*1.2 + S.goal.minutes*Math.min(7, S.goal.days))/Math.max(1, Math.min(7, S.goal.days)))));
+      S.missedSnapshot = {
+        days: S.missedDays, dustyCount: dusty, oldTargetDate, newTargetDate,
+        newMins, capped: newMins >= 30, extraTotalMins: Math.max(9, (newMins - S.goal.minutes)*3)
+      };
+      logAgentTrace("Negotiator", "checkCrossDayOnBoot", "goals / events", "AUTO_DETECT", `跨天检测：距上次打开间隔 ${gap} 天（${prevDay} → ${curDay}），已自动弹出重排协商`, 0.00, "LOCAL");
+    }
+  }
+  const alreadyOpenedToday = (S.events || []).some(e=>e.type==="open" && e.day===curDay);
+  if(!alreadyOpenedToday || simulatedDay){
+    logEvent("open", { tz:zone, offsetMin:S.tzOffsetMin, prevDay, curDay, gap });
+  }
+  save();
+}
+
+
 /* --- Ch. 3A: Real Remote Material Compiler with 8s AbortController Timeout + Strict validateCompiled() --- */
 function validateCompiled(obj){
   if(!obj || typeof obj !== "object") throw new Error("响应不是有效 JSON 对象");
@@ -1904,6 +2417,12 @@ function validateCompiled(obj){
 }
 
 async function compileMaterialRemote(rawText, customTitle){
+  if(RUNTIME.simulateFail){
+    const msg = "开发者模拟失败开关已开启（演示降级路径）";
+    RUNTIME.mode = "SIMULATED"; RUNTIME.lastLatencyMs = 12; RUNTIME.lastError = msg;
+    logAgentTrace("Curriculum Compiler", "compileMaterialLocal", "nodes / cards", "FALLBACK", `fallback: ${msg}`, 0.02, "LOCAL");
+    throw new Error(msg);
+  }
   const key = (S.ai && S.ai.apiKey || "").trim();
   if(!key || key.length < 12) throw new Error("未配置 OpenRouter API Key");
   const model = activeModel();
@@ -1919,7 +2438,7 @@ async function compileMaterialRemote(rawText, customTitle){
         "Content-Type": "application/json",
         "Authorization": "Bearer " + key,
         "HTTP-Referer": "https://cognify-fyp.local",
-        "X-Title": "Cognify v1.8 Material Compiler"
+        "X-Title": "Cognify v2.2 Material Compiler"
       },
       body: JSON.stringify({
         model,
@@ -1954,7 +2473,8 @@ ${cleanText}`
     RUNTIME.lastModel = model;
     const tok = (data.usage && data.usage.total_tokens) || Math.round(cleanText.length / 3);
     S.telemetry.push({ pos:4, tokens:tok, model, latencyMs:ms, at:S.today });
-    logAgentTrace("Curriculum Compiler", "compileMaterialRemote", "nodes / cards / llm_telemetry_logs", `HTTP 200 · ${ms}ms`, `model:${model} · ${parsed.chapters.length} 章 · ${tok} tok`, Number((tok*0.0008).toFixed(2)), "REAL");
+    parsed.tokens = tok;
+    logAgentTrace("Curriculum Compiler", "compileMaterialRemote", "nodes / cards / llm_telemetry_logs", `HTTP 200 · ${ms}ms`, `model:${model} · ${parsed.chapters.length} 章 · tokens: ${tok}`, Number((tok*0.0008).toFixed(2)), "REAL");
     return parsed;
   }catch(err){
     clearTimeout(timer);
@@ -2085,6 +2605,10 @@ function commitCompiledCourse(compiled, sourceType){
     grade: compiled.grade || "Grade-B",
     sourceType: sourceType || "text",
     preview: compiled.chapters,
+    tokens: compiled.tokens || 0,
+    auditSample: compiled.chapters.flatMap(ch => ch.words || []).slice(0, 5).map((x, idx)=>({
+      idx, w: x.w, m: x.m, verdict: "", editedMeaning: ""
+    })),
     at: S.today
   };
   S.compiledVolumes.unshift(rec);
@@ -2240,6 +2764,7 @@ function resolveMissedChoice(choice){
   const snap = S.missedSnapshot || { days:3, dustyCount:6, oldTargetDate:addDays(S.today,14), newTargetDate:addDays(S.today,17), newMins:Math.min(30, S.goal.minutes+3), capped:false };
   if(choice === "dismiss"){
     // "我自己看看" — strictly ZERO writes to S.goal or S.replanLog!
+    logEvent("replan", { action:"dismiss", accepted:false, days:snap.days });
     S.missedSnapshot = null;
     save(); render();
     toast("已保留原计划，未做任何改写");
@@ -2269,6 +2794,7 @@ function resolveMissedChoice(choice){
     toast(`本周暂停推送新词（至 ${S.pauseNewUntil.slice(5)}），只做复习！`);
   }
   S.replanLog.unshift({ at: new Date().toISOString(), from: fromSummary, to: toSummary, reason: choice });
+  logEvent("replan", { action:choice, accepted:true, from:fromSummary, to:toSummary });
   if(S.replanLog.length > 20) S.replanLog = S.replanLog.slice(0, 20);
   logAgentTrace("Negotiator", "resolveMissedChoice", "goals / replanLog", "OK · 已写回", `reason:${choice} · ${fromSummary} → ${toSummary}`, 0.01, "LOCAL");
   S.missedDays = 0; S.missedSnapshot = null;
@@ -2282,6 +2808,7 @@ function deferTodayByOneDay(){
   S.replannedAt = new Date().toISOString();
   S.replanReason = "defer_1d";
   S.replanLog.unshift({ at: new Date().toISOString(), from: fromSummary, to: `顺延至明日（总计划 ${S.goal.days} 天）`, reason: "defer_1d" });
+  logEvent("replan", { action:"defer_1d", accepted:true, from:fromSummary });
   logAgentTrace("Negotiator", "deferTodayByOneDay", "goals / replanLog", "OK · 无痛顺延", "用户点击「今天没空？往后挪一天」，连签不惩罚", 0.01, "LOCAL");
   save(); render();
   toast("没关系，今天已无痛往后挪一天，明天继续！");
@@ -2349,6 +2876,21 @@ function vCompiler(){
       </div>
       <div class="word-chip-row">${(ch.words||[]).map(w=>`<span class="word-chip"><b>${esc(w.w)}</b> · ${esc(w.m)} <small style="color:var(--accent)">D₀ ${w.d0}</small></span>`).join("")}</div>
     </div>`).join("")}
+
+    ${Array.isArray(res.auditSample) && res.auditSample.length ? `<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <b style="font-size:12.5px">内容质量抽检（抽 ${res.auditSample.length} 张核对，错误率写入 telemetry）</b>
+        <span style="font-size:11px;color:var(--muted)">已检 ${res.auditSample.filter(x=>x.verdict).length}/${res.auditSample.length}</span>
+      </div>
+      ${res.auditSample.map((item, i)=>`<div class="qa-row">
+        <div style="min-width:0;flex:1"><b>${esc(item.w)}</b><span style="color:var(--muted)"> · ${esc(item.editedMeaning || item.m)}</span></div>
+        <div class="qa-btns">
+          <button class="qa-btn ${item.verdict==="ok"?"on-ok":""}" data-qa-idx="${i}" data-qa-v="ok" type="button">对</button>
+          <button class="qa-btn ${item.verdict==="wrong"?"on-bad":""}" data-qa-idx="${i}" data-qa-v="wrong" type="button">错</button>
+          <button class="qa-btn ${item.verdict==="edited"?"on-edit":""}" data-qa-idx="${i}" data-qa-v="edit" type="button">改</button>
+        </div>
+      </div>`).join("")}
+    </div>` : ""}
 
     <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)">
       <div style="font-size:13px;font-weight:700">每天能学多久？（点选即写入计划并进入今日页）</div>
@@ -2456,118 +2998,330 @@ function exportSusCsv(){
   toast("SUS 可用性测试 CSV 已导出（可直接写入 FYP 报告）");
 }
 
+
+/* ============================================================================
+   v2.1 ACTIONABLE AGENT ENGINE:
+   - Real Execution for Action ① (Schedule), ② (Replan), ③ (Weekly)
+   - Live Execution Result Card + One-Click Undo Snapshot Stack
+   - Developer "模拟失败" Switch for Live Fallback Demo
+============================================================================ */
+function relTimeAgo(iso){
+  if(!iso) return "尚未执行";
+  const diffSec = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+  if(diffSec < 15) return "刚刚";
+  if(diffSec < 60) return `${diffSec} 秒前`;
+  const mins = Math.floor(diffSec / 60);
+  if(mins < 60) return `${mins} 分钟前`;
+  return `${Math.floor(mins / 60)} 小时前`;
+}
+
+function pushUndoSnapshot(actionLabel){
+  if(!Array.isArray(S.agentUndoStack)) S.agentUndoStack = [];
+  S.agentUndoStack.push({
+    label: actionLabel,
+    at: new Date().toISOString(),
+    goal: JSON.parse(JSON.stringify(S.goal)),
+    alpha: S.alpha,
+    pauseNewUntil: S.pauseNewUntil,
+    missedDays: S.missedDays,
+    missedSnapshot: S.missedSnapshot ? JSON.parse(JSON.stringify(S.missedSnapshot)) : null,
+    replanLogLen: (S.replanLog || []).length,
+    coachBrief: S.coachBrief
+  });
+  if(S.agentUndoStack.length > 10) S.agentUndoStack = S.agentUndoStack.slice(-10);
+}
+
+function undoLastAgentAction(){
+  if(!Array.isArray(S.agentUndoStack) || !S.agentUndoStack.length){
+    toast("当前没有可撤销的执行记录");
+    return;
+  }
+  const snap = S.agentUndoStack.pop();
+  S.goal = snap.goal;
+  S.alpha = snap.alpha;
+  S.pauseNewUntil = snap.pauseNewUntil;
+  S.missedDays = snap.missedDays;
+  S.missedSnapshot = snap.missedSnapshot;
+  if(Array.isArray(S.replanLog) && S.replanLog.length > snap.replanLogLen){
+    S.replanLog = S.replanLog.slice(S.replanLog.length - snap.replanLogLen);
+  }
+  S.coachBrief = snap.coachBrief;
+  S.lastAgentResult = {
+    ok: true,
+    fallback: false,
+    title: `已撤销「${snap.label}」`,
+    summary: `已恢复到执行前状态：${S.goal.days} 天 · 每天 ${S.goal.minutes} 分钟 · 复习权重 ${Math.round(S.alpha*100)}%。`,
+    tables: "goals / replan_log (已回滚)",
+    ms: 1,
+    source: "LOCAL",
+    canUndo: S.agentUndoStack.length > 0
+  };
+  logAgentTrace("Agent Undo", "undoLastAgentAction", "goals / replan_log", "UNDO", `已撤销「${snap.label}」并恢复原计划`, 0.00, "LOCAL");
+  save(); render();
+  toast(`已撤销「${snap.label}」`);
+}
+
+function runAgentAction(actionId){
+  const t0 = performance.now();
+  const nowIso = new Date().toISOString();
+  S.lastAgentRunAt = nowIso;
+
+  // Developer Failure-Injection Path (Fix ④)
+  if(RUNTIME.simulateFail){
+    const ms = Math.max(2, Math.round(performance.now() - t0));
+    const names = { schedule:"今天该怎么排？", replan:"我掉队了，重排", weekly:"这周怎么样？" };
+    const fallbacks = {
+      schedule: "主排程服务模拟失败 → 已安全降级为本地保底模板：今天先做 5 张到期卡，其余不变（原数据未改动）。",
+      replan: "协商重排服务模拟失败 → 已停留在安全模式：保留当前契约，建议手动选择「保底 5 分钟」。",
+      weekly: "周报生成服务模拟失败 → 已降级为纯数字统计：已建档 " + S.cards.filter(c=>c.seen).length + " 词，不做主观总结。"
+    };
+    S.lastAgentResult = {
+      ok: false,
+      fallback: true,
+      title: `已触发降级兜底 · ${names[actionId] || actionId}`,
+      summary: fallbacks[actionId] || "已安全退回本地模板。",
+      tables: "无写入（只读降级保护）",
+      ms,
+      source: "LOCAL",
+      canUndo: (S.agentUndoStack || []).length > 0
+    };
+    logAgentTrace("Failure Fallback", "runAgentAction", "none (safe fallback)", "FALLBACK", `模拟失败注入：${names[actionId]} 已降级至本地模板 (${ms}ms)`, 0.01, "LOCAL");
+    save(); render();
+    toast("模拟失败已触发：已安全降级为本地模板");
+    return;
+  }
+
+  if(actionId === "schedule"){
+    pushUndoSnapshot("今天该怎么排");
+    const pBefore = plan();
+    const origCount = pBefore.reviewN + pBefore.newN;
+    const due = pBefore.dueTotal;
+    if(due >= 4){
+      S.alpha = 0.70;
+    }else{
+      S.alpha = 0.50;
+    }
+    const pAfter = plan();
+    const newCount = pAfter.reviewN + pAfter.newN;
+    const ms = Math.max(1, Math.round(performance.now() - t0));
+    const detail = due > 0
+      ? `今天安排 ${newCount} 张（原 ${origCount} 张）：优先抢救 ${pAfter.reviewN} 张快忘到期词，再学 ${pAfter.newN} 张新词。`
+      : `今天零到期欠账，安排 ${newCount} 张核心新词（复习权重 ${Math.round(S.alpha*100)}%），预计 ${Math.max(4, Math.round(S.goal.minutes*0.5))} 分钟。`;
+    S.lastAgentResult = {
+      ok: true, fallback: false,
+      title: `已排好今日顺序：${newCount} 张`,
+      summary: detail,
+      tables: "plans、srs_state",
+      ms, source: "LOCAL", canUndo: true
+    };
+    logAgentTrace("Daily Scheduler", "runAgentAction('schedule')", "plans / srs_state", "OK · LOCAL", `${detail} (${ms}ms)`, 0.01, "LOCAL");
+    save(); render();
+    toast("今日排程已更新（可随时撤销）");
+  }else if(actionId === "replan"){
+    pushUndoSnapshot("掉队重排");
+    const pBefore = plan();
+    const origTotal = pBefore.reviewN + pBefore.newN;
+    const oldDays = S.goal.days;
+    const shift = Math.max(3, S.missedDays || 3);
+    S.goal.days = oldDays + shift;
+    S.pauseNewUntil = addDays(S.today, 3);
+    S.replannedAt = nowIso;
+    S.replanReason = "agent_replan";
+    S.missedDays = 0; S.missedSnapshot = null;
+    S.replanLog.unshift({ at: nowIso, from: `${oldDays}天 · 今日${origTotal}张`, to: `${S.goal.days}天 · 暂停新词3天专注擦灰`, reason: "agent_replan" });
+    logEvent("replan", { action:"agent_replan", accepted:true, shift });
+    const pAfter = plan();
+    const newTotal = Math.max(4, pAfter.reviewN + pAfter.newN);
+    const ms = Math.max(1, Math.round(performance.now() - t0));
+    S.lastAgentResult = {
+      ok: true, fallback: false,
+      title: `已重排：今天 ${newTotal} 张（原 ${origTotal} 张）`,
+      summary: `截止期限顺延 +${shift} 天（至 ${S.goal.days} 天），未来 3 天暂停新词专注清理积灰，连签不清零。`,
+      tables: "goals、replan_log",
+      ms, source: "LOCAL", canUndo: true
+    };
+    logAgentTrace("Negotiator", "runAgentAction('replan')", "goals / replan_log", "OK · 已写回", `顺延 +${shift} 天，今日任务从 ${origTotal} 张压至 ${newTotal} 张 (${ms}ms)`, 0.01, "LOCAL");
+    save(); render();
+    toast("已为你无痛重排（不满意可一键撤销）");
+  }else if(actionId === "weekly"){
+    pushUndoSnapshot("本周复盘诊断");
+    const seen = S.cards.filter(c=>c.seen).length;
+    const dusty = S.cards.filter(c=>c.seen && R(c) < 0.80).length;
+    const sess = S.history.length;
+    const acc = sess ? Math.round(S.history.reduce((a,h)=>a+(h.acc||80),0)/sess) : 0;
+    const ms = Math.max(1, Math.round(performance.now() - t0));
+    const brief = sess < 3
+      ? `本周样本较少（${sess} 局 · 已建档 ${seen} 词 · 积灰 ${dusty} 词）。建议先完成 3 局练习，下周再调比例。`
+      : `本周已完成 ${sess} 局（均正确率 ${acc}%），已建档 ${seen} 词、积灰 ${dusty} 词。下周只改一件：${dusty>=3 ? "先把这 " + dusty + " 张积灰词清完再开新卷。" : "把你的真实课堂 PDF 导进编译器开刷。"}`;
+    S.coachBrief = brief;
+    S.lastAgentResult = {
+      ok: true, fallback: false,
+      title: "本周复盘已生成",
+      summary: brief,
+      tables: "reviews、weekly_brief",
+      ms, source: "LOCAL", canUndo: true
+    };
+    logAgentTrace("Weekly Coach", "runAgentAction('weekly')", "reviews / weekly_brief", "OK · LOCAL", `${brief} (${ms}ms)`, 0.01, "LOCAL");
+    save(); render();
+    toast("本周复盘已生成");
+  }
+}
+
+function todayCapsuleInfo(){
+  const isSun = new Date().getDay() === 0;
+  if(S.missedSnapshot || S.missedDays >= 2){
+    return { dot:"warn", text:`你缺了 ${Math.max(2, S.missedDays||3)} 天，我重排一下？`, tag:"去重排 ›" };
+  }
+  if(isSun || S.history.length >= 3){
+    return { dot:"ok", text:"这周怎么样？点我看 3 条复盘结论", tag:"看复盘 ›" };
+  }
+  return { dot:"", text:"问我：今天该怎么排？", tag:"问教练 ›" };
+}
+
 function vAgent(){
   const hasKey = !!(S.ai && S.ai.apiKey && S.ai.apiKey.trim().length > 10);
   const calls = S.telemetry.length;
   const f = feasibilityCalc(S.goal);
   const totalSci = (S.agentTraces || []).reduce((a,t)=>a+(t.sciMwh||0), 0).toFixed(2);
+  const res = S.lastAgentResult;
+
   return `
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;gap:6px">
-    <p class="tagline" style="margin:0">${ICO.bot(12)} Agent 状态与审计</p>
+    <p class="tagline" style="margin:0">${ICO.bot(12)} Cognify 学习教练</p>
+    <button class="extract-btn" data-go="today" type="button">返回今日</button>
+  </div>
+  <h1>学习教练</h1>
+
+  <div class="ag-status-bar">
     <div style="display:flex;align-items:center;gap:6px">
       ${modeBadge(RUNTIME.mode, RUNTIME.lastLatencyMs)}
-      <button class="extract-btn" data-go="db" type="button">${ICO.db(13)} 十表库</button>
+      ${RUNTIME.simulateFail ? `<span class="src-pill MOCK">模拟失败 ON</span>` : ""}
     </div>
-  </div>
-  <h1>五位受控行动 Agent</h1>
-  <p class="lead">聊天没有价值，能安全修改学习状态的 Agent 才有。每个 Agent 严格遵守 <code>Input Schema → Tool Call → Output Schema → Fallback</code>，对话教练降级为底部只读抽屉。</p>
-
-  <div class="agent-card">
-    <div class="agent-card-head">
-      <b>1. Goal Parser（目标解析器）</b>
-      <span class="agent-badge">写 goals 表</span>
-    </div>
-    <div class="agent-flow"><b>触发</b>：用户一句自然语言 → <b>工具</b>：parse_goal(topic, deadline, budget) → <b>失败兜底</b>：追问 1 个明确问题，绝不乱猜</div>
-    <div style="display:flex;gap:6px">
-      <input class="txt-input" id="agGoalInput" value="${esc(S.goal.text)}" placeholder="如：21 天掌握 300 个软件工程词，每天 20 分钟" style="font-size:12px">
-      <button class="btn small" id="runGoalParserBtn" type="button" style="margin:0;white-space:nowrap">执行</button>
-    </div>
+    <span>上次执行：${relTimeAgo(S.lastAgentRunAt)}</span>
   </div>
 
-  <div class="agent-card">
-    <div class="agent-card-head">
-      <b>2. Curriculum Compiler（教材编译器）</b>
-      <span class="agent-badge">写 nodes / cards</span>
-    </div>
-    <div class="agent-flow"><b>触发</b>：粘贴教材 / 上传 PDF → <b>工具</b>：split_chapters + gen_cards + init_D0() → <b>失败兜底</b>：降级本地 Grade-B 模板课纲</div>
-    <div style="display:flex;gap:7px">
-      <button class="btn small" data-go="compiler" type="button" style="margin:0;flex:1">${ICO.sparkle(13)} 打开完整教材编译器</button>
-      <button class="btn ghost small" id="agentCompileVolBtn" type="button" style="margin:0" ${AGENT_BUSY?"disabled":""}>一键编译 8 词</button>
-    </div>
-  </div>
-
-  <div class="agent-card">
-    <div class="agent-card-head">
-      <b>3. Negotiator（可行性谈判官）</b>
-      <span class="agent-badge">${f.feasible ? `覆盖 ${f.coverage}%` : `警告 ${f.coverage}%`}</span>
-    </div>
-    <div class="agent-flow"><b>触发</b>：覆盖率 &lt; 95% 或掉队缺课 → <b>工具</b>：compute_3_options(延期/减量/加时) → <b>失败兜底</b>：停在谈判页，不强行签约</div>
-    <div style="display:flex;gap:7px">
-      <button class="btn small" data-go="plan" type="button" style="margin:0;flex:1">进入可行性契约谈判</button>
-      <button class="btn ghost small" id="agSimMissBtn" type="button" style="margin:0">模拟缺课 3 天</button>
-    </div>
-  </div>
-
-  <div class="agent-card">
-    <div class="agent-card-head">
-      <b>4. Weekly Coach（周报教练）</b>
-      <span class="agent-badge">读 reviews 表</span>
-    </div>
-    <div class="agent-flow"><b>触发</b>：每周日 / 掉队后 → <b>工具</b>：summarise_reviews() + 1 条具体调整 → <b>失败兜底</b>：只展示真实统计数字，不编故事</div>
-    ${S.coachBrief ? `<div class="dsr-reason" style="margin-top:0">${esc(S.coachBrief)}</div>` : ""}
-    <button class="btn ghost small" id="runWeeklyCoachBtn" type="button" style="margin:0;width:100%">生成本周数据化诊断与 1 条调整建议</button>
-  </div>
-
-  <div class="agent-card">
-    <div class="agent-card-head">
-      <b>5. Auditor（遥测与能耗审计员）</b>
-      <span class="agent-badge">${calls} 次调用 · ${totalSci} mWh</span>
-    </div>
-    <div class="agent-flow"><b>触发</b>：每次模型调用 → <b>工具</b>：log_telemetry + ISO/IEC 21031 SCI 能耗计算 → <b>失败兜底</b>：仅记录失败，绝不阻断学习</div>
-    <button class="btn ghost small" data-go="db" type="button" style="margin:0;width:100%">${ICO.db(13)} 查看 llm_telemetry_logs 与十表真库</button>
-  </div>
-
-  <div class="card">
-    <div class="card-title"><span class="badge-ico">${ICO.shield(15)}</span>Agent 执行轨迹审计（最近 ${(S.agentTraces||[]).length} 条）</div>
-    ${(S.agentTraces||[]).slice(0,8).map(t=>`<div class="trace-item">
-      <div class="trace-item-top">
-        <span><span class="src-pill ${esc(t.source||"LOCAL")}">${esc(t.source||"LOCAL")}</span><code>${esc(t.tool)}</code></span>
-        <span style="color:var(--muted);font-family:monospace;font-size:10.5px">${t.ts ? fmtClock(t.ts) : esc(t.at)}</span>
+  <div class="ag-action-list">
+    <div class="ag-row">
+      <div class="ag-row-left">
+        <span class="ag-num">1</span>
+        <div>
+          <div class="ag-row-title">今天该怎么排？</div>
+          <div class="ag-row-sub">按遗忘风险排定今日最优学习顺序</div>
+        </div>
       </div>
-      <div style="color:var(--ink);margin-top:2px">${esc(t.detail)}</div>
-      <div style="font-size:10.5px;color:var(--muted);margin-top:2px">${esc(t.agent)} · 表：<code>${esc(t.table)}</code> · ${esc(t.status)}</div>
-    </div>`).join("")}
+      <button class="ag-run-btn" data-ag-run="schedule" type="button">执行</button>
+    </div>
+
+    <div class="ag-row">
+      <div class="ag-row-left">
+        <span class="ag-num">2</span>
+        <div>
+          <div class="ag-row-title">我掉队了，重排</div>
+          <div class="ag-row-sub">无痛顺延并暂停新词，连签不清零</div>
+        </div>
+      </div>
+      <button class="ag-run-btn" data-ag-run="replan" type="button">执行</button>
+    </div>
+
+    <div class="ag-row">
+      <div class="ag-row-left">
+        <span class="ag-num">3</span>
+        <div>
+          <div class="ag-row-title">这周怎么样？</div>
+          <div class="ag-row-sub">基于真实答题记录输出复盘与 1 条建议</div>
+        </div>
+      </div>
+      <button class="ag-run-btn" data-ag-run="weekly" type="button">执行</button>
+    </div>
+
+    <div class="ag-row">
+      <div class="ag-row-left">
+        <span class="ag-num">4</span>
+        <div>
+          <div class="ag-row-title">把材料变成课程</div>
+          <div class="ag-row-sub">贴教材或 PDF，拆出章节、词卡与 D₀</div>
+        </div>
+      </div>
+      <button class="ag-run-btn ghost" data-go="compiler" type="button">去编译器</button>
+    </div>
   </div>
 
-  <div class="card">
-    <div class="card-title"><span class="badge-ico">${ICO.shield(15)}</span>OpenRouter 网关配置（OWASP 四层防护）</div>
-    <div style="font-size:11.5px;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between">
-      <span><i class="status-dot ${hasKey?"ok":""}"></i>${hasKey?"已配置 Key（仅存于本机浏览器）":"未配置 Key（当前使用本地确定性降级）"}</span>
-      <b style="color:var(--muted)">已审计 ${calls} 次</b>
+  ${res ? `<div class="ag-result-card ${res.fallback?"fallback":""}">
+    <div class="ag-result-head">
+      <span>${res.fallback ? "⚠ " : "✓ "}${esc(res.title)}</span>
+      <span class="src-pill ${esc(res.source||"LOCAL")}">${esc(res.source||"LOCAL")} · ${res.ms}ms</span>
     </div>
-    <input class="txt-input" id="orKeyInput" type="password" value="${esc(S.ai.apiKey||"")}" placeholder="粘贴你的 OpenRouter API Key (sk-or-v1-...)">
-    <div style="display:flex;gap:7px;margin-top:8px">
-      <select class="txt-input" id="orModelSelect" style="flex:1">
-        ${[
-          ["deepseek/deepseek-chat","DeepSeek Chat (推荐·低成本)"],
-          ["deepseek/deepseek-chat-v3-0324","DeepSeek V3 0324"],
-          ["openai/gpt-4.1-mini","GPT-4.1 Mini"],
-          ["google/gemini-2.0-flash-001","Gemini 2.0 Flash"]
-        ].map(([v,lbl])=>`<option value="${v}" ${S.ai.model===v?"selected":""}>${lbl}</option>`).join("")}
-      </select>
-      <button class="btn small" id="saveAiKeyBtn" type="button" style="margin:0">保存</button>
+    <div class="ag-result-body">${esc(res.summary)}</div>
+    <div class="ag-result-meta">写入：${esc(res.tables)}</div>
+    <div class="ag-result-foot">
+      ${res.canUndo ? `<button class="undo-btn" id="undoAgentBtn" type="button">↩ 撤销</button>` : ""}
+      <button class="undo-btn" data-go="today" type="button">回今日页看效果 ›</button>
     </div>
-    <input class="txt-input" id="orCustomModel" value="${esc(S.ai.customModel||"")}" placeholder="可选：自定义 OpenRouter 模型 ID（留空则用上方所选）" style="margin-top:7px;font-size:11.5px">
-    <div class="owasp-strip">
-      <span class="owasp-tag">L1 注入/PII隔离</span>
-      <span class="owasp-tag">L2 Strict JSON</span>
-      <span class="owasp-tag">L3 2×重试降级</span>
-      <span class="owasp-tag">L4 遥测审计</span>
-    </div>
-  </div>
+  </div>` : ""}
 
-  <details class="readonly-drawer">
-    <summary><span>${ICO.bot(14)} 问教练（只读问答 · 严禁修改任何学习状态）</span><span>展开 ▾</span></summary>
+  <details class="readonly-drawer" style="margin-top:0;margin-bottom:9px">
+    <summary><span>▸ 技术契约（五个 Agent 的 Schema 与目标解析）</span><span>展开 ▾</span></summary>
+    <div style="margin-top:10px">
+      <div class="agent-flow"><b>1. Goal Parser</b>：自然语言 → <code>parseGoalContractLocal()</code> → <code>goals</code>（兜底：追问不猜）</div>
+      <div style="display:flex;gap:6px;margin-bottom:8px">
+        <input class="txt-input" id="agGoalInput" value="${esc(S.goal.text)}" placeholder="如：21 天掌握 300 词，每天 20 分钟" style="font-size:12px">
+        <button class="btn small" id="runGoalParserBtn" type="button" style="margin:0;white-space:nowrap">解析</button>
+      </div>
+      <div class="agent-flow"><b>2. Curriculum Compiler</b>：教材/PDF → <code>compileMaterialRemote()</code> → <code>nodes/cards</code>（兜底：本地 NLP）</div>
+      <div class="agent-flow"><b>3. Negotiator</b>：覆盖率 ${f.coverage}% / 掉队 → <code>resolveMissedChoice()</code> → <code>goals/replanLog</code></div>
+      <div class="agent-flow"><b>4. Weekly Coach</b>：reviews 统计 → <code>runWeeklyCoachLocal()</code> → <code>weekly_brief</code></div>
+      <div class="agent-flow"><b>5. Auditor</b>：每次调用 → <code>logAgentTrace()</code> → <code>llm_telemetry_logs</code></div>
+      <div style="display:flex;gap:7px;margin-top:8px">
+        <button class="btn ghost small" id="agentCompileVolBtn" type="button" style="flex:1;margin:0" ${AGENT_BUSY?"disabled":""}>一键编译 8 词入库</button>
+        <button class="btn ghost small" id="agSimMissBtn" type="button" style="margin:0">模拟缺课 3 天</button>
+      </div>
+    </div>
+  </details>
+
+  <details class="readonly-drawer" style="margin-top:0;margin-bottom:9px">
+    <summary><span>▸ 开发者检视（十表库 / 遥测 / SCI / 模拟失败）</span><span>展开 ▾</span></summary>
+    <div style="margin-top:10px">
+      <div class="fail-toggle">
+        <div>
+          <b style="color:var(--bad)">模拟失败开关（答辩演示降级用）</b>
+          <div style="font-size:11px;color:var(--muted)">开启后点击上方「执行」或「编译」将强制触发降级兜底路径</div>
+        </div>
+        <button class="btn small ${RUNTIME.simulateFail?"danger":"ghost"}" id="toggleSimFailBtn" type="button" style="margin:0">${RUNTIME.simulateFail?"已开启":"关闭中"}</button>
+      </div>
+
+      <div style="font-size:11.5px;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between">
+        <span><i class="status-dot ${hasKey?"ok":""}"></i>OpenRouter Key（${hasKey?"已配置":"未配置·本地降级"}）</span>
+        <b style="color:var(--muted)">${calls} 次 · ${totalSci} mWh</b>
+      </div>
+      <input class="txt-input" id="orKeyInput" type="password" value="${esc(S.ai.apiKey||"")}" placeholder="粘贴 OpenRouter API Key (sk-or-v1-...)">
+      <div style="display:flex;gap:7px;margin-top:7px">
+        <select class="txt-input" id="orModelSelect" style="flex:1">
+          ${[
+            ["deepseek/deepseek-chat","DeepSeek Chat (推荐)"],
+            ["deepseek/deepseek-chat-v3-0324","DeepSeek V3 0324"],
+            ["openai/gpt-4.1-mini","GPT-4.1 Mini"],
+            ["google/gemini-2.0-flash-001","Gemini 2.0 Flash"]
+          ].map(([v,lbl])=>`<option value="${v}" ${S.ai.model===v?"selected":""}>${lbl}</option>`).join("")}
+        </select>
+        <button class="btn small" id="saveAiKeyBtn" type="button" style="margin:0">保存</button>
+      </div>
+      <input class="txt-input" id="orCustomModel" value="${esc(S.ai.customModel||"")}" placeholder="可选自定义模型 ID" style="margin-top:6px;font-size:11.5px">
+
+      <div style="font-size:12px;font-weight:700;margin:12px 0 6px">执行轨迹日志（最近 ${(S.agentTraces||[]).length} 条）</div>
+      ${(S.agentTraces||[]).slice(0,6).map(t=>`<div class="trace-item">
+        <div class="trace-item-top">
+          <span><span class="src-pill ${esc(t.source||"LOCAL")}">${esc(t.source||"LOCAL")}</span><code>${esc(t.tool)}</code></span>
+          <span style="color:var(--muted);font-family:monospace;font-size:10.5px">${t.ts ? fmtClock(t.ts) : esc(t.at)}</span>
+        </div>
+        <div style="color:var(--ink);margin-top:2px">${esc(t.detail)}</div>
+      </div>`).join("")}
+
+      <button class="btn ghost small" data-go="db" type="button" style="width:100%;margin-top:6px">${ICO.db(13)} 打开 PostgreSQL 十表数据库检视器</button>
+    </div>
+  </details>
+
+  <details class="readonly-drawer" style="margin-top:0">
+    <summary><span>${ICO.bot(14)} 问教练（只读问答 · 严禁修改任何状态）</span><span>展开 ▾</span></summary>
     <div style="margin-top:10px">
       <div class="chip-row">
         <button class="qchip" data-qchip="分析我目前书架最容易忘的词，给我3条具体记忆钩子" type="button">诊断易忘词</button>
@@ -2641,8 +3395,25 @@ function load(){
     if(!Array.isArray(S.agentTraces)) S.agentTraces = fresh().agentTraces;
     if(!Array.isArray(S.susSessions)) S.susSessions = [];
     if(!Array.isArray(S.replanLog)) S.replanLog = [];
+    if(!Array.isArray(S.agentUndoStack)) S.agentUndoStack = [];
+    if(!Array.isArray(S.events)) S.events = [];
+    if(!Array.isArray(S.qualityAudits)) S.qualityAudits = [];
+    if(!S.timezone) S.timezone = deviceTZ();
+    if(!S.lastOpenDay) S.lastOpenDay = S.today || localDay();
+    if(!S.participantId) S.participantId = "P-" + Math.random().toString(36).slice(2,6).toUpperCase();
     if(typeof S.pauseNewUntil !== "string") S.pauseNewUntil = "";
     S.cards.forEach(c=>{ if(!Array.isArray(c.sLog)) c.sLog = []; });
+    // v2.2 Auto-merge expanded 320-word graded curriculum without losing user progress
+    const existingSet = new Set(S.cards.map(c=>String(c.w||"").toLowerCase()));
+    let maxCid = S.cards.reduce((mx,c)=>Math.max(mx, Number(c.id)||0), 0);
+    WORDS.forEach(w=>{
+      if(!existingSet.has(w[0].toLowerCase())){
+        maxCid++;
+        S.cards.push({ id:maxCid, w:w[0], m:w[1], ch:w[2], S:0, D:5, seen:false, due:"", last:"", reps:0, lapses:0, sLog:[] });
+        existingSet.add(w[0].toLowerCase());
+      }
+    });
+    Object.keys(CHAPTER_META).forEach(k=>{ if(!S.chapterNames[k]) S.chapterNames[k] = CHAPTER_META[k]; });
         S.goal = Object.assign(fresh().goal, o.goal || {});
         S.skillStats = Object.assign(fresh().skillStats, o.skillStats || {});
         S.ai = Object.assign(fresh().ai, o.ai || {});
@@ -2661,6 +3432,10 @@ function load(){
 /* ---------- DSR Memory Model (R = 0.9^(t/S)) ---------- */
 const R      = c => c.seen ? Math.pow(0.9, daysBetween(c.last, S.today) / Math.max(0.4, c.S)) : 1;
 const dustOf = c => c.seen ? 1 - R(c) : 1;
+const cardPriority = c => {
+  const r = R(c), d = Number(c.D || 5);
+  return Math.max(0, (1 - r) * (1 + (d - 5) * 0.1));
+};
 const stable = c => c.seen && c.S >= 7;
 const isDue  = c => c.seen && c.due && c.due <= S.today;
 
@@ -2685,7 +3460,7 @@ function reviewUpdate(c, right, secs){
 }
 
 function newPool(ch){ return S.cards.filter(c=>!c.seen && (!ch || c.ch===ch)); }
-function reviewPool(ch){ return S.cards.filter(c=>isDue(c) && (!ch || c.ch===ch)).sort((a,b)=>R(a)-R(b)); }
+function reviewPool(ch){ return S.cards.filter(c=>isDue(c) && (!ch || c.ch===ch)).sort((a,b)=>cardPriority(b)-cardPriority(a)); }
 function plan(){
   const budget = S.goal.minutes;
   const reviewShare = Math.round(budget * (0.4 + S.alpha*0.2));
@@ -2839,7 +3614,7 @@ function pickNextCard(s){
   else if(s.mode === "new") pool = newPool();
   else if(s.mode === "review" || s.floor) pool = reviewPool();
   if(!pool.length) pool = reviewPool().concat(newPool());
-  if(!pool.length) pool = S.cards.slice().sort((a,b)=>R(a)-R(b));
+  if(!pool.length) pool = S.cards.slice().sort((a,b)=>cardPriority(b)-cardPriority(a));
   const filtered = pool.filter(c => c.id !== s.lastCardId);
   const src = filtered.length ? filtered : pool;
   return src[Math.floor(Math.random() * Math.min(6, src.length))] || S.cards[0];
@@ -2917,6 +3692,7 @@ function startBattle(mode, opts){
   };
   setupOmniTurn(s);
   S.session = s; S.screen = "session";
+  logEvent("start", { mode, wave:1, floor, chScope });
   save(); render();
 }
 
@@ -3189,6 +3965,11 @@ function finishBattle(win){
   const s = S.session || {right:0,total:0,bestCombo:0,wave:1,totalDmg:0,maxHit:0,buffs:{}};
   const buffCount = Object.values(s.buffs||{}).reduce((a,b)=>a+b, 0);
   S.last = { right:s.right, total:s.total, combo:s.bestCombo, wave:s.wave, totalDmg:s.totalDmg, maxHit:s.maxHit, buffCount, win:!!win };
+  if(win){
+    logEvent("finish", { mode:s.mode, wave:s.wave, answered:s.total, right:s.right });
+  }else{
+    logEvent("abandon", { mode:s.mode, wave:s.wave, questionIndex:s.total + 1, answered:s.total, right:s.right });
+  }
   if(s.wave > (S.bestWave||0)) S.bestWave = s.wave;
   if(s.right > 0){
     const idx = S.weekProgress.findIndex(x=>!x);
@@ -3317,14 +4098,71 @@ function vToday(){
     </div>
   </div>
 
-  <button class="moat-card" data-go="compiler" type="button">
-    <div class="moat-ico">${ICO.sparkle(22)}</div>
-    <div style="flex:1;min-width:0">
-      <b>把你的课本 / PPT / PDF 变成课程 <span class="moat-pill">多邻国做不到</span></b>
-      <span>贴教材 → 章节与 D₀ 词卡（支持真实 API + 断网降级）· 已编译 ${S.compiledVolumes.length} 份</span>
-    </div>
-    <div style="opacity:.8">${ICO.chevR(18)}</div>
-  </button>
+  ${(()=>{ const c = todayCapsuleInfo(); return `<button class="slim-capsule" data-go="agent" type="button">
+    <span class="sc-dot ${c.dot}"></span>
+    <span class="sc-txt">${esc(c.text)}</span>
+    <span class="sc-tag">${esc(c.tag)}</span>
+  </button>`; })()}
+
+  <div class="hub-title">
+    <h2>${ICO.swords(15)} 训练模式中心</h2>
+    <span>词库 ${S.cards.length} 词 · 8 个分级卷</span>
+  </div>
+
+  <div class="mode-grid-2">
+    <button class="mode-tile mt-omni" data-start="omni" type="button">
+      <div class="mt-top"><div class="mt-ico">${ICO.sparkle(18)}</div><span class="mt-badge">四维融合</span></div>
+      <div><b>全技能肉鸽远征</b><small>飞牌·盲听·语法·造句连击</small></div>
+    </button>
+
+    <button class="mode-tile mt-rogue" data-start="roguelite" type="button">
+      <div class="mt-top"><div class="mt-ico">${ICO.swords(18)}</div><span class="mt-badge">Wave ${S.bestWave||1}</span></div>
+      <div><b>无尽卡牌肉鸽</b><small>12 种叠层 Buff · 零倒计时</small></div>
+    </button>
+
+    <button class="mode-tile" data-start="parkour" type="button">
+      <div class="mt-top"><div class="mt-ico">${ICO.zap(18)}</div><span class="mt-badge">3D 跑酷</span></div>
+      <div><b>三道单词跑酷</b><small>最高 ${S.wordBest||0} 分 · 同源结算</small></div>
+    </button>
+
+    <button class="mode-tile mt-comp" data-go="compiler" type="button">
+      <div class="mt-top"><div class="mt-ico">${ICO.upload(18)}</div><span class="mt-badge">AI 编译</span></div>
+      <div><b>教材变课程</b><small>贴文本/PDF 拆章 · 已编 ${S.compiledVolumes.length} 份</small></div>
+    </button>
+  </div>
+
+  <div class="quick-strip">
+    <button class="quick-mini ${p.newN?"":"dim"}" data-start="new" type="button">
+      <span style="color:var(--accent)">${ICO.book(18)}</span>
+      <div><b>新学卡牌战</b><small>${p.newN ? p.newN+" 个新词待学" : "已全部上架"}</small></div>
+    </button>
+    <button class="quick-mini ${p.reviewN?"":"dim"}" data-start="review" type="button">
+      <span style="color:var(--good)">${ICO.sparkle(18)}</span>
+      <div><b>擦灰复习战</b><small>${p.dueTotal ? p.dueTotal+" 张到期急复" : "暂无到期欠账"}</small></div>
+    </button>
+  </div>
+
+  <div class="hub-title">
+    <h2>${ICO.layers(15)} 专项技能工坊</h2>
+    <span>与书架词卡同源联动</span>
+  </div>
+  <div class="skill-grid">
+    <button class="skill-btn" data-go="grammar" type="button">
+      <div class="sb-ico gr">${ICO.puzzle(18)}</div>
+      <b>语法工坊</b>
+      <small>句块拼装 · 已练 ${S.skillStats.grammarDone}</small>
+    </button>
+    <button class="skill-btn" data-go="listening" type="button">
+      <div class="sb-ico li">${ICO.headph(18)}</div>
+      <b>听力实验</b>
+      <small>盲听精解 · 已练 ${S.skillStats.listenDone}</small>
+    </button>
+    <button class="skill-btn" data-go="writing" type="button">
+      <div class="sb-ico wr">${ICO.pen(18)}</div>
+      <b>微写作坊</b>
+      <small>造句评分 · 已写 ${S.skillStats.writeDone}</small>
+    </button>
+  </div>
 
   <div class="coffee-bar">
     <div style="display:flex;align-items:center;gap:8px;min-width:0">
@@ -3332,7 +4170,7 @@ function vToday(){
       <span><b>弹性储备</b> · 剩余 <b>${S.reservesLeft}/2</b></span>
     </div>
     <div style="display:flex;gap:6px">
-      <button class="coffee-btn" id="simMiss3Days" type="button" style="background:rgba(245,158,11,.16);color:#b45309">模拟缺课3天</button>
+      <button class="coffee-btn coffee-btn-warn" id="simMiss3Days" type="button">模拟缺课3天</button>
       <button class="coffee-btn" id="useReserve" type="button">保底/请假</button>
     </div>
   </div>
@@ -3341,66 +4179,6 @@ function vToday(){
     <b>${ICO.alert(14)} 当前计划覆盖率仅 ${f.coverage}%（需协商调整）</b>
     <span>${S.goal.days} 天背 ${S.goal.target} 词超出每日 ${S.goal.minutes} 分钟预算，点此进入可行性谈判 ›</span>
   </div>` : ""}
-
-  <details class="more-modes">
-    <summary><span>今天还有更多训练模式（全技能远征 / 跑酷 / 听说写）</span><span style="color:var(--accent);font-size:12px">展开 ▾</span></summary>
-    <div style="margin-top:10px">
-      <button class="task omni" data-start="omni" type="button">
-        <div class="ico g5">${ICO.sparkle(20)}</div>
-        <div class="txt">
-          <b>全技能融合肉鸽远征 <span class="pill-tag">多邻国做不到</span></b>
-          <span>同一 Boss 轮换：飞牌词义 → 盲听拦截 → 语法咒语 → 造句终结技 · 共享 12 种叠层 Buff</span>
-        </div>
-        <div class="chev">${ICO.chevR(18)}</div>
-      </button>
-
-      <button class="task featured" data-start="roguelite" type="button">
-        <div class="ico g4">${ICO.swords(20)}</div>
-        <div class="txt">
-          <b>无尽卡牌肉鸽战 <span class="pill-tag">无倒计时</span></b>
-          <span>选中文牌打出斩击 · 12种叠层Buff · 纪录 Wave ${S.bestWave||1}${S.maxHit?` · 最高 ${S.maxHit}`:""}</span>
-        </div>
-        <div class="chev">${ICO.chevR(18)}</div>
-      </button>
-
-      <button class="task ${p.newN?"":"dim"}" data-start="new" type="button">
-        <div class="ico">${ICO.book(19)}</div>
-        <div class="txt"><b>新学卡牌战</b><span>${p.newN? p.newN+" 个新词待上架 · 首次认记" : "当前词库已全部上架或本周暂停新词"}</span></div>
-        ${p.newN?`<div class="chev">${ICO.chevR(18)}</div>`:""}
-      </button>
-
-      <button class="task ${p.reviewN?"":"dim"}" data-start="review" type="button">
-        <div class="ico g2">${ICO.sparkle(19)}</div>
-        <div class="txt"><b>擦灰复习战</b><span>${p.dueTotal? p.dueTotal+" 张到期 · 优先清理最厚灰尘" : "今天没有到期的卡"}</span></div>
-        ${p.reviewN?`<div class="chev">${ICO.chevR(18)}</div>`:""}
-      </button>
-
-      <button class="task" data-start="parkour" type="button">
-        <div class="ico g3">${ICO.zap(19)}</div>
-        <div class="txt"><b>实战 · 三道单词跑酷</b><span>三条跑道冲刺 · 跑满 10 关同源结算</span></div>
-        <div class="chev">${ICO.chevR(18)}</div>
-      </button>
-
-      <h2>${ICO.layers(15)} 全技能训练工坊（同源记忆联动）</h2>
-      <div class="skill-grid">
-        <button class="skill-btn" data-go="grammar" type="button">
-          <div class="sb-ico gr">${ICO.puzzle(18)}</div>
-          <b>语法工坊</b>
-          <small>句块拼装 · 语病填空 · 已练 ${S.skillStats.grammarDone}</small>
-        </button>
-        <button class="skill-btn" data-go="listening" type="button">
-          <div class="sb-ico li">${ICO.headph(18)}</div>
-          <b>听力实验</b>
-          <small>多倍速精听 · 原文对照 · 已练 ${S.skillStats.listenDone}</small>
-        </button>
-        <button class="skill-btn" data-go="writing" type="button">
-          <div class="sb-ico wr">${ICO.pen(18)}</div>
-          <b>微写作坊</b>
-          <small>目标词造句 · 四维评分 · 已写 ${S.skillStats.writeDone}</small>
-        </button>
-      </div>
-    </div>
-  </details>
 
   <div class="card marathon">
     <div class="top">
@@ -3536,7 +4314,7 @@ function vLibrary(){
     ).join("")}
   </div>
 
-  <div class="word-list">
+  <div class="word-list" id="libWordList">
     ${slice.length ? slice.map(c=>{
       const r = R(c);
       const col = !c.seen ? "#94a3b8" : r>=0.85 ? "#15803d" : r>=0.55 ? "#d97706" : "#b91c1c";
@@ -3608,8 +4386,8 @@ function vSession(){
     const og = s.omniGram, it = og.item;
     promptHTML = `
       <div class="word-prompt">
-        <div class="blind-badge" style="background:rgba(167,139,250,.22);color:#ddd6fe;border-color:rgba(167,139,250,.45)">${ICO.puzzle(12)} 语法咒语 · ${it.topic}</div>
-        <div style="font-size:14px;font-weight:700;color:#fff;line-height:1.45">${it.type==="build"?esc(it.zh):esc(it.prompt)}</div>
+        <div class="blind-badge bb-gram">${ICO.puzzle(12)} 语法咒语 · ${it.topic}</div>
+        <div class="omni-prompt-txt">${it.type==="build"?esc(it.zh):esc(it.prompt)}</div>
         ${it.type==="cloze"?`<div class="sub"><span>${esc(it.zh)}</span></div>`:""}
       </div>`;
     actionHTML = it.type==="build" ? `
@@ -3628,8 +4406,8 @@ function vSession(){
     const power = 24 + hits.length * 32 + (/\b(because|although|however|therefore|while|before|after)\b/.test(lo) ? 20 : 0);
     promptHTML = `
       <div class="word-prompt">
-        <div class="blind-badge" style="background:rgba(245,158,11,.28);color:#fef08a;border-color:#fbbf24">${ICO.pen(12)} BOSS 终结技 · 造句必杀</div>
-        <div style="font-size:13px;color:#e2eeff;margin-bottom:6px">用下方词卡写一句英文，点亮词卡即可充能必杀！</div>
+        <div class="blind-badge bb-write">${ICO.pen(12)} BOSS 终结技 · 造句必杀</div>
+        <div class="omni-write-sub">用下方词卡写一句英文，点亮词卡即可充能必杀！</div>
         <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap">
           ${ow.words.map(w=>`<span class="charge-card ${hits.includes(w)?"ignited":""}">${hits.includes(w)?ICO.flame(12):ICO.target(12)} ${esc(w)}</span>`).join("")}
         </div>
@@ -3771,6 +4549,17 @@ function vProgress(){
     <div class="kv"><span>${ICO.alert(14)} 对照：全云端 LLM 排程</span><b>119.55 Wh/年</b></div>
     <p class="tiny">本机排程与卡牌战斗零 LLM 调用，仅在目标解析等受控节点触发 AI 边界。</p>
   </div>
+  ${(()=>{ const em = evalEventMetrics(); return `
+  <h2>${ICO.cpu(15)} 实证评估闭环指标（事件日志与质量抽检）</h2>
+  <div class="card">
+    <div class="kv"><span>活跃打开天数 / 当前时区</span><b>${em.openDays} 天 · ${esc(S.timezone || deviceTZ())}</b></div>
+    <div class="kv"><span>开局 / 完赛 / 中途放弃</span><b>${em.starts} / ${em.finishes} / ${em.abandonCount}（放弃率 ${em.abandonRate}%）</b></div>
+    <div class="kv"><span>平均中途放弃题号</span><b>${em.avgAbandonQ === "—" ? "暂无中途放弃" : "第 " + em.avgAbandonQ + " 题"}</b></div>
+    <div class="kv"><span>掉队重排接受率</span><b>${em.replanRate === null ? "暂无重排触发" : em.replanRate + "%（" + em.replanTotal + " 次）"}</b></div>
+    <div class="kv"><span>编译内容质量抽检</span><b>${em.qaChecked ? `抽检 ${em.qaChecked} 张 · 错误率 ${em.qaErrRate}%` : "编译教材后可抽检 5 张"}</b></div>
+    <button class="btn ghost small" id="progExportJsonBtn" type="button" style="width:100%;margin-top:8px">${ICO.download(13)} 一键导出完整评估数据包（JSON）</button>
+  </div>`; })()}
+
   <h2>${ICO.award(15)} FYP 可用性实证测试（SUS · Brooke 1996）</h2>
   <div class="card">
     <div class="kv"><span>已采集真实测试样本</span><b>${S.susSessions.length} / 5 位推荐样本</b></div>
@@ -3846,8 +4635,11 @@ function vSettings(){
     <p class="tiny">支持 CSV（每行 <code>word,中文</code>）直接生成新卷册。</p>
     <div style="display:flex;gap:8px;margin-top:10px">
       <button class="btn small" id="exportJsonBtn" type="button" style="flex:1;margin:0">${ICO.download(13)} 导出我的数据 (JSON)</button>
+      <button class="btn ghost small" id="restoreJsonBtn" type="button" style="margin:0">${ICO.upload(13)} 从备份还原</button>
       <button class="btn ghost small" id="exportCsv" type="button" style="margin:0">CSV</button>
     </div>
+    <input type="file" id="restoreJsonInput" accept=".json,application/json" style="display:none">
+    <div class="pdpo-box"><b>香港 PDPO 隐私与删除权说明：</b>所有学习记录、事件日志与 API Key 仅保存于本机浏览器（localStorage / IndexedDB），零个人身份信息上传云端。你随时可一键导出 JSON 或执行下方不可逆清除。</div>
     <button class="btn ghost small" id="deleteAllBtn" type="button" style="width:100%;margin-top:8px;color:var(--bad);border-color:rgba(239,68,68,.35)">删除全部数据（不可恢复）</button>
     <button id="resetAll" type="button" style="display:none">重置数据</button>
   </div>
@@ -3872,6 +4664,7 @@ function vSettings(){
       <button class="preset-btn" data-test-e="e8" type="button">E8 数据损坏备份</button>
       <button class="preset-btn" data-test-e="e9" type="button">E9 存储已满</button>
       <button class="preset-btn" data-test-e="e10" type="button">E10 连续 7 天</button>
+      <button class="preset-btn" data-test-e="crossday" type="button">跨天测试 00:01</button>
     </div>
   </details>
 
@@ -3909,6 +4702,7 @@ function openBook(id){
     <div class="kv"><span>所属卷册</span><b>Vol.${c.ch} · ${esc((S.chapterNames[c.ch]||{}).name||"自定义卷")}</b></div>
     <div class="kv"><span>记忆状态 / 可提取率 R</span><b>${label} · ${(r*100).toFixed(0)}%</b></div>
     <div class="kv"><span>稳定度 S / 难度 D</span><b>${c.S.toFixed(1)} 天 / ${(c.D||5).toFixed(1)}</b></div>
+    <div class="kv"><span>排程优先级 P = (1−R)·(1+(D−5)×0.1)</span><b style="color:var(--accent)">${cardPriority(c).toFixed(3)}</b></div>
     <div class="kv"><span>下次到期 / 失手</span><b>${c.due||"—"} / ${c.lapses} 次</b></div>`;
   $("#sheet").classList.add("on");
   $("#sheetSpeak").onclick = ()=>speakWord(c.w);
@@ -4028,7 +4822,7 @@ function vListening(){
 
   <div class="listen-stage">
     <div class="blind-badge ${LISTEN.showScript?"off":""}">${ICO.headph(12)} ${LISTEN.showScript?"已看原文（标准得分）":"无字幕盲听暴击 ×1.6"}</div>
-    <div style="font-size:11px;font-weight:700;color:#99f6e4;letter-spacing:.08em">${item.scene} · 联动书架词卡：${item.word}</div>
+    <div class="listen-scene-meta">${item.scene} · 联动书架词卡：${item.word}</div>
     <div class="wave-bars ${LISTEN.playing?"playing":""}" id="waveBars">
       ${"<i></i>".repeat(12)}
     </div>
@@ -4172,6 +4966,17 @@ function bind(){
   $$("[data-play-card]").forEach(b=>b.onclick = ()=>playCard(parseInt(b.dataset.playCard, 10)));
   $$("[data-inspect-buff]").forEach(b=>b.onclick = ()=>inspectBuff(b.dataset.inspectBuff));
 
+  // v2.1 Actionable Agent, Undo & Failure-Injection handlers
+  $$("[data-ag-run]").forEach(b=>b.onclick = ()=>runAgentAction(b.dataset.agRun));
+  const uab = $("#undoAgentBtn");
+  if(uab) uab.onclick = undoLastAgentAction;
+  const tsfb = $("#toggleSimFailBtn");
+  if(tsfb) tsfb.onclick = ()=>{
+    RUNTIME.simulateFail = !RUNTIME.simulateFail;
+    render();
+    toast(RUNTIME.simulateFail ? "已开启模拟失败开关：点击「执行」将演示降级兜底" : "已关闭模拟失败开关");
+  };
+
   const sw = $("#speakWordBtn");
   if(sw && S.session && S.session.hand) sw.onclick = ()=>speakWord(S.session.hand.card.w);
   const wtc = $("#whyThisCardBtn");
@@ -4244,25 +5049,112 @@ function bind(){
   if(rcb2) rcb2.onclick = ()=>{ RUNTIME.corruptBackup = null; S = fresh(); save(); render(); toast("已重新初始化本地存储"); };
 
   // v1.8 JSON Export (schemaVersion + exportedAt) & Two-Step Irreversible Delete ("确认删除")
-  const ejb = $("#exportJsonBtn");
-  if(ejb) ejb.onclick = ()=>{
+  function exportFullJson(){
     const payload = {
-      schemaVersion: "cognify-1.8",
+      schemaVersion: "cognify-2.5",
       exportedAt: new Date().toISOString(),
+      participantId: S.participantId,
+      timezone: S.timezone || deviceTZ(),
+      tzOffsetMin: tzOffsetMinutes(),
+      lastOpenDay: S.lastOpenDay,
       runtimeMode: RUNTIME.mode,
+      metrics: evalEventMetrics(),
       goal: S.goal,
       replanLog: S.replanLog,
       compiledVolumes: S.compiledVolumes,
       cards: S.cards,
       history: S.history,
+      events: S.events,
+      qualityAudits: S.qualityAudits,
+      telemetry: S.telemetry,
       agentTraces: S.agentTraces,
       susSessions: S.susSessions
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type:"application/json;charset=utf-8" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
-    a.download = `cognify_data_${S.today}.json`; a.click();
-    toast("JSON 数据已导出（含 schemaVersion 与 exportedAt）");
-  };
+    a.download = `cognify_${S.participantId}_${S.today}.json`; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+    toast("完整评估数据包（JSON）已导出，可直接发给组长汇总！");
+  }
+  const ejb = $("#exportJsonBtn"); if(ejb) ejb.onclick = exportFullJson;
+  const pejb = $("#progExportJsonBtn"); if(pejb) pejb.onclick = exportFullJson;
+
+  // P2 JSON Backup Restore
+  const rjb = $("#restoreJsonBtn"), rji = $("#restoreJsonInput");
+  if(rjb && rji){
+    rjb.onclick = ()=>{ rji.value = ""; rji.click(); };
+    rji.onchange = ()=>{
+      const f = rji.files && rji.files[0]; if(!f) return;
+      const rd = new FileReader();
+      rd.onload = ()=>{
+        try{
+          const data = JSON.parse(String(rd.result || ""));
+          if(!data || !Array.isArray(data.cards)) throw new Error("缺少有效 cards 字段");
+          S = Object.assign(fresh(), S, {
+            goal: data.goal || S.goal,
+            cards: data.cards,
+            history: Array.isArray(data.history) ? data.history : S.history,
+            events: Array.isArray(data.events) ? data.events : S.events,
+            qualityAudits: Array.isArray(data.qualityAudits) ? data.qualityAudits : S.qualityAudits,
+            replanLog: Array.isArray(data.replanLog) ? data.replanLog : S.replanLog,
+            compiledVolumes: Array.isArray(data.compiledVolumes) ? data.compiledVolumes : S.compiledVolumes,
+            susSessions: Array.isArray(data.susSessions) ? data.susSessions : S.susSessions,
+            telemetry: Array.isArray(data.telemetry) ? data.telemetry : S.telemetry,
+            participantId: data.participantId || S.participantId
+          });
+          save(); render();
+          toast(`备份还原成功：已恢复 ${S.cards.length} 词、${S.history.length} 条答题与 ${S.events.length} 条事件`);
+        }catch(err){
+          toast("备份文件格式无效：" + (err && err.message || "无法解析 JSON"));
+        }
+      };
+      rd.readAsText(f, "utf-8");
+    };
+  }
+
+  // P1 ⑥ Content Quality Audit (5-card sample: 对 / 错 / 改)
+  $$("[data-qa-idx]").forEach(btn=>btn.onclick = ()=>{
+    const idx = parseInt(btn.dataset.qaIdx, 10);
+    const v = btn.dataset.qaV;
+    const res = S.lastCompileResult;
+    if(!res || !Array.isArray(res.auditSample) || !res.auditSample[idx]) return;
+    const item = res.auditSample[idx];
+    const recordAudit = (verdict, newMeaning)=>{
+      item.verdict = verdict;
+      if(newMeaning){
+        item.editedMeaning = newMeaning;
+        const card = S.cards.find(c=>c.w.toLowerCase() === item.w.toLowerCase());
+        if(card) card.m = newMeaning;
+      }
+      if(!Array.isArray(S.qualityAudits)) S.qualityAudits = [];
+      const key = `${res.id}_${item.w}`;
+      const existing = S.qualityAudits.find(q=>q.key === key);
+      if(existing){ existing.verdict = verdict; existing.at = S.today; }
+      else S.qualityAudits.push({ key, word:item.w, verdict, source:res.source||"LOCAL", at:S.today });
+      const total = S.qualityAudits.length;
+      const errs = S.qualityAudits.filter(q=>q.verdict==="wrong" || q.verdict==="edited").length;
+      const errRate = Number(((errs / Math.max(1, total)) * 100).toFixed(1));
+      S.telemetry.push({ pos:9, model:"quality-audit", tokens:0, latency:0, ok:verdict==="ok", errorRate:errRate, checked:total, at:S.today });
+      save(); render();
+      toast(`已记录抽检（累计 ${total} 张 · 错误率 ${errRate}%）`);
+    };
+    if(v === "edit"){
+      $("#sheetBody").innerHTML = `
+        <h3 style="margin:0 0 6px;font-family:Georgia,serif;font-size:18px">修正词义：${esc(item.w)}</h3>
+        <p class="lead" style="margin:0 0 10px">修改后会同步更新书架词卡，并计入内容质量抽检统计。</p>
+        <input class="txt-input" id="qaEditInput" value="${esc(item.editedMeaning || item.m)}">
+        <button class="btn" id="qaEditSave" type="button" style="margin-top:10px">保存修正</button>`;
+      $("#sheet").classList.add("on");
+      $("#qaEditSave").onclick = ()=>{
+        const val = ($("#qaEditInput").value || "").trim();
+        if(!val) return;
+        $("#sheet").classList.remove("on");
+        recordAudit("edited", val);
+      };
+    }else{
+      recordAudit(v);
+    }
+  });
   const dab = $("#deleteAllBtn");
   if(dab) dab.onclick = ()=>{
     showConfirmSheet(
@@ -4311,6 +5203,7 @@ function bind(){
     else if(k === "e8"){ RUNTIME.corruptBackup = '{"corrupt":true}'; S.screen = "today"; render(); }
     else if(k === "e9"){ RUNTIME.quotaError = true; S.screen = "today"; render(); }
     else if(k === "e10"){ S.weekProgress = [true,true,true,true,true]; for(let i=0;i<7;i++){ const d=addDays(S.today,-i); if(!S.history.some(h=>h.at===d)) S.history.push({at:d,acc:90,total:8}); } S.screen = "today"; save(); render(); }
+    else if(k === "crossday"){ const nextD = addDays(S.today, 1); checkCrossDayOnBoot(nextD); S.screen = "today"; render(); toast(`已模拟跨天 00:01 → ${nextD}，进度未丢失且不重复计入`); }
   });
 
   const flc = $("#forceLocalCompileBtn");
@@ -4518,7 +5411,32 @@ function bind(){
   const dv = $("#drillVolBtn"); if(dv) dv.onclick = ()=>startBattle("roguelite", {ch:S.lib.ch});
   const cv = $("#clearVolBtn"); if(cv) cv.onclick = ()=>{ S.lib.ch = null; S.lib.page = 1; save(); render(); };
   const ls = $("#libSearch");
-  if(ls) ls.oninput = ()=>{ S.lib.q = ls.value; S.lib.page = 1; render(); const el=$("#libSearch"); if(el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); } };
+  if(ls) ls.oninput = ()=>{
+    S.lib.q = ls.value; S.lib.page = 1;
+    const listEl = $("#libWordList");
+    if(!listEl){ render(); return; }
+    const q = (S.lib.q || "").trim().toLowerCase();
+    const filtered = S.cards.filter(c=>{
+      if(S.lib.ch !== null && c.ch !== S.lib.ch) return false;
+      if(q && !c.w.toLowerCase().includes(q) && !c.m.toLowerCase().includes(q)) return false;
+      if(S.lib.filter === "due") return isDue(c);
+      if(S.lib.filter === "dusty") return c.seen && R(c) < 0.7;
+      if(S.lib.filter === "stable") return stable(c);
+      if(S.lib.filter === "unseen") return !c.seen;
+      return true;
+    });
+    const slice = filtered.slice(0, 15);
+    listEl.innerHTML = slice.length ? slice.map(c=>{
+      const r = R(c);
+      const col = !c.seen ? "#94a3b8" : r>=0.85 ? "#15803d" : r>=0.55 ? "#d97706" : "#b91c1c";
+      return `<button class="word-row" data-book="${c.id}" type="button">
+        <span class="wr-dot" style="background:${col}"></span>
+        <div class="wr-main"><b>${esc(c.w)}</b><span>${esc(c.m)}</span></div>
+        <div class="wr-stat"><b>${c.seen?Math.round(r*100)+"%":"未学"}</b><span>${c.seen?`S=${c.S.toFixed(1)}d`:`Vol.${c.ch}`}</span></div>
+      </button>`;
+    }).join("") : `<div class="card"><p class="tiny" style="margin:0;text-align:center">当前筛选下没有匹配的单词（共 ${S.cards.length} 词）。</p></div>`;
+    $$("#libWordList [data-book]").forEach(b=>b.onclick = ()=>openBook(b.dataset.book));
+  };
   $$("[data-lfilter]").forEach(b=>b.onclick = ()=>{ S.lib.filter = b.dataset.lfilter; S.lib.page = 1; save(); render(); });
   const pp = $("#prevPage"); if(pp) pp.onclick = ()=>{ if(S.lib.page>1){ S.lib.page--; render(); } };
   const np = $("#nextPage"); if(np) np.onclick = ()=>{ S.lib.page++; render(); };
@@ -4766,6 +5684,14 @@ function importCards(text, volName){
 }
 
 window.addEventListener("keydown", e=>{
+  if(e.key === "Escape"){
+    if($("#sheet").classList.contains("on")){ $("#sheet").classList.remove("on"); return; }
+  }
+  if(e.altKey && ["1","2","3","4","5"].includes(e.key)){
+    const tabs = ["today","plan","library","progress","settings"];
+    const target = tabs[parseInt(e.key, 10) - 1];
+    if(target){ e.preventDefault(); clearSessionTimers(); S.screen = target; save(); render(); return; }
+  }
   if(S.screen === "session" && $("#wordGame").classList.contains("closed") && !$("#draftOverlay").classList.contains("on")){
     const idx = ["1","2","3","4"].indexOf(e.key);
     if(idx >= 0){ e.preventDefault(); playCard(idx); }
@@ -4774,7 +5700,7 @@ window.addEventListener("keydown", e=>{
 
 window.CognifyWordBridge = {
   getCognifyBank(){
-    const due = S.cards.filter(isDue).sort((a,b)=>R(a)-R(b));
+    const due = S.cards.filter(isDue).sort((a,b)=>cardPriority(b)-cardPriority(a));
     return due.concat(S.cards.filter(c=>!isDue(c))).map(c=>({word:c.w, meaning:c.m}));
   },
   getCustomBank(){ return S.customBank || []; },
@@ -4831,6 +5757,7 @@ $("#agentQuickBtn").onclick = ()=>{ clearSessionTimers(); S.screen="agent"; save
 $("#dbQuickBtn").onclick = ()=>{ clearSessionTimers(); S.screen="db"; save(); render(); };
 
 load();
+checkCrossDayOnBoot();
 CognifyPG.init();
 document.documentElement.dataset.theme = S.theme || "light";
 render();
