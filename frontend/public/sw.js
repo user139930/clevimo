@@ -5,7 +5,7 @@
 // now go to the network first and only fall back to the cache when offline,
 // and the cache name carries a version so old shells are dropped on activate.
 
-const VERSION = "clevimo-v2.6.1";
+const VERSION = "clevimo-v2.6.2";
 const SHELL = [
   "./",
   "./index.html",
@@ -29,12 +29,25 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k)))
-      )
-      .then(() => self.clients.claim())
+    caches.keys().then((keys) => {
+      const stale = keys.filter((k) => k !== VERSION);
+      return Promise.all(stale.map((k) => caches.delete(k))).then(() =>
+        self.clients.claim().then(() => {
+          // An installed copy that is still running the old shell cannot know
+          // it is stale, so send it back through the network once.
+          if (!stale.length) return;
+          return self.clients
+            .matchAll({ type: "window" })
+            .then((clients) =>
+              Promise.all(
+                clients.map((client) =>
+                  client.navigate(client.url).catch(() => {})
+                )
+              )
+            );
+        })
+      );
+    })
   );
 });
 
